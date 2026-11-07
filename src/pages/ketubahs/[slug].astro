@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import QuoteForm from '../../components/QuoteForm.astro'
-import { getKetubahs, paragraphs, reader, usd } from '../../lib/content'
+import { getKetubahs, getPersonalization, paragraphs, reader, usd } from '../../lib/content'
 import { hexFor } from '../../lib/colors'
 
 export async function getStaticPaths() {
@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 const { k, all } = Astro.props
 const page = await reader.singletons.ketubahPage.read()
 const disclaimer = paragraphs(page?.disclaimer)
+const personalization = await getPersonalization(k)
+const preselected = Math.max(personalization.options.findIndex((o) => o.preselected), 0)
 const bg = hexFor(k.tileColor)
 const photos = k.photos.filter((p): p is string => Boolean(p))
 const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
@@ -74,8 +76,32 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
         )
       }
 
+      {
+        personalization.options.length > 0 && (
+          <div class="personalize">
+            <h3>{personalization.heading}</h3>
+            <div class="pcards">
+              {personalization.options.map((o, i) => (
+                <label class="pcard">
+                  <input type="radio" name="opt" value={i} data-price={o.price ?? 0} checked={i === preselected} />
+                  <span class="dot" aria-hidden="true" />
+                  <span class="pbody">
+                    <span class="ptitle">
+                      {o.title}
+                      {o.price ? <em> + {usd(o.price)}</em> : null}
+                    </span>
+                    {o.badge && <span class="pbadge">{o.badge}</span>}
+                    {o.description && <span class="pdesc">{o.description}</span>}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
       <div class="actions">
-        <a class="btn" id="buy" href={`/checkout?k=${k.slug}`}>Buy now</a>
+        <a class="btn" id="buy" href={`/checkout?k=${k.slug}`}>Continue to checkout</a>
       </div>
       {
         disclaimer.length > 0 && (
@@ -102,8 +128,9 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
     const picked = (name: string) => root.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)?.value ?? ''
     const sync = () => {
       const size = Number(picked('size') || 0)
-      if (info.sizes[size]) price.textContent = usd(info.sizes[size].price)
-      const q = new URLSearchParams({ k: info.slug, size: String(size), lang: picked('lang') })
+      const extra = Number(root.querySelector<HTMLInputElement>('input[name=opt]:checked')?.dataset.price ?? 0)
+      if (info.sizes[size]) price.textContent = usd(info.sizes[size].price + extra)
+      const q = new URLSearchParams({ k: info.slug, size: String(size), lang: picked('lang'), opt: picked('opt') })
       buy.href = `/checkout?${q}`
     }
     root.querySelectorAll('input[type=radio]').forEach((i) => i.addEventListener('change', sync))

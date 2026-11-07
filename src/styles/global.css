@@ -140,8 +140,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .chips input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
 .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
-.prod .back { grid-column: 1 / -1; justify-self: start; color: var(--ink); text-decoration: none; margin-bottom: 18px; padding: 6px 0; }
-.prod .back:hover { color: var(--accent); }
+.back { grid-column: 1 / -1; justify-self: start; color: var(--ink); text-decoration: none; margin-bottom: 18px; padding: 6px 0; }
+.back:hover { color: var(--accent); }
 .demo-note { background: #fff7e0; border: 1px solid #f0dd9c; border-radius: 12px; padding: 12px 16px; font-size: .88rem; color: #6b5a14; margin: 0 0 24px; }
 
 /* forms */
@@ -159,3 +159,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 
 .disclaimer { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.55; }
 .disclaimer p { margin: 0 0 8px; }
+
+/* Personalization cards */
+.personalize { margin: 30px 0 6px; }
+.personalize h3 { font-size: 1.7rem; letter-spacing: .08em; margin-bottom: 14px; }
+.pcards { display: grid; gap: 14px; }
+.pcard { position: relative; display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.pcard input { position: absolute; opacity: 0; pointer-events: none; }
+.pcard .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #c9ccd6; background: #fff; margin-top: 2px; }
+.pcard:has(input:checked) { background: color-mix(in srgb, var(--accent) 9%, #fff); border-color: var(--accent); }
+.pcard:has(input:checked) .dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 8px, #fff 9px); }
+.pcard:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pbody { display: grid; gap: 8px; justify-items: start; }
+.ptitle { font-size: 1.05rem; color: var(--ink); line-height: 1.35; }
+.ptitle em { font-style: normal; color: var(--muted); }
+.pbadge { background: var(--accent); color: #fff; font-size: .75rem; letter-spacing: .05em; padding: 3px 12px; border-radius: 999px; }
+.pdesc { color: var(--muted); font-size: .92rem; line-height: 1.55; }

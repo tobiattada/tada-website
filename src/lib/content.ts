@@ -12,7 +12,9 @@ export interface Project {
   cover: string | null
   headline: string
   description: string
+  industriesLabel?: string
   industries: string
+  servicesLabel?: string
   services: readonly string[]
   website: string | null
   published: boolean
@@ -75,6 +77,22 @@ export interface Ketubah {
   photos: readonly (string | null)[]
   description: string
   leadTime: string
+  personalization: readonly PersonalizationOption[]
+}
+
+export interface PersonalizationOption {
+  title: string
+  badge: string
+  description: string
+  price: number | null
+  preselected: boolean
+}
+
+/** The ketubah's own personalization options, or the standard ones from the shop page. */
+export async function getPersonalization(k: Pick<Ketubah, 'personalization'>) {
+  const page = await reader.singletons.ketubahPage.read()
+  const options = (k.personalization?.length ? k.personalization : page?.personalization ?? []) as readonly PersonalizationOption[]
+  return { heading: page?.personalizationHeading || 'Personalization Options', options }
 }
 
 /** Ketubahs that are available, in the order set on the shop page. */

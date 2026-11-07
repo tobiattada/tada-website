@@ -10,6 +10,29 @@ const projectImage = (label: string, defaultShape: 'orig' | 'tile' = 'orig') =>
     defaultShape,
   })
 
+const personalizationOptions = (label: string, description: string) =>
+  fields.array(
+    fields.object({
+      title: fields.text({
+        label: 'Title',
+        description: 'e.g. Free Personalization — We Add Your Names & Wedding Date',
+      }),
+      badge: fields.text({ label: 'Badge (optional)', description: 'A small label such as Recommended.' }),
+      description: fields.text({ label: 'Description', multiline: true }),
+      price: fields.number({
+        label: 'Extra cost (USD)',
+        description: 'Leave empty if this option is free.',
+        validation: { min: 0 },
+      }),
+      preselected: fields.checkbox({ label: 'Selected by default', defaultValue: false }),
+    }),
+    {
+      label,
+      description,
+      itemLabel: (p) => p.fields.title.value || 'Option',
+    },
+  )
+
 const imageSlot = (label: string) =>
   fields.object(
     {
@@ -50,7 +73,7 @@ export default config({
       ),
     },
     navigation: {
-      Work: ['projects', 'homepage'],
+      'Design Work': ['projects', 'homepage'],
       Shop: ['ketubahs', 'ketubahPage'],
       Pages: ['services', 'about'],
       Settings: ['site', 'palette'],
@@ -98,7 +121,15 @@ export default config({
           description: 'Press Enter twice to start a new paragraph.',
           multiline: true,
         }),
+        industriesLabel: fields.text({
+          label: 'Industry heading',
+          description: 'The small heading above the industry on the project page. Leave empty to use "Industries".',
+        }),
         industries: fields.text({ label: 'Industry' }),
+        servicesLabel: fields.text({
+          label: 'Services heading',
+          description: 'The small heading above the list of services. Leave empty to use "Services".',
+        }),
         services: fields.array(fields.text({ label: 'Service' }), {
           label: 'Services',
           itemLabel: (p) => p.value || 'Service',
@@ -167,6 +198,10 @@ export default config({
           ],
           defaultValue: ['Hebrew', 'English', 'Hebrew + English'],
         }),
+        personalization: personalizationOptions(
+          'Personalization options',
+          "Large choice cards shown on this ketubah's page. Leave empty to use the standard options from the Ketubah shop page.",
+        ),
         tileColor: colorField({
           label: 'Tile colour',
           defaultValue: 'blush',
@@ -230,6 +265,14 @@ export default config({
           defaultValue: 'Hand-designed for your wedding day',
         }),
         intro: fields.text({ label: 'Intro paragraph', multiline: true }),
+        personalizationHeading: fields.text({
+          label: 'Personalization heading',
+          defaultValue: 'Personalization Options',
+        }),
+        personalization: personalizationOptions(
+          'Standard personalization options',
+          'Used on every ketubah that does not have its own personalization options.',
+        ),
         disclaimer: fields.text({
           label: 'Disclaimer (shown on every ketubah)',
           description:

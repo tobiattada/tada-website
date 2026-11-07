@@ -18,16 +18,17 @@ const { project, next } = Astro.props
 
 <Base title={project.title} description={paragraphs(project.description)[0]}>
   <section class="proj-head" style={`--proj-accent:${hexFor(project.accent)}`}>
+    <a class="back mono" href="/all-projects">← Design Work</a>
     <div>
       <h1 set:html={headlineHtml(project.headline || project.title)} />
       {paragraphs(project.description).map((p) => <p>{p}</p>)}
     </div>
     <aside class="proj-meta">
-      {project.industries && <div><h4>Industries</h4>{project.industries}</div>}
+      {project.industries && <div><h4>{project.industriesLabel || 'Industries'}</h4>{project.industries}</div>}
       {
         project.services.length > 0 && (
           <div>
-            <h4>Services</h4>
+            <h4>{project.servicesLabel || 'Services'}</h4>
             <ul>{project.services.map((s) => <li>{s}</li>)}</ul>
           </div>
         )

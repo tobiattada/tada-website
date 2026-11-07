@@ -1,7 +1,6 @@
 heading: Custom Ketubahs
 subheading: Hand-designed for your wedding day
-intro: >-
-  Choose a design you love and make it yours — your names, your text, your
+intro: Choose a design you love and make it yours — your names, your text, your
   colors. Each ketubah is designed and printed to order.
 disclaimer: >-
   Sample disclaimer. Replace this with your standard terms, shipping and returns
@@ -15,7 +14,28 @@ order:
   - canopy-path
   - spring-leaves
 quoteHeading: Get a Custom Quote
-quoteText: >-
-  Every ketubah can be fully customized — colors, artwork, text and size. Tell
-  us about your day and I'll send be in touch to design your perfect handmade
-  ketubah. 
+quoteText: "Every ketubah can be fully customized — colors, artwork, text and
+  size. Tell us about your day and I'll send be in touch to design your perfect
+  handmade ketubah. "
+personalizationHeading: Personalization Options
+personalization:
+  - title: Free Personalization — We Add Your Names & Wedding Date
+    badge: Recommended
+    description: We professionally add your names, wedding date, and location,
+      translate the details into Hebrew when needed, and custom-fit the text to
+      your artwork.
+    price: null
+    preselected: true
+  - title: Officiant Fills in the Details at the Ceremony — Free
+    badge: ""
+    description: Your ketubah will arrive with professionally typeset text and blank
+      spaces for your rabbi or officiant to complete by hand during the
+      ceremony.
+    price: null
+    preselected: false
+  - title: I Submit a Fully Custom Text - Free
+    badge: ""
+    description: Submit your text as a Google Doc or Word Doc (no PDFs). Includes
+      expert layout adjustments to fit the artwork.
+    price: null
+    preselected: false

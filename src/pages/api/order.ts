@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
-import { getKetubahs } from '../../lib/content'
+import { getKetubahs, getPersonalization } from '../../lib/content'
 
 export const prerender = false
 
@@ -36,7 +36,10 @@ export const POST: APIRoute = async ({ request }) => {
     const size = k.sizes[Number(body.size)] ?? k.sizes[0]
     record.ketubahTitle = k.title
     record.sizeLabel = size?.label ?? ''
-    record.price = size?.price ?? k.price
+    const { options } = await getPersonalization(k)
+    const option = options[Number(body.opt)] ?? undefined
+    record.personalization = option?.title ?? ''
+    record.price = (size?.price ?? k.price) + (option?.price ?? 0)
     record.status = 'demo order — no payment taken'
   }
 
