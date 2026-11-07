@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 const { k, all } = Astro.props
 const page = await reader.singletons.ketubahPage.read()
 const disclaimer = paragraphs(page?.disclaimer)
+// The badge follows the shipping fee set in the admin: no fee means shipping is free.
+const freeShipping = !Number(page?.shippingFee)
 const personalization = await getPersonalization(k)
 const preselected = Math.max(personalization.options.findIndex((o) => o.preselected), 0)
 const bg = hexFor(k.tileColor)
@@ -42,7 +44,10 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
     <div>
       <h1>{k.title}</h1>
       <div class="price" id="price">{usd(k.sizes[0]?.price ?? k.price)}</div>
-      <p class="lead">{k.leadTime}</p>
+      <p class="lead">
+        {k.leadTime}
+        {freeShipping && <span class="badge">Free shipping</span>}
+      </p>
       {paragraphs(k.description).map((p) => <p style="color:var(--muted)">{p}</p>)}
 
       {
