@@ -11,7 +11,6 @@ npm run dev
 
 - Site: http://localhost:4321
 - Admin: http://localhost:4321/keystatic (add or edit projects, ketubahs, pages)
-- Orders and quote requests (local only): http://localhost:4321/requests
 
 ## How content works
 
@@ -23,10 +22,34 @@ The site reads those files, so a change shows up immediately while running local
 - **Ketubahs:** photos, sizes and prices, languages, lead time. **Ketubah shop page** controls order and the quote-request text.
 - Content was imported from the live site (tadagraphicdesign.com): 28 projects with their text and images, the About and Services pages, and the 4 Ketubahs from the wedding showcase site.
 
-## What is a stand-in right now
+## Orders and payments
 
-- Wedding invitations are not imported yet (skipped on purpose).
-- "Buy now" goes to a demo checkout. No payment is taken; Stripe Checkout replaces it.
-- Orders and quote requests are saved to `data/orders.json`. In production they become an email from your domain and a new project in the Freelance Tracker.
+Buying: product page -> `/checkout` (order form) -> `POST /api/checkout` -> Stripe's payment page.
+The price is rebuilt on the server from the site content (size + language + personalization, plus the
+shipping fee from Admin > Ketubah shop page), so the browser cannot change what is charged.
+
+After payment Stripe calls `POST /api/stripe-webhook` (signature checked). That forwards the order to the
+`new-order` Supabase function (supabase/functions/new-order in the freelance-tracker folder), which adds a
+paid Ketubah project to the Freelance Tracker (once per order) and emails you and the buyer.
+Quote requests go `POST /api/quote` -> the same function -> an email to you.
+
+Settings (Netlify > Site configuration > Environment variables; for local testing put them in `.env`):
+
+| Name | What it is |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_...` while testing, `sk_live_...` to go live) |
+| `STRIPE_WEBHOOK_SECRET` | The signing secret (`whsec_...`) of the Stripe webhook endpoint |
+| `ORDER_FUNCTION_URL` | `https://<project>.supabase.co/functions/v1/new-order` |
+| `ORDER_FUNCTION_SECRET` | A long random value; must equal the Supabase secret of the same name |
+| `SUPABASE_ANON_KEY` | The project's public (publishable) key |
+| `SITE_URL` | Optional. The site's address, used for Stripe's return links |
+| `STRIPE_AUTOMATIC_TAX` | Optional. `true` turns on Stripe Tax (set up in Stripe first) |
+
+Supabase secrets: `ORDER_FUNCTION_SECRET` (above), optional `ORDER_NOTIFY_EMAIL`; the function also uses
+`RESEND_API_KEY` and `INVOICE_FROM_EMAIL` from the invoice emailer.
+
+## Still to do before real sales
+
+- Set the shipping fee and countries (Admin > Ketubah shop page) and decide on sales tax.
 - Ketubah prices are samples (the old site has no prices), and the shop disclaimer is sample text.
-- The admin runs only on this computer. Going live means switching Keystatic to GitHub storage (so edits work from the iPad) and picking a host.
+- Wedding invitations are not imported yet (skipped on purpose).

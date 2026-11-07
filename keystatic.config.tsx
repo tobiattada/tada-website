@@ -273,6 +273,16 @@ export default config({
           defaultValue: 'Hand-designed for your wedding day',
         }),
         intro: fields.text({ label: 'Intro paragraph', multiline: true }),
+        shippingFee: fields.number({
+          label: 'Shipping fee (USD)',
+          description: 'Charged once per order at checkout. Leave empty for free shipping. Set this before taking real orders.',
+          validation: { min: 0 },
+        }),
+        shippingCountries: fields.text({
+          label: 'Countries you ship to',
+          description: 'Two-letter country codes separated by commas, e.g. US, CA, IL.',
+          defaultValue: 'US',
+        }),
         personalizationHeading: fields.text({
           label: 'Personalization heading',
           defaultValue: 'Personalization Options',

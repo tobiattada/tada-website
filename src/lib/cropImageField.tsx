@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import Cropper from 'react-easy-crop'
 import type { Area } from 'react-easy-crop'
 import { fields } from '@keystatic/core'
@@ -142,14 +141,14 @@ function CropDialog({
     }
   }
 
-  return createPortal(
+  // Shown inside the field itself (not as a floating window): Keystatic's own pop-ups lock everything
+  // outside them, so a separate window could not be clicked when a photo field sits inside one.
+  return (
     <div
-      role="dialog"
-      aria-modal="true"
+      role="group"
       aria-label="Crop image"
-      style={{ position: 'fixed', inset: 0, zIndex: 100000, background: 'rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 12, fontFamily: FONT }}
+      style={{ background: '#fff', color: '#1c1c1c', border: '1px solid rgba(128,128,128,.45)', borderRadius: 14, width: '100%', maxWidth: 760, boxSizing: 'border-box', padding: 16, display: 'grid', gap: 14, fontFamily: FONT }}
     >
-      <div style={{ background: '#fff', color: '#1c1c1c', borderRadius: 14, width: 'min(760px, 100%)', maxHeight: '100%', overflow: 'auto', padding: 18, display: 'grid', gap: 14 }}>
         <div style={{ font: `600 17px ${FONT}` }}>Crop and resize</div>
 
         <div style={{ position: 'relative', height: 'min(52vh, 420px)', background: '#222', borderRadius: 10, overflow: 'hidden' }}>
@@ -241,9 +240,7 @@ function CropDialog({
             {busy ? 'Working…' : 'Use this crop'}
           </button>
         </div>
-      </div>
-    </div>,
-    document.body,
+    </div>
   )
 }
 
