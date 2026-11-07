@@ -1,14 +1,21 @@
-{
-  "heading": "Custom Ketubahs",
-  "subheading": "Hand-designed for your wedding day",
-  "intro": "Choose a design you love and make it yours — your names, your text, your colors. Each ketubah is designed and printed to order.",
-  "order": [
-    "purple-lilacs",
-    "twisted-trees",
-    "canopy-path",
-    "spring-leaves"
-  ],
-  "quoteHeading": "Don't see what you want?",
-  "quoteText": "Every ketubah can be fully customized — colors, artwork, text and size. Tell us about your day and we'll send you a quote.",
-  "disclaimer": "Sample disclaimer. Replace this with your standard terms, shipping and returns note in the admin (Shop page → Disclaimer).\n\nColors may vary slightly between your screen and the printed piece."
-}
+heading: Custom Ketubahs
+subheading: Hand-designed for your wedding day
+intro: >-
+  Choose a design you love and make it yours — your names, your text, your
+  colors. Each ketubah is designed and printed to order.
+disclaimer: >-
+  Sample disclaimer. Replace this with your standard terms, shipping and returns
+  note in the admin (Shop page → Disclaimer).
+
+
+  Colors may vary slightly between your screen and the printed piece.
+order:
+  - purple-lilacs
+  - twisted-trees
+  - canopy-path
+  - spring-leaves
+quoteHeading: Get a Custom Quote
+quoteText: >-
+  Every ketubah can be fully customized — colors, artwork, text and size. Tell
+  us about your day and I'll send be in touch to design your perfect handmade
+  ketubah. 
