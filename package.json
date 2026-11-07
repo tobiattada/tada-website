@@ -10,7 +10,7 @@
     "optimize": "node scripts/optimize-gifs.mjs"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.11",
+    "@astrojs/netlify": "^8.2.12",
     "@astrojs/react": "^7.1.4",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.9",
@@ -24,6 +24,6 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "ffmpeg-static": "^5.3.0",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   }
 }

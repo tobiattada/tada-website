@@ -28,8 +28,15 @@ const imageSlot = (label: string) =>
     { label },
   )
 
+// On the live site edits are saved to GitHub (so they work from any device and republish the site).
+// On this computer they are saved to local files. To try GitHub mode locally, start the dev server
+// with PUBLIC_KEYSTATIC_STORAGE=github.
+const useGithub = import.meta.env.PROD || import.meta.env.PUBLIC_KEYSTATIC_STORAGE === 'github'
+
 export default config({
-  storage: { kind: 'local' },
+  storage: useGithub
+    ? { kind: 'github', repo: { owner: 'tobiattada', name: 'tada-website' } }
+    : { kind: 'local' },
   ui: {
     brand: {
       name: 'Site editor',
