@@ -61,14 +61,17 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
         )
       }
       {
-        k.languages.length > 0 && (
+        k.languageOptions.length > 0 && (
           <div class="opt">
             <b>Text language</b>
             <div class="chips">
-              {k.languages.map((l, i) => (
+              {k.languageOptions.map((l, i) => (
                 <label>
-                  <input type="radio" name="lang" value={l} checked={i === 0} />
-                  <span>{l}</span>
+                  <input type="radio" name="lang" value={i} data-price={l.price ?? 0} checked={i === 0} />
+                  <span>
+                    {l.label}
+                    {l.price ? ` + ${usd(l.price)}` : ''}
+                  </span>
                 </label>
               ))}
             </div>
@@ -128,7 +131,10 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
     const picked = (name: string) => root.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)?.value ?? ''
     const sync = () => {
       const size = Number(picked('size') || 0)
-      const extra = Number(root.querySelector<HTMLInputElement>('input[name=opt]:checked')?.dataset.price ?? 0)
+      const extra = ['opt', 'lang'].reduce(
+        (sum, n) => sum + Number(root.querySelector<HTMLInputElement>(`input[name=${n}]:checked`)?.dataset.price ?? 0),
+        0,
+      )
       if (info.sizes[size]) price.textContent = usd(info.sizes[size].price + extra)
       const q = new URLSearchParams({ k: info.slug, size: String(size), lang: picked('lang'), opt: picked('opt') })
       buy.href = `/checkout?${q}`

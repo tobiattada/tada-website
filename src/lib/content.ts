@@ -72,7 +72,7 @@ export interface Ketubah {
   title: string
   price: number
   sizes: readonly { label: string; price: number }[]
-  languages: readonly string[]
+  languageOptions: readonly { label: string; price: number | null }[]
   tileColor: string
   photos: readonly (string | null)[]
   description: string

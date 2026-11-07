@@ -1,26 +1,27 @@
-{
-  "title": "Canopy Path",
-  "available": true,
-  "price": 380,
-  "sizes": [
-    {
-      "label": "16 x 20 in",
-      "price": 380
-    }
-  ],
-  "languages": [
-    "Hebrew",
-    "English",
-    "Hebrew + English"
-  ],
-  "tileColor": "sky",
-  "photos": [
-    "/images/ketubahs/canopy-path/photo-01.jpg",
-    "/images/ketubahs/canopy-path/photo-02.jpg",
-    "/images/ketubahs/canopy-path/photo-03.jpg",
-    "/images/ketubahs/canopy-path/photo-04.jpg",
-    "/images/ketubahs/canopy-path/photo-05.jpg"
-  ],
-  "description": "This Canopy Path Ketubah combines a personal moment with the metaphor for starting out on the path of one life together.\n\n16 x 20 inches · Watercolor and Ink · English/Aramaic text",
-  "leadTime": "Ships in 3–4 weeks"
-}
+title: Canopy Path
+available: true
+price: 380
+sizes:
+  - label: 16 x 20 in
+    price: 380
+tileColor: sky
+photos:
+  - /images/ketubahs/canopy-path/photo-01.jpg
+  - /images/ketubahs/canopy-path/photo-02.jpg
+  - /images/ketubahs/canopy-path/photo-03.jpg
+  - /images/ketubahs/canopy-path/photo-04.jpg
+  - /images/ketubahs/canopy-path/photo-05.jpg
+description: >-
+  This Canopy Path Ketubah combines a personal moment with the metaphor for
+  starting out on the path of one life together.
+
+
+  16 x 20 inches · Watercolor and Ink · English/Aramaic text
+leadTime: Ships in 3–4 weeks
+languageOptions:
+  - label: Hebrew
+    price: null
+  - label: English
+    price: null
+  - label: Hebrew + English
+    price: null

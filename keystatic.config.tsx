@@ -189,15 +189,23 @@ export default config({
             itemLabel: (p) => `${p.fields.label.value || 'Size'} — $${p.fields.price.value ?? ''}`,
           },
         ),
-        languages: fields.multiselect({
-          label: 'Text languages offered',
-          options: [
-            { label: 'Hebrew', value: 'Hebrew' },
-            { label: 'English', value: 'English' },
-            { label: 'Hebrew + English', value: 'Hebrew + English' },
-          ],
-          defaultValue: ['Hebrew', 'English', 'Hebrew + English'],
-        }),
+        languageOptions: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Language', description: 'e.g. Hebrew, English, Hebrew + English, Aramaic' }),
+            price: fields.number({
+              label: 'Extra cost (USD)',
+              description: 'Leave empty if there is no extra cost.',
+              validation: { min: 0 },
+            }),
+          }),
+          {
+            label: 'Text languages',
+            description:
+              "The language choices shown on this ketubah's page. The first one is selected by default. Leave empty to hide the choice.",
+            itemLabel: (p) =>
+              `${p.fields.label.value || 'Language'}${p.fields.price.value ? ` + $${p.fields.price.value}` : ''}`,
+          },
+        ),
         personalization: personalizationOptions(
           'Personalization options',
           "Large choice cards shown on this ketubah's page. Leave empty to use the standard options from the Ketubah shop page.",

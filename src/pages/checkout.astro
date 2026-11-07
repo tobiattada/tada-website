@@ -10,11 +10,13 @@ const k = ketubahs.find((x) => x.slug === q.get('k'))
 if (!k) return Astro.redirect('/ketubahs')
 const sizeIndex = Math.min(Math.max(Number(q.get('size') ?? 0) || 0, 0), Math.max(k.sizes.length - 1, 0))
 const size = k.sizes[sizeIndex]
-const language = k.languages.includes(q.get('lang') ?? '') ? (q.get('lang') as string) : (k.languages[0] ?? '')
+const langIndex = Math.min(Math.max(Number(q.get('lang') ?? 0) || 0, 0), Math.max(k.languageOptions.length - 1, 0))
+const languageOption = k.languageOptions[langIndex]
+const language = languageOption?.label ?? ''
 const { options } = await getPersonalization(k)
 const optIndex = Math.min(Math.max(Number(q.get('opt') ?? 0) || 0, 0), Math.max(options.length - 1, 0))
 const option = options[optIndex]
-const price = (size?.price ?? k.price) + (option?.price ?? 0)
+const price = (size?.price ?? k.price) + (languageOption?.price ?? 0) + (option?.price ?? 0)
 ---
 
 <Base title="Checkout">
@@ -35,7 +37,7 @@ const price = (size?.price ?? k.price) + (option?.price ?? 0)
       <div class="row total"><span>Total</span><span>{usd(price)}</span></div>
     </div>
 
-    <form class="form" id="order-form" data-k={k.slug} data-size={sizeIndex} data-lang={language} data-opt={optIndex}>
+    <form class="form" id="order-form" data-k={k.slug} data-size={sizeIndex} data-lang={langIndex} data-opt={optIndex}>
       <div class="row2">
         <label>Partner 1<input name="partner1" required /></label>
         <label>Partner 2<input name="partner2" required /></label>
@@ -63,7 +65,7 @@ const price = (size?.price ?? k.price) + (option?.price ?? 0)
         type: 'order',
         ketubah: form.dataset.k,
         size: form.dataset.size,
-        language: form.dataset.lang,
+        lang: form.dataset.lang,
         opt: form.dataset.opt,
         ...Object.fromEntries(new FormData(form)),
       }

@@ -1,26 +1,25 @@
-{
-  "title": "Twisted Trees",
-  "available": true,
-  "price": 420,
-  "sizes": [
-    {
-      "label": "20 x 20 in",
-      "price": 420
-    }
-  ],
-  "languages": [
-    "Hebrew",
-    "English",
-    "Hebrew + English"
-  ],
-  "tileColor": "sage",
-  "photos": [
-    "/images/ketubahs/twisted-trees/photo-01.jpg",
-    "/images/ketubahs/twisted-trees/photo-02.jpg",
-    "/images/ketubahs/twisted-trees/photo-03.jpg",
-    "/images/ketubahs/twisted-trees/photo-04.jpg",
-    "/images/ketubahs/twisted-trees/photo-05.jpg"
-  ],
-  "description": "A handmade ketubah.\n\n20 x 20 inches · Watercolor on Paper · English/Aramaic text",
-  "leadTime": "Ships in 3–4 weeks"
-}
+title: Twisted Trees
+available: true
+price: 420
+sizes:
+  - label: 20 x 20 in
+    price: 420
+tileColor: sage
+photos:
+  - /images/ketubahs/twisted-trees/photo-01.jpg
+  - /images/ketubahs/twisted-trees/photo-02.jpg
+  - /images/ketubahs/twisted-trees/photo-03.jpg
+  - /images/ketubahs/twisted-trees/photo-04.jpg
+  - /images/ketubahs/twisted-trees/photo-05.jpg
+description: |-
+  A handmade ketubah.
+
+  20 x 20 inches · Watercolor on Paper · English/Aramaic text
+leadTime: Ships in 3–4 weeks
+languageOptions:
+  - label: Hebrew
+    price: null
+  - label: English
+    price: null
+  - label: Hebrew + English
+    price: null

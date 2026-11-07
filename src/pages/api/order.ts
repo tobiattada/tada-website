@@ -36,10 +36,12 @@ export const POST: APIRoute = async ({ request }) => {
     const size = k.sizes[Number(body.size)] ?? k.sizes[0]
     record.ketubahTitle = k.title
     record.sizeLabel = size?.label ?? ''
+    const languageOption = k.languageOptions[Number(body.lang)] ?? k.languageOptions[0]
+    record.language = languageOption?.label ?? ''
     const { options } = await getPersonalization(k)
     const option = options[Number(body.opt)] ?? undefined
     record.personalization = option?.title ?? ''
-    record.price = (size?.price ?? k.price) + (option?.price ?? 0)
+    record.price = (size?.price ?? k.price) + (languageOption?.price ?? 0) + (option?.price ?? 0)
     record.status = 'demo order — no payment taken'
   }
 

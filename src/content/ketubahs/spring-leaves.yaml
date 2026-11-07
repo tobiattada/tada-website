@@ -1,26 +1,27 @@
-{
-  "title": "Spring Leaves",
-  "available": true,
-  "price": 360,
-  "sizes": [
-    {
-      "label": "22 x 22 in",
-      "price": 360
-    }
-  ],
-  "languages": [
-    "Hebrew",
-    "English",
-    "Hebrew + English"
-  ],
-  "tileColor": "mint",
-  "photos": [
-    "/images/ketubahs/spring-leaves/photo-01.jpg",
-    "/images/ketubahs/spring-leaves/photo-02.jpg",
-    "/images/ketubahs/spring-leaves/photo-03.jpg",
-    "/images/ketubahs/spring-leaves/photo-04.jpg",
-    "/images/ketubahs/spring-leaves/photo-05.jpg"
-  ],
-  "description": "Bright, and full of live, this Circle of Leaf Ketubah is simple, elegance, and full of life.\n\n22 x 22 inches · Watercolor and Ink · Aramaic text",
-  "leadTime": "Ships in 3–4 weeks"
-}
+title: Spring Leaves
+available: true
+price: 360
+sizes:
+  - label: 22 x 22 in
+    price: 360
+tileColor: mint
+photos:
+  - /images/ketubahs/spring-leaves/photo-01.jpg
+  - /images/ketubahs/spring-leaves/photo-02.jpg
+  - /images/ketubahs/spring-leaves/photo-03.jpg
+  - /images/ketubahs/spring-leaves/photo-04.jpg
+  - /images/ketubahs/spring-leaves/photo-05.jpg
+description: >-
+  Bright, and full of live, this Circle of Leaf Ketubah is simple, elegance, and
+  full of life.
+
+
+  22 x 22 inches · Watercolor and Ink · Aramaic text
+leadTime: Ships in 3–4 weeks
+languageOptions:
+  - label: Hebrew
+    price: null
+  - label: English
+    price: null
+  - label: Hebrew + English
+    price: null
