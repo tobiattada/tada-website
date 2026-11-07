@@ -1,0 +1,69 @@
+{
+  "title": "Ramah @ the Center",
+  "published": true,
+  "category": "Branding + Collateral",
+  "tileColor": "#e7d388",
+  "accent": "#04ad5e",
+  "cover": "/images/projects/chai2021/cover.jpg",
+  "headline": "The 2021 *Ramah @ the Center* annual capital campaign's **Branding** was infused with the energy of a successful summer camp season.",
+  "description": "The logo and visual identity were inspired by the '@ the center', a dual meaning as the campaign highlighted values central to the non-profit, while raising funds for a building in the center of the campus. Hand-drawn typography and illustrations inspired by original architectural blueprints compliment the geometric circles of central artwork.",
+  "industries": "Non-profit, Fundraising",
+  "services": [
+    "Brand Identity",
+    "Brochure Design",
+    "Email Marketing",
+    "Illustration",
+    "Social Media",
+    "Copywriting"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai2021/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai2021/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai2021/photo-03.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai2021/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/chai2021/photo-05.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/chai2021/photo-06.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+import { panelBg } from '../lib/colors'
+import { videoFor } from '../lib/media'
+import type { Slot } from '../lib/content'
+
+interface Props {
+  slot: Slot
+  title: string
+}
+const { slot, title } = Astro.props
+const video = videoFor(slot.image)
+---
+
+<div class={`panel${slot.fill ? ' fill' : ''}`} style={`background:${panelBg(slot.background)}`}>
+  {
+    video ? (
+      <video src={video} autoplay loop muted playsinline preload="metadata" aria-label={`${title} animation`} />
+    ) : (
+      slot.image && <img src={slot.image} alt={`${title} artwork`} loading="lazy" />
+    )
+  }
+</div>

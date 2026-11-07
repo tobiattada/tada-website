@@ -1,0 +1,84 @@
+{
+  "title": "L'chaim Campaign",
+  "published": true,
+  "category": "Branding + Digital",
+  "tileColor": "#8cafa9",
+  "accent": "#7aa196",
+  "cover": "/images/projects/chai/cover.jpg",
+  "headline": "L'Chaim! To life! The clarion call & guide for **designing** *The L'Chaim Campaign*, Camp Ramah in the Poconos' 2020 **Fundraising Campaign**.",
+  "description": "To aide in the financial setback due to a cancelled camp season, we strategized an identity, copy, and collateral to support a monumental fundraising goal. The colors are a variation on the non-profit's iconic blue & green, toned down from the bright colors of summer to reflex the gravity of COVID-19's impact. Hand-drawn assets give a feeling of community, the corner stones of the fundraising strategy.",
+  "industries": "Non-profit, Fundraising",
+  "services": [
+    "Brand Identity",
+    "Brochure Design",
+    "Email Marketing",
+    "Illustration",
+    "Social Media Strategy",
+    "Copywriting"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/chai/photo-02.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/chai/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai/photo-05.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/chai/photo-06.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/chai/photo-07.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/chai/photo-08.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

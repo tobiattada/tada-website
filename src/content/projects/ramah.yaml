@@ -1,0 +1,52 @@
+{
+  "title": "Camp Ramah",
+  "published": true,
+  "category": "Poster Series",
+  "tileColor": "#1a4288",
+  "accent": "#194482",
+  "cover": "/images/projects/ramah/cover.jpg",
+  "headline": "**Illustrations** and assorted **print collateral** for *Camp Ramah in the  Poconos*.",
+  "description": "Poster Series A visual depiction of the educational arc of the organizations seven week program, each frame highlights a values which would be focused on that week, adding to the previous segment to create one cohesive graphic. An illustrated coloring book shows the unique activities of the camp experience, drawn specially to be colored in with any type of medium. A Family Handbook was designed to easily communicate policies of the program in a clear and visual way.",
+  "industries": "Non-profit, Fundraising, Recreation",
+  "services": [
+    "Poster Series",
+    "Coloring Book",
+    "Illustration",
+    "Handbook",
+    "Apparel"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/ramah/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/ramah/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/ramah/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/ramah/photo-04.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Seaside Cafe",
+  "published": true,
+  "category": "Branding + signage",
+  "tileColor": "#4273b9",
+  "accent": "#194482",
+  "cover": "/images/projects/seasidecafe/cover.jpg",
+  "headline": "A grab-n-go spot overlooking the Atlantic, **re-branding** the *Seaside Cafe* brought the fun, casual beachfront atmosphere to life.",
+  "description": "In addition to creating a new logo, a comprehensive style guide was developed using the perfect font pairings, type treatments and illustration styles to reflect the space.",
+  "industries": "Food & Beverage, Hospitality",
+  "services": [
+    "Brand Identity",
+    "Signage",
+    "Restaurant Menus"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/seasidecafe/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/seasidecafe/photo-02.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/seasidecafe/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/seasidecafe/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

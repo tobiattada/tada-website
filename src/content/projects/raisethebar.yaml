@@ -1,0 +1,45 @@
+{
+  "title": "Raise the Bar",
+  "published": true,
+  "category": "Branding + Website",
+  "tileColor": "#a23493",
+  "accent": "#02b1af",
+  "cover": "/images/projects/raisethebar/cover.jpg",
+  "headline": "**brand identity** for *Raise the Bar*, a non-profit based in Camden, New Jersey.",
+  "description": "A resource and support for individuals with disabilities and their families, the branding for Raise the Bar was built on foundation of welcoming warmth, and confidence in the services they provide for parents and caregivers.",
+  "industries": "Non-profit",
+  "services": [
+    "Logo Design",
+    "Art Direction",
+    "Illustration",
+    "Website Design",
+    "Web Development"
+  ],
+  "website": "https://raisethebarnj.org/",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/raisethebar/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/raisethebar/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/raisethebar/photo-03.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

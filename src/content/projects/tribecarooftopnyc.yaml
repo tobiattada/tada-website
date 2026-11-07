@@ -1,0 +1,77 @@
+{
+  "title": "TR+360°",
+  "published": true,
+  "category": "Website + Branding",
+  "tileColor": "#393939",
+  "accent": "#0a0a0a",
+  "cover": "/images/projects/tribecarooftopnyc/cover.jpg",
+  "headline": "Embodying the atmosphere of Manhattan's trendiest zip codes, the **branding** for *TR+360°* tells a story of the past & present.",
+  "description": "For the merger of two premier venues, each design decision was rooted in creating a modern aesthetic, without abandoning the industrial feel of their historic neighborhood. Clean lines, bold typography, white space, and limited colors highlight the venue as a 'blank canvas', able to transform as any client dreams. An extensive exploration into user experience lead to a simplified, intuitive website that showcases the full range of the venue.",
+  "industries": "Hospitality, Event Production",
+  "services": [
+    "Brand Identity",
+    "Business Collateral",
+    "Website Design",
+    "Front-end Development",
+    "Advertisements",
+    "Pitch Decks"
+  ],
+  "website": "https://www.tribecarooftopnyc.com/",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/tribecarooftopnyc/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/tribecarooftopnyc/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/tribecarooftopnyc/photo-03.gif",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/tribecarooftopnyc/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/tribecarooftopnyc/photo-05.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/tribecarooftopnyc/photo-06.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/tribecarooftopnyc/photo-07.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

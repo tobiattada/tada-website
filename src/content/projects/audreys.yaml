@@ -1,0 +1,84 @@
+{
+  "title": "Audrey's Bakery",
+  "published": true,
+  "category": "Website + Branding",
+  "tileColor": "#80a7ad",
+  "accent": "#01384c",
+  "cover": "/images/projects/audreys/cover.jpg",
+  "headline": "Blocks of pastels & playful illustrations refresh the *Audrey's Bakery* **branding** to compliment their sweet creations.",
+  "description": "Each element, from the business cards, to packaging, is a nod toward the whimsical cakery: bright colors, patterns, drawings, and animations. The website is an industry stand-out, engaging visitors in a unique way: zoom-in on images, the ability to sort their inventory based on category, and, the icing on top of the experience, a dynamic inquiry form.",
+  "industries": "Hospitality, Food Service, Retail",
+  "services": [
+    "Identity Refresh",
+    "Website Design",
+    "Front-End Development",
+    "Print Collateral",
+    "Packaging",
+    "Art Direction"
+  ],
+  "website": "https://audreybakes.com/",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/audreys/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/audreys/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/audreys/photo-03.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/audreys/photo-04.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/audreys/photo-05.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/audreys/photo-06.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/audreys/photo-07.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/audreys/photo-08.gif",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

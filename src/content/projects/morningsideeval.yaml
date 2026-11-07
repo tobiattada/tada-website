@@ -1,0 +1,44 @@
+{
+  "title": "Morningside Eval",
+  "published": true,
+  "category": "Website + UI/UX",
+  "tileColor": "#f5d26a",
+  "accent": "#4e6da2",
+  "cover": "/images/projects/morningsideeval/cover.jpg",
+  "headline": "The new **visual identity** & **website** for *Morningside Evaluations* strategically engages clients in an way unique to the industry.",
+  "description": "We built upon Morningside's preexisting logo, and invented a whimsical expanded brand identity. Switching from cliche stock photography to custom illustrations and developing clean website interactions were central breathing new life into the brand. The centerpiece of our strategy was Sonny - a mascot created to guide the user through the site's features and processes.",
+  "industries": "B2B, B2C, Education",
+  "services": [
+    "Website & UX Design",
+    "Front-End Development",
+    "Identity Refresh",
+    "Illustration"
+  ],
+  "website": "http://morningeval.com/",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/morningsideeval/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/morningsideeval/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/morningsideeval/photo-03.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

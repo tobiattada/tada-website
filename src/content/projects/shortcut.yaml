@@ -1,0 +1,75 @@
+{
+  "title": "Shortcut",
+  "published": true,
+  "category": "wireframes + Collateral",
+  "tileColor": "#df3640",
+  "accent": "#810201",
+  "cover": "/images/projects/shortcut/cover.jpg",
+  "headline": "Ease & convenience, driving principles of the 'haircuts on-demand' mobile app, inspired the **visual identity system** for *Shortcut Barbers*.",
+  "description": "Wire-frames were designed to maximize user interaction with the application, supported by clean typography, simple iconography and crisp color blocks. Central to the project was the development of a design system that extended past the iPhone screen, applying brand elements to digital & print collateral.",
+  "industries": "Retail, Beauty",
+  "services": [
+    "App Wireframes",
+    "UI/UX Design",
+    "Business Collateral",
+    "Email Marketing",
+    "Style Guide"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/shortcut/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/shortcut/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/shortcut/photo-03.gif",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/shortcut/photo-04.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/shortcut/photo-05.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/shortcut/photo-06.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/shortcut/photo-07.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

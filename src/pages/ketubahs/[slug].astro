@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro'
+import QuoteForm from '../../components/QuoteForm.astro'
+import { getKetubahs, paragraphs, reader, usd } from '../../lib/content'
+import { hexFor } from '../../lib/colors'
+
+export async function getStaticPaths() {
+  const ketubahs = await getKetubahs()
+  return ketubahs.map((k) => ({ params: { slug: k.slug }, props: { k, all: ketubahs } }))
+}
+
+const { k, all } = Astro.props
+const page = await reader.singletons.ketubahPage.read()
+const disclaimer = paragraphs(page?.disclaimer)
+const bg = hexFor(k.tileColor)
+const photos = k.photos.filter((p): p is string => Boolean(p))
+const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
+---
+
+<Base title={k.title} description={paragraphs(k.description)[0]}>
+  <div class="prod" data-ketubah={data}>
+    <a class="back mono" href="/ketubahs">← All ketubahs</a>
+    <div class="gallery" style={`--thumb:${bg}`}>
+      <div class="main" style={`background:${bg}`}>
+        {photos[0] && <img id="main-photo" src={photos[0]} alt={k.title} />}
+      </div>
+      {
+        photos.length > 1 && (
+          <div class="thumbs">
+            {photos.map((p, i) => (
+              <button type="button" aria-label={`Photo ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'} data-src={p}>
+                <img src={p} alt="" />
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div>
+      <h1>{k.title}</h1>
+      <div class="price" id="price">{usd(k.sizes[0]?.price ?? k.price)}</div>
+      <p class="lead">{k.leadTime}</p>
+      {paragraphs(k.description).map((p) => <p style="color:var(--muted)">{p}</p>)}
+
+      {
+        k.sizes.length > 0 && (
+          <div class="opt">
+            <b>Size</b>
+            <div class="chips">
+              {k.sizes.map((s, i) => (
+                <label>
+                  <input type="radio" name="size" value={i} checked={i === 0} />
+                  <span>{s.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {
+        k.languages.length > 0 && (
+          <div class="opt">
+            <b>Text language</b>
+            <div class="chips">
+              {k.languages.map((l, i) => (
+                <label>
+                  <input type="radio" name="lang" value={l} checked={i === 0} />
+                  <span>{l}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <div class="actions">
+        <a class="btn" id="buy" href={`/checkout?k=${k.slug}`}>Buy now</a>
+      </div>
+      {
+        disclaimer.length > 0 && (
+          <div class="disclaimer">
+            {disclaimer.map((p) => <p>{p}</p>)}
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <section class="band tint" id="quote">
+    <h2>Make it yours</h2>
+    <p style="max-width:560px;margin:16px auto 32px;color:var(--muted)">Want different colors, artwork or wording? Tell us what you have in mind and we'll send you a quote.</p>
+    <QuoteForm ketubahs={all} selected={k.slug} />
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('.prod')!
+    const info = JSON.parse(root.dataset.ketubah!) as { slug: string; sizes: { label: string; price: number }[] }
+    const price = document.getElementById('price')!
+    const buy = document.getElementById('buy') as HTMLAnchorElement
+    const usd = (n: number) => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 })
+    const picked = (name: string) => root.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)?.value ?? ''
+    const sync = () => {
+      const size = Number(picked('size') || 0)
+      if (info.sizes[size]) price.textContent = usd(info.sizes[size].price)
+      const q = new URLSearchParams({ k: info.slug, size: String(size), lang: picked('lang') })
+      buy.href = `/checkout?${q}`
+    }
+    root.querySelectorAll('input[type=radio]').forEach((i) => i.addEventListener('change', sync))
+    sync()
+
+    const main = document.getElementById('main-photo') as HTMLImageElement | null
+    document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (main) main.src = b.dataset.src!
+        document.querySelectorAll('.thumbs button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)))
+      }),
+    )
+  </script>
+</Base>

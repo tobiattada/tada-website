@@ -1,0 +1,23 @@
+{
+  "title": "Purple Lilacs",
+  "available": true,
+  "price": 350,
+  "sizes": [
+    {
+      "label": "22 x 22 in",
+      "price": 350
+    }
+  ],
+  "languages": [
+    "Hebrew",
+    "English",
+    "Hebrew + English"
+  ],
+  "tileColor": "blush",
+  "photos": [
+    "/images/ketubahs/purple-lilacs/photo-01.jpg",
+    "/images/ketubahs/purple-lilacs/photo-02.jpg"
+  ],
+  "description": "This Lilac Ketubah was inspired by an art project that brought the couple together.\n\n22 x 22 inches · Watercolor and Ink · English/Aramaic text",
+  "leadTime": "Ships in 3–4 weeks"
+}

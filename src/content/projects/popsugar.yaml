@@ -1,0 +1,72 @@
+{
+  "title": "Beauty by Popsugar",
+  "published": true,
+  "category": "Packaging + Collateral",
+  "tileColor": "#7b8db7",
+  "accent": "#194482",
+  "cover": "/images/projects/popsugar/cover.jpg",
+  "headline": "Where Smart Meets Beauty, the **Packaging** and **collateral** for *PopSugar.com's cosmetic line* reflects a fresh, no-nonsense attitude.",
+  "description": "Inspired by input from the lifestyle brand's \"100 Million Beauty Junkies\", BEAUTYbyPopsugar made the statement that makeup should be easy, build-able and eco-friendly. So too was the design of the product packaging, keeping the visual identity true to the brand's values.",
+  "industries": "Retail, Health & Beauty",
+  "services": [
+    "Packaging",
+    "Print Collateral"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/popsugar/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/popsugar/photo-02.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/popsugar/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/popsugar/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/popsugar/photo-05.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/popsugar/photo-06.gif",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/popsugar/photo-07.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "title": "SpanTran",
+  "published": true,
+  "category": "Website + UI/UX",
+  "tileColor": "#314790",
+  "accent": "#194482",
+  "cover": "/images/projects/spantran/cover.jpg",
+  "headline": "The Evaluation Company, *SpanTran*'s new **website** elevates the company's aesthetic from old & outdated to sleek & sexy.",
+  "description": "Full-bleed images, solid type and a bold accent color give strength to the brand. In additional to the visual design, a major emphasis was placed on creating a modern, functional interface. Clear navigation and expertly organized content convey only the right information, at the right time. A seamless, multi-step online application transforms even the most boring of tasks into an enjoyable process.",
+  "industries": "B2B, B2C, Education",
+  "services": [
+    "Identity Refresh",
+    "Website Design",
+    "Front-end Development",
+    "UI/UX Design"
+  ],
+  "website": "https://www.spantran.com/",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/spantran/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/spantran/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/spantran/photo-03.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/spantran/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/spantran/photo-05.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

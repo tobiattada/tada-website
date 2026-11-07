@@ -1,0 +1,333 @@
+import { config, collection, singleton, fields } from '@keystatic/core'
+import { colorField, colorPickerField } from './src/lib/colorField'
+import { cropImage } from './src/lib/cropImageField'
+
+const projectImage = (label: string, defaultShape: 'orig' | 'tile' = 'orig') =>
+  cropImage({
+    label,
+    directory: 'public/images/projects',
+    publicPath: '/images/projects/',
+    defaultShape,
+  })
+
+const imageSlot = (label: string) =>
+  fields.object(
+    {
+      image: projectImage('Image'),
+      background: colorField({
+        label: 'Background colour',
+        defaultValue: 'none',
+        allowNone: true,
+      }),
+      fill: fields.checkbox({
+        label: 'Image fills the whole panel',
+        description: 'Untick to leave a margin around the image inside its coloured panel.',
+        defaultValue: false,
+      }),
+    },
+    { label },
+  )
+
+export default config({
+  storage: { kind: 'local' },
+  ui: {
+    brand: {
+      name: 'Site editor',
+      mark: ({ colorScheme }) => (
+        <img
+          src="/tada-logo.svg"
+          alt="TADA!"
+          height={26}
+          style={{ filter: colorScheme === 'dark' ? 'invert(1) brightness(1.1)' : undefined }}
+        />
+      ),
+    },
+    navigation: {
+      Work: ['projects', 'homepage'],
+      Shop: ['ketubahs', 'ketubahPage'],
+      Pages: ['services', 'about'],
+      Settings: ['site', 'palette'],
+    },
+  },
+
+  collections: {
+    projects: collection({
+      label: 'Projects',
+      slugField: 'title',
+      path: 'src/content/projects/*',
+      previewUrl: '/work/{slug}',
+      format: { data: 'yaml' },
+      columns: ['title', 'category'],
+      schema: {
+        title: fields.slug({ name: { label: 'Project name' } }),
+        published: fields.checkbox({
+          label: 'Show on the website',
+          description: 'Untick to keep this project as a draft.',
+          defaultValue: true,
+        }),
+        category: fields.text({
+          label: 'Category line',
+          description: 'Shown under the name on the home page, e.g. Branding + Website',
+        }),
+        tileColor: colorField({
+          label: 'Tile colour',
+          description: 'Background of the project tile on the home page.',
+          defaultValue: 'purple',
+        }),
+        accent: colorField({
+          label: 'Accent colour',
+          description: 'Highlight colour for the headline and labels on this project page.',
+          defaultValue: '#17a8a4',
+        }),
+        cover: projectImage('Tile image', 'tile'),
+        headline: fields.text({
+          label: 'Headline',
+          description:
+            'Put *one asterisk* around words to highlight in the accent colour, and **two asterisks** around words to make darker. e.g. **Brand identity** for *Raise the Bar*, a non-profit in Camden, NJ',
+          multiline: true,
+        }),
+        description: fields.text({
+          label: 'Description',
+          description: 'Press Enter twice to start a new paragraph.',
+          multiline: true,
+        }),
+        industries: fields.text({ label: 'Industry' }),
+        services: fields.array(fields.text({ label: 'Service' }), {
+          label: 'Services',
+          itemLabel: (p) => p.value || 'Service',
+        }),
+        website: fields.url({ label: 'Website link (optional)' }),
+        layout: fields.blocks(
+          {
+            single: {
+              label: 'One image (full width)',
+              itemLabel: (p) => `One image: ${p.fields.image.value?.filename ?? 'no image yet'}`,
+              schema: imageSlot('Image'),
+            },
+            double: {
+              label: 'Two images side by side',
+              itemLabel: (p) => `Two images: ${p.fields.left.fields.image.value?.filename ?? '…'} + ${p.fields.right.fields.image.value?.filename ?? '…'}`,
+              schema: fields.object({
+                left: imageSlot('Left image'),
+                right: imageSlot('Right image'),
+              }),
+            },
+          },
+          {
+            label: 'Image layout',
+            description:
+              'Build the page from top to bottom. Add a row, choose one image or two side by side, and drag rows to reorder.',
+          },
+        ),
+      },
+    }),
+
+    ketubahs: collection({
+      label: 'Ketubahs',
+      slugField: 'title',
+      path: 'src/content/ketubahs/*',
+      previewUrl: '/ketubahs/{slug}',
+      format: { data: 'yaml' },
+      columns: ['title', 'price'],
+      schema: {
+        title: fields.slug({ name: { label: 'Name' } }),
+        available: fields.checkbox({
+          label: 'Available to buy',
+          description: 'Untick to hide it from the shop.',
+          defaultValue: true,
+        }),
+        price: fields.number({
+          label: 'Starting price (USD)',
+          description: 'Shown as "From $…" on the shop page.',
+          validation: { isRequired: true, min: 0 },
+        }),
+        sizes: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Size', description: 'e.g. 16 x 20 in' }),
+            price: fields.number({ label: 'Price (USD)', validation: { isRequired: true, min: 0 } }),
+          }),
+          {
+            label: 'Sizes and prices',
+            itemLabel: (p) => `${p.fields.label.value || 'Size'} — $${p.fields.price.value ?? ''}`,
+          },
+        ),
+        languages: fields.multiselect({
+          label: 'Text languages offered',
+          options: [
+            { label: 'Hebrew', value: 'Hebrew' },
+            { label: 'English', value: 'English' },
+            { label: 'Hebrew + English', value: 'Hebrew + English' },
+          ],
+          defaultValue: ['Hebrew', 'English', 'Hebrew + English'],
+        }),
+        tileColor: colorField({
+          label: 'Tile colour',
+          defaultValue: 'blush',
+        }),
+        photos: fields.array(
+          cropImage({
+            label: 'Photo',
+            directory: 'public/images/ketubahs',
+            publicPath: '/images/ketubahs/',
+          }),
+          {
+            label: 'Photos (first one is the cover; drag to reorder)',
+            itemLabel: (p) => p.value?.filename ?? 'Photo',
+          },
+        ),
+        description: fields.text({ label: 'Description', multiline: true }),
+        leadTime: fields.text({
+          label: 'Lead time',
+          description: 'e.g. Ships in 3–4 weeks',
+          defaultValue: 'Ships in 3–4 weeks',
+        }),
+      },
+    }),
+  },
+
+  singletons: {
+    homepage: singleton({
+      label: 'Home page',
+      path: 'src/content/homepage',
+      previewUrl: '/',
+      format: { data: 'yaml' },
+      schema: {
+        warningTitle: fields.text({ label: 'Intro heading', defaultValue: 'Warning!' }),
+        warningSubtitle: fields.text({
+          label: 'Intro line',
+          defaultValue: '[ the following content may be graphic ]',
+        }),
+        featured: fields.array(fields.relationship({ label: 'Project', collection: 'projects' }), {
+          label: 'Projects on the home page (drag to reorder)',
+          description: 'The first ones show first. Everything else is under "Explore more projects".',
+          itemLabel: (p) => p.value ?? 'Choose a project',
+        }),
+        more: fields.array(fields.relationship({ label: 'Project', collection: 'projects' }), {
+          label: 'More projects, after "Explore more projects" (drag to reorder)',
+          description: 'Shown on the Work page after the home page projects. Anything not listed anywhere appears last, A to Z.',
+          itemLabel: (p) => p.value ?? 'Choose a project',
+        }),
+        contactHeading: fields.text({ label: 'Contact heading', defaultValue: "Let's Make Some Magic!" }),
+      },
+    }),
+
+    ketubahPage: singleton({
+      label: 'Ketubah shop page',
+      path: 'src/content/ketubahpage',
+      previewUrl: '/ketubahs',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Heading', defaultValue: 'Custom Ketubahs' }),
+        subheading: fields.text({
+          label: 'Subheading',
+          defaultValue: 'Hand-designed for your wedding day',
+        }),
+        intro: fields.text({ label: 'Intro paragraph', multiline: true }),
+        disclaimer: fields.text({
+          label: 'Disclaimer (shown on every ketubah)',
+          description:
+            'Appears under the Buy now button on every ketubah page. Press Enter twice to start a new paragraph. Leave empty to hide it.',
+          multiline: true,
+        }),
+        order: fields.array(fields.relationship({ label: 'Ketubah', collection: 'ketubahs' }), {
+          label: 'Order in the shop (drag to reorder)',
+          description: 'Any ketubah not listed here appears after these.',
+          itemLabel: (p) => p.value ?? 'Choose a ketubah',
+        }),
+        quoteHeading: fields.text({
+          label: 'Custom quote heading',
+          defaultValue: "Don't see what you want?",
+        }),
+        quoteText: fields.text({
+          label: 'Custom quote text',
+          multiline: true,
+          defaultValue:
+            "Every ketubah can be fully customized — colors, artwork, text and size. Tell us about your day and we'll send you a quote.",
+        }),
+      },
+    }),
+
+    services: singleton({
+      label: 'Services page',
+      path: 'src/content/services',
+      previewUrl: '/services',
+      format: { data: 'yaml' },
+      schema: {
+        intro: fields.text({ label: 'Intro', multiline: true }),
+        items: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Service' }),
+            description: fields.text({ label: 'Description', multiline: true }),
+          }),
+          { label: 'Services (drag to reorder)', itemLabel: (p) => p.fields.title.value || 'Service' },
+        ),
+      },
+    }),
+
+    about: singleton({
+      label: 'About page',
+      path: 'src/content/about',
+      previewUrl: '/about',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Heading', multiline: true }),
+        body: fields.text({
+          label: 'Intro text',
+          description: 'Press Enter twice to start a new paragraph.',
+          multiline: true,
+        }),
+        testimonial: fields.object(
+          {
+            quote: fields.text({ label: 'Quote', multiline: true }),
+            name: fields.text({ label: 'Name' }),
+            role: fields.text({ label: 'Role', description: 'e.g. branding client' }),
+          },
+          { label: 'Testimonial' },
+        ),
+        sectionsHeading: fields.text({ label: 'Process heading', defaultValue: 'How we do it' }),
+        sectionsIntro: fields.text({ label: 'Process intro', multiline: true }),
+        sections: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Title' }),
+            quote: fields.text({ label: 'Pull quote (optional)' }),
+            text: fields.text({ label: 'Text', multiline: true }),
+          }),
+          { label: 'Process steps (drag to reorder)', itemLabel: (p) => p.fields.title.value || 'Step' },
+        ),
+      },
+    }),
+
+    palette: singleton({
+      label: 'Colour palette',
+      path: 'src/content/palette',
+      format: { data: 'yaml' },
+      schema: {
+        colors: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Name' }),
+            hex: colorPickerField({ label: 'Colour' }),
+          }),
+          {
+            label: 'Saved colours (drag to reorder)',
+            description:
+              'These appear as swatches wherever you choose a colour. You can also pick any other colour with the + button, without saving it here.',
+            itemLabel: (p) => `${p.fields.name.value || 'Colour'}  ${p.fields.hex.value}`,
+          },
+        ),
+      },
+    }),
+
+    site: singleton({
+      label: 'Site settings',
+      path: 'src/content/site',
+      previewUrl: '/',
+      format: { data: 'yaml' },
+      schema: {
+        email: fields.text({ label: 'Contact email', defaultValue: 'tobi@tadagraphicdesign.com' }),
+        instagram: fields.url({ label: 'Instagram link' }),
+        linkedin: fields.url({ label: 'LinkedIn link' }),
+        facebook: fields.url({ label: 'Facebook link' }),
+      },
+    }),
+  },
+})

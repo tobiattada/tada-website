@@ -1,0 +1,33 @@
+{
+  "intro": "A full-service agency. Everything under one roof. We’ve put together the perfect set of skills to make your ideas a reality.",
+  "items": [
+    {
+      "title": "Branding",
+      "description": "Your business's brand is more than just a logo. Every company has a message that you hope to convey to the customer at every level of their interaction with your brand. We will help you to create an over-arching identity that tells your narrative."
+    },
+    {
+      "title": "Websites",
+      "description": "We design and develop pixel-perfect, responsive websites. Every step is handled by our team in-house to ensure a cohesive, flawless development and launch. The internet is not going anywhere, so we offer the solution to help your business keep up with the times."
+    },
+    {
+      "title": "Packaging",
+      "description": "Opening a box should be more than sawing through packing tape with your car keys — it should be an experience. Custom labels, store displays, or shipping boxes, we can build anything."
+    },
+    {
+      "title": "Digital Content",
+      "description": "In a world of web apps, social media and email marketing, we are experts in making your message stand. The combination of eye-catching design and analytics from your users, there is no limit to what we can bring to life on screen."
+    },
+    {
+      "title": "Publications",
+      "description": "Let's face it, everyone judges books by the cover. Together we will create content that will catch the eye and fly off the shelf. If you need it printed, we can design it: book covers, interior type layout, magazine and editorial design, booklets, brochures, annual reports, and handbooks are only a few examples."
+    },
+    {
+      "title": "Visual Arts",
+      "description": "This is the part where we \"make you look good!\" Our arts and design abilities have no ceiling, no concept that can't be executed. Flyer, posters, presentation decks, social media templates, motion graphics or illustration work, we do it all, and guarantee to make you look good."
+    },
+    {
+      "title": "Strategy",
+      "description": "Begin with the end in mind. Your goals, plus through our research, planning and evaluations, we will identify the most engaging content, collect relevant data, and balance the stories you want to tell."
+    }
+  ]
+}

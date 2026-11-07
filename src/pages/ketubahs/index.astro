@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro'
+import QuoteForm from '../../components/QuoteForm.astro'
+import { getKetubahs, reader, usd } from '../../lib/content'
+import { hexFor } from '../../lib/colors'
+
+const [ketubahs, page] = await Promise.all([getKetubahs(), reader.singletons.ketubahPage.read()])
+---
+
+<Base title="Ketubahs" description="Custom ketubahs, hand-designed for your wedding day.">
+  <section class="page-hero">
+    <h1>{page?.heading ?? 'Custom Ketubahs'}</h1>
+    <p>{page?.subheading}</p>
+  </section>
+
+  {page?.intro && <div class="prose" style="text-align:center;padding-bottom:36px"><p>{page.intro}</p></div>}
+
+  <div class="wrap">
+    <div class="grid">
+      {
+        ketubahs.map((k) => (
+          <a class="shop-card" href={`/ketubahs/${k.slug}`}>
+            <div class="tile" style={`background:${hexFor(k.tileColor)}`}>
+              {k.photos[0] && <img class="cover" src={k.photos[0]} alt={k.title} loading="lazy" />}
+            </div>
+            <h3>{k.title}</h3>
+            <div class="price">From {usd(k.price)}</div>
+          </a>
+        ))
+      }
+    </div>
+    {ketubahs.length === 0 && <p style="text-align:center;color:var(--muted)">New designs coming soon.</p>}
+  </div>
+
+  <section class="band tint" id="quote" style="margin-top:80px">
+    <h2>{page?.quoteHeading ?? "Don't see what you want?"}</h2>
+    <p style="max-width:560px;margin:16px auto 32px;color:var(--muted)">{page?.quoteText}</p>
+    <QuoteForm ketubahs={ketubahs} />
+  </section>
+</Base>

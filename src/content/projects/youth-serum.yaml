@@ -1,0 +1,42 @@
+{
+  "title": "Icelandic Youth Serum",
+  "published": true,
+  "category": "Packaging",
+  "tileColor": "#2e6d88",
+  "accent": "#810201",
+  "cover": "/images/projects/youth-serum/cover.jpg",
+  "headline": "**Packaging**, **visual identity**, and **email marketing** - everything needed to launch skynICELAND's *Icelandic Youth Serum*.",
+  "description": "A company that prides itself on products built with cleans ingredients, the packaging and promotional materials for the Icelandic Youth Serum takes the same approach. Illustrations and photography of the products red algae reminds the consumer of the brand's mission and trustworthiness.",
+  "industries": "Retail, Health & Beauty",
+  "services": [
+    "Packaging",
+    "Email Marketing"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/youth-serum/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/youth-serum/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/youth-serum/photo-03.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

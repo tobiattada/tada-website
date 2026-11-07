@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro'
+import ProjectGrid from '../components/ProjectGrid.astro'
+import { getFeaturedProjects, getSite, reader } from '../lib/content'
+
+const [{ featured, more }, home, site] = await Promise.all([
+  getFeaturedProjects(),
+  reader.singletons.homepage.read(),
+  getSite(),
+])
+---
+
+<Base>
+  <section class="hero">
+    <h1>{home?.warningTitle ?? 'Warning!'}</h1>
+    <p>{home?.warningSubtitle ?? ''}</p>
+  </section>
+
+  <div class="wrap">
+    <ProjectGrid projects={featured} />
+    {
+      more.length > 0 && (
+        <div class="more">
+          <a class="btn" href="/all-projects">[ Explore more projects ]</a>
+        </div>
+      )
+    }
+  </div>
+
+  <section class="band tint">
+    <h2>Getting married?</h2>
+    <span class="mono">Custom ketubahs, designed for your day</span>
+    <a class="btn solid" href="/ketubahs">Explore ketubahs</a>
+  </section>
+
+  <section class="band" id="contact">
+    <h2>{home?.contactHeading ?? "Let's Make Some Magic!"}</h2>
+    <span class="mono">Contact us at</span>
+    <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+  </section>
+</Base>

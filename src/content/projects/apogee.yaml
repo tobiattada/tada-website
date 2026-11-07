@@ -1,0 +1,70 @@
+{
+  "title": "Apogee Events",
+  "published": true,
+  "category": "Website + Collateral",
+  "tileColor": "#16b4e1",
+  "accent": "#00acd6",
+  "cover": "/images/projects/apogee/cover.jpg",
+  "headline": "A new **website** and **print designs** to showcase *Apogee Events* as a leader in New York's hospitality scene.",
+  "description": "Clean design direction captures Apogee's gourmet catering and prestigious event production. Research into new marketing strategies led to a website that showcases Apogee's range of venues, and features a dynamic inquiry form, adaptable to the unique needs of the event planning process. Business cards and promotional materials were created in tandem with a comprehensive style guide to compliment the company's top-tier position in the industry.",
+  "industries": "Hospitality",
+  "services": [
+    "Website Design",
+    "Front-End Development",
+    "Brand Style Guide",
+    "Print Advertisements",
+    "Pitch Decks",
+    "Art Direction",
+    "Marketing Strategy"
+  ],
+  "website": "https://apogeeevents.com/",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/apogee/photo-01.gif",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/apogee/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/apogee/photo-03.gif",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/apogee/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/apogee/photo-05.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/apogee/photo-06.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

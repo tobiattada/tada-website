@@ -1,0 +1,60 @@
+{
+  "title": "Campus2City",
+  "published": true,
+  "category": "Website + UI/UX",
+  "tileColor": "#8a0129",
+  "accent": "#8a0129",
+  "cover": "/images/projects/campus2city/cover.jpg",
+  "headline": "Intuitive functionality was central to the development of *Campus2city*, a **website experience** for graduates moving to NYC.",
+  "description": "C2C's crown jewel is the 'Design Your Search', a dynamic form that guides the user through a customized apartment search, assisted by clean visuals and direct prompts. The site was built with widgets (accordions and tabs) to keep content organized, digestible, and prepared to grow as resources are added without overwhelming the user.",
+  "industries": "Real Estate",
+  "services": [
+    "Wireframes",
+    "UI/UX Design",
+    "Front-end Development",
+    "User Portal"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/campus2city/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/campus2city/photo-02.gif",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/campus2city/photo-03.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/campus2city/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/campus2city/photo-05.gif",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

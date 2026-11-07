@@ -1,0 +1,34 @@
+{
+  "title": "SkynICELAND OINC",
+  "published": true,
+  "category": "Packaging + Collateral",
+  "tileColor": "#9c94bb",
+  "accent": "#9c94bb",
+  "cover": "/images/projects/oinc/cover.jpg",
+  "headline": "The holiday **packaging** for skynICELAND's *Oxygen Infused Night Cream* treats & calms, from shelf appeal to skin application.",
+  "description": "Specializing in 'Solutions for Stressed Skin', skynICELAND's products all convey a no-nonsense, clean business model. While this design fits the brand, it was also meant to stand out. Night sky illustrations & brush strokes inspire calm, while bold colors help catch one's eye from the shelf for it's limited edition run.",
+  "industries": "Retail, Health & Beauty",
+  "services": [
+    "Packaging",
+    "Illustration"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/oinc/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/oinc/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "House of Potentia",
+  "published": true,
+  "category": "Website + Collateral",
+  "tileColor": "#1c1c1c",
+  "accent": "#73694e",
+  "cover": "/images/projects/potentia/cover.jpg",
+  "headline": "A **fragrance line** formulated by a clinical psychologist, *Potentia* tells the story of how perfumery can unlock human potential.",
+  "description": "Inspired by four dimensions of the human experience - mental, emotional, physical and spiritual - the design style evokes these ethereal themes intrinsic to the brand's mission. Rich, velvety fields of black, gold accents, and collage illustrations layer together to create a luxurious visual identity.",
+  "industries": "Retail, Luxury, Beauty",
+  "services": [
+    "Packaging",
+    "Print Collateral",
+    "Website",
+    "Tarot Card Deck"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/potentia/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/potentia/photo-02.gif",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/potentia/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/potentia/photo-04.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/potentia/photo-05.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/potentia/photo-06.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/potentia/photo-07.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/potentia/photo-08.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/potentia/photo-09.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/potentia/photo-10.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    }
+  ]
+}

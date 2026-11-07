@@ -1,0 +1,21 @@
+colors:
+  - name: Purple
+    hex: '#a3318f'
+  - name: Navy
+    hex: '#2f3e63'
+  - name: Mint
+    hex: '#a9d6c9'
+  - name: Yellow
+    hex: '#f7d46b'
+  - name: Teal
+    hex: '#17a8a4'
+  - name: Coral
+    hex: '#ee6a5b'
+  - name: Sky
+    hex: '#8fc3e8'
+  - name: Blush
+    hex: '#f0c9c4'
+  - name: Sage
+    hex: '#8a9a7b'
+  - name: Charcoal
+    hex: '#303445'

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro'
+import { getProjects, headlineHtml, paragraphs } from '../../lib/content'
+import ImageSlot from '../../components/ImageSlot.astro'
+import { hexFor } from '../../lib/colors'
+
+export async function getStaticPaths() {
+  const projects = await getProjects()
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }))
+}
+
+const { project, next } = Astro.props
+
+---
+
+<Base title={project.title} description={paragraphs(project.description)[0]}>
+  <section class="proj-head" style={`--proj-accent:${hexFor(project.accent)}`}>
+    <div>
+      <h1 set:html={headlineHtml(project.headline || project.title)} />
+      {paragraphs(project.description).map((p) => <p>{p}</p>)}
+    </div>
+    <aside class="proj-meta">
+      {project.industries && <div><h4>Industries</h4>{project.industries}</div>}
+      {
+        project.services.length > 0 && (
+          <div>
+            <h4>Services</h4>
+            <ul>{project.services.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        )
+      }
+      {project.website && <a href={project.website} rel="noopener">Visit website →</a>}
+    </aside>
+  </section>
+
+  <section class="panels">
+    {
+      project.layout.map((row) =>
+        row.discriminant === 'single' ? (
+          <div class="row row-1">
+            <ImageSlot slot={row.value} title={project.title} />
+          </div>
+        ) : (
+          <div class="row row-2">
+            <ImageSlot slot={row.value.left} title={project.title} />
+            <ImageSlot slot={row.value.right} title={project.title} />
+          </div>
+        ),
+      )
+    }
+  </section>
+
+  <div class="next">
+    <div class="mono" style="color:var(--muted);margin-bottom:8px">Next project</div>
+    <a href={`/work/${next.slug}`}>{next.title} →</a>
+  </div>
+</Base>

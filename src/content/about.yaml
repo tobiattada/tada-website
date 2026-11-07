@@ -1,0 +1,33 @@
+{
+  "heading": "The Studio",
+  "body": "Ta-da (exclamation): an imitation of a fanfare, used typically to call attention to an impressive entrance or a dramatic announcement.\n\nA full-service creative agency, we combine your ideas with our passion to develop remarkable visuals that are purposeful, yet seamless — a reveal worthy of the most sincere “TADA!”.",
+  "testimonial": {
+    "quote": "Tobi rocks! Her work is extremely unique in that she really makes sure to take the time to get to know her client in order to deliver a product that aligns with what it stands for. Tobi made sure she understood what I was expressing, and to ask for clarification when necessary. She is also extremely patient and will do whatever it takes to “get it right”. You’re in the best of hands with her!",
+    "name": "Lauren Radcliffe",
+    "role": "branding client"
+  },
+  "sectionsHeading": "How we do it",
+  "sectionsIntro": "In the words of David Copperfield, \"It is the unspoken ethic of all magicians to not reveal the secrets.\" Well, thank god we aren't real magicians. While creativity and passion is the foundation of beautiful visuals, there is more to our success than just being wildly talented.",
+  "sections": [
+    {
+      "title": "Research Strategy",
+      "quote": "Begin with the end in mind",
+      "text": "Every decision we make is informed by the guiding question: what is YOUR end goal? It is easy to veer off course over the term of a project, so we work backwards, laying the path with sights set from get-go guarantees a flawless end result.\n\nBefore putting pen to paper, we dive into the industry, researching competitors and comparable companies. We become experts in your field, developing a solid foundation of knowledge to work from."
+    },
+    {
+      "title": "Storytelling",
+      "quote": "Design is Complexity made simple",
+      "text": "At its core, every project - no matter the complexity - is all about telling a story. Identifying the most meaningful way to connect people with your narrative is skill we pride ourselves on."
+    },
+    {
+      "title": "Design Approach",
+      "quote": "",
+      "text": "We take the information learned from their research, our conversations and your ideas, synthesizing it into remarkable visuals that feel effortless."
+    },
+    {
+      "title": "Continuity",
+      "quote": "",
+      "text": "We hope that our final delivery does not signify the end of our partnership. Whether it is a website that needs to remain up-to-date with the latest technology, or a new print campaign you are ready to tackle, TADA! will be here for you to pick up where we left off. Your brand is a living entity - it is constantly evolving and growing, and we are here for it."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "First Ambassador",
+  "published": true,
+  "category": "Book Covers",
+  "tileColor": "#b0bfc2",
+  "accent": "#02b1af",
+  "cover": "/images/projects/first-ambassador/cover.jpg",
+  "headline": "Wade Fowler's latest **book cover** was **beautifully illustrated** to tell the fantastical tale of *The First Ambassador*.",
+  "description": "A narrative that links the history of the colonial south with a modern-day murder, the concept was to create movement & depth on a 2D surface. The use of overlays, distressed typography, maps, and original artwork mirror the journey of Wade's characters - a dance across the wide expanse of history on Roanoke Island.",
+  "industries": "Retail, Literature",
+  "services": [
+    "Book Design",
+    "Illustration"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/first-ambassador/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/first-ambassador/photo-02.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/first-ambassador/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/first-ambassador/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

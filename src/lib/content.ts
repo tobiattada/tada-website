@@ -1,0 +1,121 @@
+import { createReader } from '@keystatic/core/reader'
+import keystaticConfig from '../../keystatic.config'
+
+export const reader = createReader(process.cwd(), keystaticConfig)
+
+export interface Project {
+  slug: string
+  title: string
+  category: string
+  tileColor: string
+  accent: string
+  cover: string | null
+  headline: string
+  description: string
+  industries: string
+  services: readonly string[]
+  website: string | null
+  published: boolean
+  layout: readonly LayoutRow[]
+}
+
+export interface Slot {
+  image: string | null
+  background: string
+  fill: boolean
+}
+export type LayoutRow =
+  | { discriminant: 'single'; value: Slot }
+  | { discriminant: 'double'; value: { left: Slot; right: Slot } }
+
+/** Every project (including hidden ones): the home-page order first, then the rest by name. */
+export async function getAllProjects(): Promise<Project[]> {
+  const [all, home] = await Promise.all([
+    reader.collections.projects.all(),
+    reader.singletons.homepage.read(),
+  ])
+  const projects: Project[] = all.map(({ slug, entry }) => ({
+    slug,
+    ...entry,
+    title: entry.title as unknown as string,
+    layout: (entry.layout ?? []) as unknown as LayoutRow[],
+  }))
+  const featured = (home?.featured ?? []).filter((s): s is string => Boolean(s))
+  const more = (home?.more ?? []).filter((s): s is string => Boolean(s))
+  const rank = (p: Project) => {
+    const f = featured.indexOf(p.slug)
+    if (f !== -1) return f
+    const m = more.indexOf(p.slug)
+    return m !== -1 ? 1000 + m : Number.MAX_SAFE_INTEGER
+  }
+  return projects.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
+}
+
+/** Published projects only, for the public site. */
+export async function getProjects(): Promise<Project[]> {
+  return (await getAllProjects()).filter((p) => p.published)
+}
+
+export async function getFeaturedProjects() {
+  const [projects, home] = await Promise.all([getProjects(), reader.singletons.homepage.read()])
+  const featured = new Set((home?.featured ?? []).filter(Boolean))
+  return {
+    featured: projects.filter((p) => featured.has(p.slug)),
+    more: projects.filter((p) => !featured.has(p.slug)),
+  }
+}
+
+export interface Ketubah {
+  slug: string
+  title: string
+  price: number
+  sizes: readonly { label: string; price: number }[]
+  languages: readonly string[]
+  tileColor: string
+  photos: readonly (string | null)[]
+  description: string
+  leadTime: string
+}
+
+/** Ketubahs that are available, in the order set on the shop page. */
+export async function getKetubahs(): Promise<Ketubah[]> {
+  const [all, page] = await Promise.all([
+    reader.collections.ketubahs.all(),
+    reader.singletons.ketubahPage.read(),
+  ])
+  const order = (page?.order ?? []).filter((s): s is string => Boolean(s))
+  const rank = (k: Ketubah) => {
+    const i = order.indexOf(k.slug)
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i
+  }
+  return all
+    .filter(({ entry }) => entry.available)
+    .map(({ slug, entry }) => ({
+      slug,
+      ...entry,
+      title: entry.title as unknown as string,
+      price: entry.price ?? 0,
+    }))
+    .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
+}
+
+export async function getSite() {
+  const site = await reader.singletons.site.read()
+  return {
+    email: site?.email || 'tobi@tadagraphicdesign.com',
+    instagram: site?.instagram || '',
+    linkedin: site?.linkedin || '',
+    facebook: site?.facebook || '',
+  }
+}
+
+/** '**dark**' becomes <strong> and '*highlight*' becomes <em> (everything else is escaped). */
+export function headlineHtml(text: string): string {
+  const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return esc.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
+}
+
+export const paragraphs = (text: string | undefined | null) =>
+  (text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+
+export const usd = (n: number) => `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`

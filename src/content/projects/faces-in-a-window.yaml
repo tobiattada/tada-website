@@ -1,0 +1,36 @@
+{
+  "title": "Faces in a Window",
+  "published": true,
+  "category": "Book Cover",
+  "tileColor": "#e48c4c",
+  "accent": "#ca583c",
+  "cover": "/images/projects/faces-in-a-window/cover.jpg",
+  "headline": "Preciously balanced storytelling, the **book cover** for *Faces in a Window* demands attention from its place on shelf, capturing the genre and pulling you in, while retaining the mystery and spoilers of the narrative.",
+  "description": "",
+  "industries": "Retail, Literature",
+  "services": [
+    "Book Design",
+    "Illustration",
+    "Photo manipulation",
+    "Typography"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/faces-in-a-window/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/faces-in-a-window/photo-02.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}

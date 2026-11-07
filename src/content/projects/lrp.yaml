@@ -1,0 +1,50 @@
+{
+  "title": "Lauren Radcliffe",
+  "published": true,
+  "category": "branding",
+  "tileColor": "#deb098",
+  "accent": "#7aa196",
+  "cover": "/images/projects/lrp/cover.jpg",
+  "headline": "A southwest-based **lifestyle photographer**, *Lauren Radcliffe*'s vision for her **brand identity** was to capture her creative soul.",
+  "description": "Abstract art is one of Lauren's passion, so it was also the inspiration for the paint-stroke theme that runs through her branding. The vibrant color palette was born from the Utah landscape: pink-flowered Cacti, baby blue skies that extend for miles, and earthy tones of the desert floor.",
+  "industries": "Photography",
+  "services": [
+    "Brand Identity",
+    "Style Guide",
+    "Print Collateral"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/lrp/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/lrp/photo-02.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/lrp/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/lrp/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}
