@@ -67,6 +67,22 @@ async function turnedUrl(src: string, rotation: number): Promise<string> {
   return URL.createObjectURL(blob)
 }
 
+/** An uploaded file ready to save: large photos are scaled down to 2000 px wide, nothing is cropped. */
+async function prepareFile(file: File): Promise<{ data: Uint8Array; extension: string; filename: string }> {
+  const ext = extOf(file.name)
+  // Animated GIFs and SVGs would be flattened by a redraw, so they are used as they are.
+  if (ext === 'gif' || ext === 'svg') return { data: new Uint8Array(await file.arrayBuffer()), extension: ext, filename: file.name }
+  const url = URL.createObjectURL(file)
+  try {
+    const img = await loadImage(url)
+    const out = ext === 'png' ? 'png' : 'jpg'
+    const data = await renderCrop(url, { x: 0, y: 0, width: img.naturalWidth, height: img.naturalHeight }, 2000, out)
+    return { data, extension: out, filename: `${baseOf(file.name)}.${out}` }
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
+
 const button = (primary = false): React.CSSProperties => ({
   font: `500 14px ${FONT}`,
   padding: '9px 16px',
@@ -268,13 +284,11 @@ function CropImageInput({
   useEffect(() => () => void (pending && URL.revokeObjectURL(pending.src)), [pending])
 
   const chooseFile = async (file: File) => {
-    const ext = extOf(file.name)
-    // Animated GIFs and SVGs would be flattened by a crop, so they are used as they are.
-    if (ext === 'gif' || ext === 'svg') {
-      onChange({ data: new Uint8Array(await file.arrayBuffer()), extension: ext, filename: file.name })
-      return
+    try {
+      onChange(await prepareFile(file))
+    } catch {
+      window.alert('Could not open that image.')
     }
-    setPending({ src: URL.createObjectURL(file), filename: file.name })
   }
 
   const canRecrop = value && value.extension !== 'gif' && value.extension !== 'svg'
@@ -300,7 +314,7 @@ function CropImageInput({
             onClick={() => setPending({ src: previewUrl, filename: value!.filename })}
             style={button()}
           >
-            Crop again
+            Crop or resize
           </button>
         )}
         {value && (
@@ -365,4 +379,155 @@ export function cropImage({
       />
     ),
   }
+}
+
+type Element = { key: string; value: ImageValue; onChange: (v: ImageValue) => void }
+
+function Thumb({ value }: { value: ImageValue }) {
+  const url = useMemo(
+    () => (value ? URL.createObjectURL(new Blob([value.data as BlobPart], { type: mimeFor(value.extension) })) : null),
+    [value],
+  )
+  useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url])
+  return url ? (
+    <img src={url} alt="" style={{ display: 'block', width: '100%', aspectRatio: '1', objectFit: 'cover', borderRadius: 6 }} />
+  ) : (
+    <div style={{ aspectRatio: '1', background: 'rgba(128,128,128,.15)', borderRadius: 6 }} />
+  )
+}
+
+function PhotoList({
+  label,
+  description,
+  elements,
+  onChange,
+}: {
+  label: string
+  description?: string
+  elements: readonly Element[]
+  onChange: (value: readonly { key: string | undefined; value?: ImageValue }[]) => void
+}) {
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [editing, setEditing] = useState<{ key: string; src: string; filename: string } | null>(null)
+  useEffect(() => () => void (editing && URL.revokeObjectURL(editing.src)), [editing])
+
+  const keep = () => elements.map((e) => ({ key: e.key as string | undefined }))
+  const addFiles = async (files: File[]) => {
+    setBusy(true)
+    try {
+      const added: { key: string | undefined; value: ImageValue }[] = []
+      for (const f of files) added.push({ key: undefined, value: await prepareFile(f) })
+      onChange([...keep(), ...added])
+    } catch {
+      window.alert('One of those images could not be opened.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  const move = (i: number, by: number) => {
+    const j = i + by
+    if (j < 0 || j >= elements.length) return
+    const next = keep()
+    ;[next[i], next[j]] = [next[j], next[i]]
+    onChange(next)
+  }
+  const small: React.CSSProperties = { ...button(), padding: '4px 0', flex: 1, fontSize: 13, lineHeight: 1.2 }
+  const current = editing ? elements.find((e) => e.key === editing.key) : null
+
+  return (
+    <div style={{ display: 'grid', gap: 10, fontFamily: FONT, color: 'inherit' }}>
+      <div>
+        <div style={{ fontWeight: 500, fontSize: 14 }}>{label}</div>
+        {description && <div style={{ fontSize: 13, opacity: 0.7, marginTop: 2 }}>{description}</div>}
+      </div>
+
+      {elements.length > 0 && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 10 }}>
+          {elements.map((e, i) => (
+            <div key={e.key} style={{ border: '1px solid rgba(128,128,128,.4)', borderRadius: 8, padding: 6, display: 'grid', gap: 6 }}>
+              <Thumb value={e.value} />
+              <div style={{ display: 'flex', gap: 4 }}>
+                <button type="button" style={small} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move earlier">←</button>
+                <button type="button" style={small} onClick={() => move(i, 1)} disabled={i === elements.length - 1} aria-label="Move later">→</button>
+                <button type="button" style={{ ...small, color: '#b3261e' }} onClick={() => onChange(keep().filter((_, n) => n !== i))} aria-label="Remove">✕</button>
+              </div>
+              {e.value && e.value.extension !== 'gif' && e.value.extension !== 'svg' && (
+                <button
+                  type="button"
+                  style={small}
+                  onClick={() =>
+                    setEditing({
+                      key: e.key,
+                      src: URL.createObjectURL(new Blob([e.value!.data as BlobPart], { type: mimeFor(e.value!.extension) })),
+                      filename: e.value!.filename,
+                    })
+                  }
+                >
+                  Crop or resize
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div>
+        <button type="button" style={button()} disabled={busy} onClick={() => fileRef.current?.click()}>
+          {busy ? 'Adding…' : elements.length ? 'Add more photos' : 'Add photos'}
+        </button>
+        <span style={{ fontSize: 13, opacity: 0.65, marginLeft: 10 }}>Pick as many as you like at once.</span>
+      </div>
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? [])
+          e.target.value = ''
+          if (files.length) void addFiles(files)
+        }}
+      />
+
+      {editing && current && (
+        <CropDialog
+          src={editing.src}
+          filename={editing.filename}
+          defaultShape="orig"
+          onCancel={() => setEditing(null)}
+          onDone={(v) => {
+            current.onChange(v)
+            setEditing(null)
+          }}
+        />
+      )}
+    </div>
+  )
+}
+
+/** A list of photos: add many at once, nothing is cropped until you press "Crop or resize" on one. */
+export function photoList({
+  label,
+  description,
+  directory,
+  publicPath,
+  itemLabel,
+}: {
+  label: string
+  description?: string
+  directory: string
+  publicPath: string
+  itemLabel?: (props: { value: ImageValue }) => string
+}) {
+  const arr = fields.array(fields.image({ label: 'Photo', directory, publicPath }), {
+    label,
+    description,
+    itemLabel: itemLabel as never,
+  })
+  return {
+    ...arr,
+    Input: (props: any) => <PhotoList label={label} description={description} elements={props.elements} onChange={props.onChange} />,
+  } as typeof arr
 }

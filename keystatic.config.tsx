@@ -1,6 +1,6 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
 import { colorField, colorPickerField } from './src/lib/colorField'
-import { cropImage } from './src/lib/cropImageField'
+import { cropImage, photoList } from './src/lib/cropImageField'
 import { optionListField } from './src/lib/optionListField'
 
 const projectImage = (label: string, defaultShape: 'orig' | 'tile' = 'orig') =>
@@ -237,18 +237,13 @@ export default config({
           publicPath: '/images/ketubahs/',
           defaultShape: 'tile',
         }),
-        photos: fields.array(
-          cropImage({
-            label: 'Photo',
-            directory: 'public/images/ketubahs',
-            publicPath: '/images/ketubahs/',
-          }),
-          {
-            label: 'Photos on the ketubah page (drag to reorder)',
-            description: 'The first one is the big photo when the page opens, and the tile picture if there is no title image.',
-            itemLabel: (p) => p.value?.filename ?? 'Photo',
-          },
-        ),
+        photos: photoList({
+          label: 'Photos on the ketubah page',
+          description:
+            'The first one is the big photo when the page opens, and the tile picture if there is no title image. Add several at once, then use the arrows to reorder.',
+          directory: 'public/images/ketubahs',
+          publicPath: '/images/ketubahs/',
+        }),
         description: fields.text({ label: 'Description', multiline: true }),
         leadTime: fields.text({
           label: 'Lead time',
