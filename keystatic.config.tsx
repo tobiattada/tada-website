@@ -75,8 +75,8 @@ export default config({
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage'],
       Shop: ['ketubahs', 'ketubahPage'],
-      Pages: ['services', 'about'],
-      Settings: ['site', 'palette'],
+      Pages: ['services', 'about', 'contactSection'],
+      Settings: ['site', 'siteColors', 'palette'],
     },
   },
 
@@ -265,15 +265,45 @@ export default config({
         }),
         featured: fields.array(fields.relationship({ label: 'Project', collection: 'projects' }), {
           label: 'Projects on the home page (drag to reorder)',
-          description: 'The first ones show first. Everything else is under "Explore more projects".',
+          description: 'The first ones show first. Everything else is found through the "View All Work" button.',
           itemLabel: (p) => p.value ?? 'Choose a project',
         }),
         more: fields.array(fields.relationship({ label: 'Project', collection: 'projects' }), {
-          label: 'More projects, after "Explore more projects" (drag to reorder)',
+          label: 'More projects, after the home page ones (drag to reorder)',
           description: 'Shown on the Work page after the home page projects. Anything not listed anywhere appears last, A to Z.',
           itemLabel: (p) => p.value ?? 'Choose a project',
         }),
-        contactHeading: fields.text({ label: 'Contact heading', defaultValue: "Let's Make Some Magic!" }),
+        showMarried: fields.checkbox({
+          label: 'Show the "Getting married?" section',
+          description: 'The tinted band above the contact section at the bottom of the home page.',
+          defaultValue: true,
+        }),
+        marriedHeading: fields.text({ label: '"Getting married?" heading', defaultValue: 'Getting married?' }),
+        marriedText: fields.text({
+          label: '"Getting married?" line',
+          defaultValue: 'Custom ketubahs, designed for your day',
+        }),
+        marriedButtonLabel: fields.text({ label: '"Getting married?" button text', defaultValue: 'Explore ketubahs' }),
+        marriedButtonLink: fields.text({
+          label: '"Getting married?" button link',
+          description: 'A page on this site such as /ketubahs, or a full web address.',
+          defaultValue: '/ketubahs',
+        }),
+      },
+    }),
+
+    contactSection: singleton({
+      label: 'Contact section',
+      path: 'src/content/contact-section',
+      previewUrl: '/',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Heading', defaultValue: "Let's Make Some Magic!" }),
+        line: fields.text({ label: 'Line above the email', defaultValue: 'Contact us at' }),
+        email: fields.text({
+          label: 'Email shown',
+          description: 'Leave empty to use the contact email in Site settings.',
+        }),
       },
     }),
 
@@ -401,6 +431,25 @@ export default config({
       },
     }),
 
+    siteColors: singleton({
+      label: 'Site colours',
+      path: 'src/content/site-colors',
+      previewUrl: '/',
+      format: { data: 'yaml' },
+      schema: {
+        accent: colorField({
+          label: 'Accent colour',
+          description:
+            'The main highlight colour across the whole site: selected options, badges, links, focus outlines. Individual projects keep their own accent. Saved after you publish.',
+          defaultValue: '#17a8a4',
+        }),
+        background: colorField({
+          label: 'Page background',
+          description: 'The background behind every page. Keep it light so the text stays readable.',
+          defaultValue: '#f6f1ea',
+        }),
+      },
+    }),
     site: singleton({
       label: 'Site settings',
       path: 'src/content/site',

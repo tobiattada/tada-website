@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
-import { getSite } from '../lib/content'
+import { getContact, getSite, getSiteColors } from '../lib/content'
+import { normalizeColor } from '../lib/colors'
 
 interface Props {
   title?: string
@@ -8,6 +9,11 @@ interface Props {
 }
 const { title, description = 'Tobi Afran Design Associates: branding, websites, packaging and custom ketubahs.' } = Astro.props
 const site = await getSite()
+const colors = await getSiteColors()
+const themeCss = `html:root{--accent:${normalizeColor(colors.accent, '#17a8a4')};--bg:${normalizeColor(colors.background, '#f6f1ea')}}`
+const contact = await getContact()
+// Every page ends with the contact section, except checkout where it would only distract.
+const showContact = !Astro.url.pathname.startsWith('/checkout')
 const pageTitle = title ? `${title} | TADA! Tobi Afran Design Associates` : 'TADA! Tobi Afran Design Associates'
 ---
 
@@ -22,16 +28,21 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design Associates` : 'TAD
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
     <title>{pageTitle}</title>
+    <style is:inline set:html={themeCss}></style>
   </head>
   <body>
     <header class="site-header">
-      <a href="/" aria-label="TADA! home"><img src="/tada-logo.svg" alt="TADA! Tobi Afran Design Associates" /></a>
+      <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false">
+        <span>MENU</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <a class="logo" href="/" aria-label="TADA! home"><img src="/tada-logo.svg" alt="TADA! Tobi Afran Design Associates" /></a>
+      <a class="contact-btn" href={showContact ? '#contact' : '/#contact'} aria-label="Contact">
+        <span>CONTACT</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6.5L20.5 7" /></svg>
+      </a>
     </header>
 
-    <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false">
-      <span>MENU</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-    </button>
     <div class="menu-overlay" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
       <button class="menu-close" id="menu-close" aria-label="Close menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
@@ -42,11 +53,20 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design Associates` : 'TAD
         <a href="/ketubahs">Ketubahs</a>
         <a href="/services">Services</a>
         <a href="/about">About</a>
-        <a href="/#contact">Contact</a>
       </nav>
     </div>
 
     <slot />
+
+    {
+      showContact && (
+        <section class="band" id="contact">
+          <h2>{contact.heading}</h2>
+          {contact.line && <span class="mono">{contact.line}</span>}
+          <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>
+        </section>
+      )
+    }
 
     <footer class="site-footer">
       <nav>
@@ -61,7 +81,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design Associates` : 'TAD
         {site.instagram && <a href={site.instagram}>Ig</a>}
         {site.linkedin && <a href={site.linkedin}>In</a>}
       </div>
-      <div>©{new Date().getFullYear()} Tobi Afran Design Associates · <a href="/keystatic">Admin</a></div>
+      <div>©{new Date().getFullYear()} Tobi Afran Design + Arts · <a href="/keystatic">Admin</a></div>
     </footer>
 
     <script is:inline>

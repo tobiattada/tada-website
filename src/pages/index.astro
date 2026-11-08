@@ -21,21 +21,20 @@ const [{ featured, more }, home, site] = await Promise.all([
     {
       more.length > 0 && (
         <div class="more">
-          <a class="btn" href="/all-projects">[ Explore more projects ]</a>
+          <a class="btn" href="/all-projects">View All Work</a>
         </div>
       )
     }
   </div>
 
-  <section class="band tint">
-    <h2>Getting married?</h2>
-    <span class="mono">Custom ketubahs, designed for your day</span>
-    <a class="btn solid" href="/ketubahs">Explore ketubahs</a>
-  </section>
+  {
+    (home?.showMarried ?? true) && (
+      <section class="band tint">
+        <h2>{home?.marriedHeading || 'Getting married?'}</h2>
+        <span class="mono">{home?.marriedText ?? 'Custom ketubahs, designed for your day'}</span>
+        <a class="btn solid" href={home?.marriedButtonLink || '/ketubahs'}>{home?.marriedButtonLabel || 'Explore ketubahs'}</a>
+      </section>
+    )
+  }
 
-  <section class="band" id="contact">
-    <h2>{home?.contactHeading ?? "Let's Make Some Magic!"}</h2>
-    <span class="mono">Contact us at</span>
-    <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
-  </section>
 </Base>

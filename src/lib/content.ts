@@ -140,6 +140,22 @@ export async function getSite() {
   }
 }
 
+/** The contact section shown at the bottom of every page (Pages > Contact section). */
+export async function getContact() {
+  const [c, site] = await Promise.all([reader.singletons.contactSection.read(), getSite()])
+  return {
+    heading: c?.heading || "Let's Make Some Magic!",
+    line: c?.line ?? 'Contact us at',
+    email: c?.email || site.email,
+  }
+}
+
+/** The site-wide colours set in the admin (Settings > Site colours). */
+export async function getSiteColors() {
+  const c = await reader.singletons.siteColors.read()
+  return { accent: c?.accent || '#17a8a4', background: c?.background || '#f6f1ea' }
+}
+
 /** '**dark**' becomes <strong> and '*highlight*' becomes <em> (everything else is escaped). */
 export function headlineHtml(text: string): string {
   const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

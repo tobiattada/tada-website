@@ -17,6 +17,7 @@ const total = order.itemTotal + order.shippingFee
     <h1>Your order</h1>
   </section>
   <div class="prose" style="max-width:600px">
+    <a class="back mono" href={`/ketubahs/${order.ketubah.slug}`} style="display:inline-block">← Back to {order.ketubah.title}</a>
     <div class="summary">
       <div class="row"><span>{order.ketubah.title}</span><span>{usd(order.itemTotal)}</span></div>
       {order.size && <div class="row" style="color:var(--muted)"><span>Size</span><span>{order.size.label}</span></div>}
@@ -60,8 +61,8 @@ const total = order.itemTotal + order.shippingFee
         Link to your own text (only if you chose to submit it)
         <input name="textLink" type="url" placeholder="https://docs.google.com/…" />
       </label>
-      <button class="btn solid" type="submit" id="pay">Continue to secure payment</button>
-      <p style="margin:0;color:var(--muted);font-size:.88rem">
+      <button class="btn solid" type="submit" id="pay" style="justify-self:center">Continue to secure payment</button>
+      <p style="margin:0;color:var(--muted);font-size:.88rem;text-align:center">
         You'll enter your shipping address and card on Stripe's secure payment page. Your card details never touch this site.
       </p>
       <div class="msg" id="err" hidden style="background:#fdecec;color:#8a2a2a"></div>
