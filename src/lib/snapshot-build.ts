@@ -7,6 +7,8 @@ export interface Snapshot {
   shippingFee: number
   shippingCountries: string
   palette: { name: string; hex: string }[]
+  standardSizes: { label: string; price: number | null }[]
+  standardLanguages: { label: string; price: number | null }[]
 }
 
 /** Everything the server-side routes need from the content, gathered in one go. */
@@ -27,5 +29,7 @@ export async function buildSnapshot(): Promise<Snapshot> {
     shippingFee: Number(page?.shippingFee) || 0,
     shippingCountries: page?.shippingCountries || 'US',
     palette: colors.length ? colors : DEFAULT_PALETTE,
+    standardSizes: (page?.standardSizes ?? []).map((o) => ({ label: o.label, price: o.price ?? null })),
+    standardLanguages: (page?.standardLanguages ?? []).map((o) => ({ label: o.label, price: o.price ?? null })),
   }
 }

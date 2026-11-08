@@ -119,14 +119,26 @@ export async function getKetubahs(): Promise<Ketubah[]> {
     const i = order.indexOf(k.slug)
     return i === -1 ? Number.MAX_SAFE_INTEGER : i
   }
+  // A ketubah with its own sizes / languages uses those; otherwise it gets the standard ones from the shop page.
+  const standardSizes = (page?.standardSizes ?? []).map((s) => ({ label: s.label, price: s.price ?? 0 }))
+  const standardLanguages = (page?.standardLanguages ?? []).map((l) => ({ label: l.label, price: l.price ?? null }))
   return all
     .filter(({ entry }) => entry.available)
-    .map(({ slug, entry }) => ({
-      slug,
-      ...entry,
-      title: entry.title as unknown as string,
-      price: entry.price ?? 0,
-    }))
+    .map(({ slug, entry }) => {
+      const own = (entry.sizes ?? []).filter((s) => typeof s.price === 'number').map((s) => ({ label: s.label, price: s.price as number }))
+      const sizes = own.length ? own : standardSizes
+      const languageOptions = entry.languageOptions?.length
+        ? entry.languageOptions.map((l) => ({ label: l.label, price: l.price ?? null }))
+        : standardLanguages
+      return {
+        slug,
+        ...entry,
+        title: entry.title as unknown as string,
+        sizes,
+        languageOptions,
+        price: sizes.length ? Math.min(...sizes.map((s) => s.price)) : (entry.price ?? 0),
+      }
+    })
     .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
 }
 

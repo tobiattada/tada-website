@@ -1,6 +1,7 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
 import { colorField, colorPickerField } from './src/lib/colorField'
 import { cropImage } from './src/lib/cropImageField'
+import { optionListField } from './src/lib/optionListField'
 
 const projectImage = (label: string, defaultShape: 'orig' | 'tile' = 'orig') =>
   cropImage({
@@ -192,36 +193,28 @@ export default config({
         }),
         price: fields.number({
           label: 'Starting price (USD)',
-          description: 'Shown as "From $…" on the shop page.',
-          validation: { isRequired: true, min: 0 },
+          description: 'Only used when there are no sizes at all. Otherwise the shop page shows "From" the lowest size price.',
+          validation: { min: 0 },
         }),
-        sizes: fields.array(
-          fields.object({
-            label: fields.text({ label: 'Size', description: 'e.g. 16 x 20 in' }),
-            price: fields.number({ label: 'Price (USD)', validation: { isRequired: true, min: 0 } }),
-          }),
-          {
-            label: 'Sizes and prices',
-            itemLabel: (p) => `${p.fields.label.value || 'Size'} — $${p.fields.price.value ?? ''}`,
-          },
-        ),
-        languageOptions: fields.array(
-          fields.object({
-            label: fields.text({ label: 'Language', description: 'e.g. Hebrew, English, Hebrew + English, Aramaic' }),
-            price: fields.number({
-              label: 'Extra cost (USD)',
-              description: 'Leave empty if there is no extra cost.',
-              validation: { min: 0 },
-            }),
-          }),
-          {
-            label: 'Text languages',
-            description:
-              "The language choices shown on this ketubah's page. The first one is selected by default. Leave empty to hide the choice.",
-            itemLabel: (p) =>
-              `${p.fields.label.value || 'Language'}${p.fields.price.value ? ` + $${p.fields.price.value}` : ''}`,
-          },
-        ),
+        sizes: optionListField({
+          label: 'Sizes and prices (this ketubah only)',
+          description:
+            'Leave empty to use the standard sizes from the Ketubah shop page. Add sizes here, or copy the standard ones and edit them, to replace the standard ones for this ketubah.',
+          source: 'sizes',
+          labelName: 'Size',
+          labelHint: 'e.g. 20 x 20 in',
+          priceName: 'Price (USD)',
+          priceRequired: true,
+        }),
+        languageOptions: optionListField({
+          label: 'Text languages (this ketubah only)',
+          description:
+            'Leave empty to use the standard languages from the Ketubah shop page. The first one is selected by default.',
+          source: 'languages',
+          labelName: 'Language',
+          labelHint: 'e.g. Hebrew + English',
+          priceName: 'Extra cost (USD)',
+        }),
         personalization: personalizationOptions(
           'Personalization options',
           "Large choice cards shown on this ketubah's page. Leave empty to use the standard options from the Ketubah shop page.",
@@ -319,6 +312,35 @@ export default config({
           defaultValue: 'Hand-designed for your wedding day',
         }),
         intro: fields.text({ label: 'Intro paragraph', multiline: true }),
+        standardSizes: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Size', description: 'e.g. 20 x 20 in' }),
+            price: fields.number({ label: 'Price (USD)', validation: { isRequired: true, min: 0 } }),
+          }),
+          {
+            label: 'Standard sizes and prices',
+            description:
+              'Used on every ketubah that does not have its own sizes. To change one design, add sizes on that ketubah and they replace these.',
+            itemLabel: (p) => `${p.fields.label.value || 'Size'} — $${p.fields.price.value ?? ''}`,
+          },
+        ),
+        standardLanguages: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Language', description: 'e.g. Hebrew, English, Hebrew + English' }),
+            price: fields.number({
+              label: 'Extra cost (USD)',
+              description: 'Leave empty if there is no extra cost.',
+              validation: { min: 0 },
+            }),
+          }),
+          {
+            label: 'Standard text languages',
+            description:
+              'Used on every ketubah that does not have its own text languages. The first one is selected by default.',
+            itemLabel: (p) =>
+              `${p.fields.label.value || 'Language'}${p.fields.price.value ? ` + $${p.fields.price.value}` : ''}`,
+          },
+        ),
         shippingFee: fields.number({
           label: 'Shipping fee (USD)',
           description: 'Charged once per order at checkout. Leave empty for free shipping. Set this before taking real orders.',

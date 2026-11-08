@@ -39,3 +39,14 @@ personalization:
       expert layout adjustments to fit the artwork.
     price: null
     preselected: false
+standardSizes:
+  - label: 18 x 18 in
+    price: 325
+  - label: 20 x 20 in
+    price: 370
+  - label: 22 x 22 in
+    price: 420
+standardLanguages:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English
+    price: 50
