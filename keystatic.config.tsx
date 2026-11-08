@@ -76,7 +76,7 @@ export default config({
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage'],
       Shop: ['ketubahs', 'ketubahPage'],
-      Pages: ['services', 'about', 'contactSection'],
+      Pages: ['about', 'services', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
   },
@@ -399,12 +399,17 @@ export default config({
     }),
 
     services: singleton({
-      label: 'Services page',
+      label: 'Services (on the About page)',
       path: 'src/content/services',
-      previewUrl: '/services',
+      previewUrl: '/about#services',
       format: { data: 'yaml' },
       schema: {
-        intro: fields.text({ label: 'Intro', multiline: true }),
+        heading: fields.text({
+          label: 'Headline',
+          description: 'The title of the Services section on the About page.',
+          defaultValue: 'Services',
+        }),
+        intro: fields.text({ label: 'Line under the headline', multiline: true }),
         items: fields.array(
           fields.object({
             title: fields.text({ label: 'Service' }),
@@ -421,7 +426,8 @@ export default config({
       previewUrl: '/about',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({ label: 'Heading', multiline: true }),
+        title: fields.text({ label: 'Headline', description: 'The big title at the top of the page.', defaultValue: 'About' }),
+        heading: fields.text({ label: 'Line under the headline', multiline: true }),
         body: fields.text({
           label: 'Intro text',
           description: 'Press Enter twice to start a new paragraph.',

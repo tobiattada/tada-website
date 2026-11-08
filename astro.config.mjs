@@ -13,6 +13,8 @@ export default defineConfig({
   integrations: [react(), keystatic()],
   adapter: building ? cloudflare({ prerenderEnvironment: 'node' }) : undefined,
   output: 'static',
+  // Services now lives on the About page; old links still work.
+  redirects: { '/services': '/about#services' },
   vite: {
     resolve: {
       alias: building ? {} : { 'cloudflare:workers': fileURLToPath(new URL('./src/lib/cf-stub.ts', import.meta.url)) },
