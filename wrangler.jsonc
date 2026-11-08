@@ -1,7 +1,9 @@
 {
   "name": "tada-website",
   "compatibility_date": "2026-01-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
   "assets": { "binding": "ASSETS" },
+  // Keep the settings typed into the Cloudflare dashboard when this file deploys (otherwise they are wiped).
+  "keep_vars": true,
   "observability": { "enabled": true }
 }
