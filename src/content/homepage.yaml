@@ -1,36 +1,34 @@
-{
-  "warningTitle": "Warning!",
-  "warningSubtitle": "[ the following content may be graphic ]",
-  "featured": [
-    "raisethebar",
-    "cinzia",
-    "chai",
-    "morningsideeval",
-    "swagbox",
-    "tribecarooftopnyc",
-    "spantran",
-    "audreys"
-  ],
-  "more": [
-    "youth-serum",
-    "chai2021",
-    "campus2city",
-    "oinc",
-    "lrp",
-    "popsugar",
-    "bookcovers",
-    "potentia",
-    "apogee",
-    "21main",
-    "seasidecafe",
-    "shortcut",
-    "ramah",
-    "faces-in-a-window",
-    "first-ambassador",
-    "coloringbook",
-    "don-quixote",
-    "lullaby",
-    "moodtea",
-    "tesera"
-  ]
-}
+warningTitle: Warning!
+warningSubtitle: '[ the following content may be graphic ]'
+featured:
+  - raisethebar
+  - cinzia
+  - chai
+  - morningsideeval
+  - swagbox
+  - tribecarooftopnyc
+  - spantran
+  - audreys
+more:
+  - youth-serum
+  - chai2021
+  - campus2city
+  - oinc
+  - lrp
+  - popsugar
+  - bookcovers
+  - potentia
+  - apogee
+  - 21main
+  - seasidecafe
+  - shortcut
+  - ramah
+  - faces-in-a-window
+  - first-ambassador
+  - coloringbook
+  - don-quixote
+  - lullaby
+  - moodtea
+  - tesera
+showMarried: true
+marriedHeading: Invitations & Ketubahs
