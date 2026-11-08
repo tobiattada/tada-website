@@ -21,7 +21,7 @@ const [ketubahs, page] = await Promise.all([getKetubahs(), reader.singletons.ket
         ketubahs.map((k) => (
           <a class="shop-card" href={`/ketubahs/${k.slug}`}>
             <div class="tile" style={`background:${hexFor(k.tileColor)}`}>
-              {k.photos[0] && <img class="cover" src={k.photos[0]} alt={k.title} loading="lazy" />}
+              {(k.cover || k.photos[0]) && <img class="cover" src={(k.cover || k.photos[0])!} alt={k.title} loading="lazy" />}
             </div>
             <h3>{k.title}</h3>
             <div class="price">From {usd(k.price)}</div>

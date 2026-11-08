@@ -87,6 +87,7 @@ export interface Ketubah {
   sizes: readonly { label: string; price: number }[]
   languageOptions: readonly { label: string; price: number | null }[]
   tileColor: string
+  cover?: string | null
   photos: readonly (string | null)[]
   description: string
   leadTime: string

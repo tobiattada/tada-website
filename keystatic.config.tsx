@@ -223,6 +223,14 @@ export default config({
           label: 'Tile colour',
           defaultValue: 'blush',
         }),
+        cover: cropImage({
+          label: 'Title image',
+          description:
+            'The picture on this ketubah\'s tile on the shop page. Leave empty to use the first photo below.',
+          directory: 'public/images/ketubahs',
+          publicPath: '/images/ketubahs/',
+          defaultShape: 'tile',
+        }),
         photos: fields.array(
           cropImage({
             label: 'Photo',
@@ -230,7 +238,8 @@ export default config({
             publicPath: '/images/ketubahs/',
           }),
           {
-            label: 'Photos (first one is the cover; drag to reorder)',
+            label: 'Photos on the ketubah page (drag to reorder)',
+            description: 'The first one is the big photo when the page opens, and the tile picture if there is no title image.',
             itemLabel: (p) => p.value?.filename ?? 'Photo',
           },
         ),
