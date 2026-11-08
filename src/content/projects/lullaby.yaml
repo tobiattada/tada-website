@@ -1,7 +1,7 @@
-<<<<<<< Updated upstream
 title: Lullaby
 published: false
-category: Book Cover
+categories:
+  - book-cover
 tileColor: '#6c7eca'
 accent: '#1779ba'
 cover: /images/projects/lullaby/cover.jpg
@@ -34,49 +34,3 @@ layout:
       image: /images/projects/lullaby/layout/2/value/image.jpg
       background: none
       fill: true
-=======
-{
-  "title": "Lullaby",
-  "published": true,
-  "categories": [
-    "book-cover"
-  ],
-  "tileColor": "#6c7eca",
-  "accent": "#1779ba",
-  "cover": "/images/projects/lullaby/cover.jpg",
-  "headline": "This **book cover concept** for *Lullaby* captures the dark humor of Chuck Palahniuk's writing.",
-  "description": "Infused with motifs of the story, shards of wallpaper represent a deadly, sadistic story line, while the whimsical color palette and Victorian typography convey themes of innocence. The shattered title peaks the customer's interest in the story line and serves as a focal point to draw the eye's attention from amidst a sea of other covers when on display.",
-  "industries": "Retail, Literature",
-  "services": [
-    "Book Design Concept",
-    "Illustration"
-  ],
-  "website": "",
-  "layout": [
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/lullaby/photo-01.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/lullaby/photo-02.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/lullaby/photo-03.jpg",
-        "background": "none",
-        "fill": true
-      }
-    }
-  ]
-}
->>>>>>> Stashed changes
