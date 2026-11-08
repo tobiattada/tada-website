@@ -1,9 +1,9 @@
 heading: Custom Ketubahs
 subheading: Hand-painted and hand-written watercolor ketubahs, made-to-order.
 intro: >-
-  Every ketubah is handmade to order, watercolor and calligraphy. From the
-  overall design to the text you choose, the ketubah is a meaningful, beautiful
-  piece to hold close from under the chuppah and through a lifetime together. 
+  Every ketubah is made-to-order, from the hand-painted watercolor artwork and
+  to custom text selections, the ketubah is a meaningful, beautiful piece to
+  hold close from under the chuppah and through a lifetime together. 
 standardSizes:
   - label: 18 x 18 in
     price: 325
@@ -35,11 +35,13 @@ personalization:
       layout adjustments to fit the artwork.
     preselected: false
 disclaimer: >-
-  Sample disclaimer. Replace this with your standard terms, shipping and returns
-  note in the admin (Shop page → Disclaimer).
+  Rush orders with less than 4 weeks before their wedding date should submit a
+  custom quote request below. You will receive a response within 24 hours. 
 
 
-  Colors may vary slightly between your screen and the printed piece.
+  US Standard Shipping is included / Expedited US Shipping, Canada and Other
+  International orders incur an additional shipping surcharge to cover higher
+  local fulfillment and delivery costs.
 order:
   - blue-and-green-foliage-ketubah
   - wildflower-ketubah
