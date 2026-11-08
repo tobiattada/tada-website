@@ -1,42 +1,36 @@
-{
-  "title": "Don Quixote",
-  "published": true,
-  "category": "Book Cover",
-  "tileColor": "#268291",
-  "accent": "#0a0a0a",
-  "cover": "/images/projects/don-quixote/cover.jpg",
-  "headline": "\"When life itself seems lunatic, who knows where madness lies?\" - A **book cover concept** that captures the essence of *Don Quixote*.",
-  "description": "A die-cut cover flap captures the insanity Don Quixote. On the outside, he is a man of advanced age, hunched atop a squat donkey. Peel back the layer of reality to the inside of Don Quixote's delusional mind: a gallant knight, full of life, charging ahead on a mission to civilize. The iconic windmill, featured on the back, reinforces these two realities: a diminutive icon, yet bursting with color.",
-  "industries": "Retail, Literature",
-  "services": [
-    "Book Design Concept",
-    "Illustration"
-  ],
-  "website": "",
-  "layout": [
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/don-quixote/photo-01.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/don-quixote/photo-02.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/don-quixote/photo-03.jpg",
-        "background": "none",
-        "fill": true
-      }
-    }
-  ]
-}
+title: Don Quixote
+published: false
+category: Book Cover
+tileColor: '#268291'
+accent: '#0a0a0a'
+cover: /images/projects/don-quixote/cover.jpg
+headline: >-
+  "When life itself seems lunatic, who knows where madness lies?" - A **book
+  cover concept** that captures the essence of *Don Quixote*.
+description: >-
+  A die-cut cover flap captures the insanity Don Quixote. On the outside, he is
+  a man of advanced age, hunched atop a squat donkey. Peel back the layer of
+  reality to the inside of Don Quixote's delusional mind: a gallant knight, full
+  of life, charging ahead on a mission to civilize. The iconic windmill,
+  featured on the back, reinforces these two realities: a diminutive icon, yet
+  bursting with color.
+industries: Retail, Literature
+services:
+  - Book Design Concept
+  - Illustration
+layout:
+  - discriminant: single
+    value:
+      image: /images/projects/don-quixote/layout/0/value/image.jpg
+      background: none
+      fill: true
+  - discriminant: single
+    value:
+      image: /images/projects/don-quixote/layout/1/value/image.jpg
+      background: none
+      fill: true
+  - discriminant: single
+    value:
+      image: /images/projects/don-quixote/layout/2/value/image.jpg
+      background: none
+      fill: true
