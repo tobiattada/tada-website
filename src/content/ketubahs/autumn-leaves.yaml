@@ -1,0 +1,22 @@
+title: 'Autumn Leaves '
+available: true
+price: 260
+sizes:
+  - label: 16 x 16 in
+    price: 260
+  - label: 18 x 18 in
+    price: 275
+  - label: 20 x 20 in
+    price: 300
+  - label: 22 x 22 in
+    price: 325
+languageOptions:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English
+    price: 50
+personalization: []
+tileColor: '#f0c9c4'
+cover: /images/ketubahs/autumn-leaves/cover.jpg
+photos:
+  - /images/ketubahs/autumn-leaves/photos/0.jpg
+leadTime: Ships in 3–4 weeks
