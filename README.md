@@ -33,7 +33,7 @@ After payment Stripe calls `POST /api/stripe-webhook` (signature checked). That 
 paid Ketubah project to the Freelance Tracker (once per order) and emails you and the buyer.
 Quote requests go `POST /api/quote` -> the same function -> an email to you.
 
-Settings (Netlify > Site configuration > Environment variables; for local testing put them in `.env`):
+Settings (Cloudflare > Workers & Pages > tada-website > Settings > Variables and Secrets; for local testing put them in `.env`):
 
 | Name | What it is |
 |---|---|
@@ -53,3 +53,10 @@ Supabase secrets: `ORDER_FUNCTION_SECRET` (above), optional `ORDER_NOTIFY_EMAIL`
 - Set the shipping fee and countries (Admin > Ketubah shop page) and decide on sales tax.
 - Ketubah prices are samples (the old site has no prices), and the shop disclaimer is sample text.
 - Wedding invitations are not imported yet (skipped on purpose).
+
+## Hosting (Cloudflare)
+
+The site is built and hosted on Cloudflare Workers (static pages plus the admin, checkout and Stripe webhook routes).
+Each push to GitHub triggers a build. Build settings: build command `npm run build`, deploy command `npx wrangler deploy`,
+variable `NODE_VERSION=22`. Server routes cannot read files on Cloudflare, so the build writes `/snapshot.json`
+(prices, options, shipping, palette) and the checkout and admin swatches read that. Locally, `astro dev` runs as plain Node.

@@ -1,4 +1,4 @@
-import { getKetubahs, getPersonalization, reader } from './content'
+import { loadSnapshot } from './snapshot'
 import type { Ketubah, PersonalizationOption } from './content'
 
 export interface OrderQuote {
@@ -24,10 +24,10 @@ export async function quoteOrder(
   lang: unknown,
   opt: unknown,
 ): Promise<OrderQuote | null> {
-  const ketubah = (await getKetubahs()).find((k) => k.slug === slug)
+  const snapshot = await loadSnapshot()
+  const ketubah = snapshot.ketubahs.find((k) => k.slug === slug)
   if (!ketubah) return null
-  const { options } = await getPersonalization(ketubah)
-  const page = await reader.singletons.ketubahPage.read()
+  const options = ketubah.options
 
   const sizeIndex = clampIndex(size, ketubah.sizes.length)
   const langIndex = clampIndex(lang, ketubah.languageOptions.length)
@@ -45,8 +45,8 @@ export async function quoteOrder(
     optIndex,
     option,
     itemTotal: (sizeChoice?.price ?? ketubah.price) + (language?.price ?? 0) + (option?.price ?? 0),
-    shippingFee: Math.max(Number(page?.shippingFee) || 0, 0),
-    shippingCountries: (page?.shippingCountries || 'US')
+    shippingFee: Math.max(snapshot.shippingFee, 0),
+    shippingCountries: snapshot.shippingCountries
       .split(/[\s,]+/)
       .map((c) => c.trim().toUpperCase())
       .filter((c) => /^[A-Z]{2}$/.test(c)),

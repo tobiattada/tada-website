@@ -1,7 +1,8 @@
 import { createReader } from '@keystatic/core/reader'
 import keystaticConfig from '../../keystatic.config'
 
-export const reader = createReader(process.cwd(), keystaticConfig)
+// astro.config.mjs records the project folder; while building for Cloudflare the working folder is not it.
+export const reader = createReader(process.env.TADA_ROOT || process.cwd(), keystaticConfig)
 
 export interface Project {
   slug: string
@@ -136,4 +137,4 @@ export function headlineHtml(text: string): string {
 export const paragraphs = (text: string | undefined | null) =>
   (text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
 
-export const usd = (n: number) => `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
+export { usd } from './format'
