@@ -37,7 +37,7 @@ const { project, next } = Astro.props
     </aside>
   </section>
 
-  <section class="panels">
+  <section class:list={['panels', (project.spacedGrid ?? true) && 'spaced']}>
     {
       project.layout.map((row) =>
         row.discriminant === 'single' ? (

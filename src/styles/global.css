@@ -119,6 +119,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .panel.fill { padding: 0; border-radius: 0; }
 .panel.fill img, .panel.fill video { width: 100%; max-height: none; height: auto; display: block; }
 .row-2 .panel.fill img, .row-2 .panel.fill video { height: 100%; object-fit: cover; }
+/* spaced layout (the default): 20px between images and rounded corners everywhere; switched off per project in the admin */
+.panels.spaced { gap: 20px; }
+.panels.spaced .row-2 { gap: 20px; }
+.panels.spaced .panel, .panels.spaced .panel.fill { border-radius: var(--radius); }
 .next { text-align: center; padding: 70px 20px 30px; }
 .next a { font-family: var(--display); font-size: 2rem; letter-spacing: .12em; text-decoration: none; color: var(--ink); }
 .next a:hover { color: var(--accent); }

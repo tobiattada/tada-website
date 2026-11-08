@@ -21,6 +21,8 @@ export interface Project {
   services: readonly string[]
   website: string | null
   published: boolean
+  /** Gaps and rounded corners between the images on the project page (default on). */
+  spacedGrid?: boolean
   layout: readonly LayoutRow[]
 }
 

@@ -152,6 +152,12 @@ export default config({
           itemLabel: (p) => p.value || 'Service',
         }),
         website: fields.url({ label: 'Website link (optional)' }),
+        spacedGrid: fields.checkbox({
+          label: 'Space out and round the images',
+          description:
+            'On: 20px between the images and rounded corners on every image. Off: the images touch, with square corners on full-bleed ones.',
+          defaultValue: true,
+        }),
         layout: fields.blocks(
           {
             single: {
