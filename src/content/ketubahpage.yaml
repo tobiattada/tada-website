@@ -5,34 +5,32 @@ intro: >-
   to custom text selections, the ketubah is a meaningful, beautiful piece to
   hold close from under the chuppah and through a lifetime together. 
 standardSizes:
+  - label: 16 x 16 in
+    price: 300
   - label: 18 x 18 in
     price: 325
   - label: 20 x 20 in
-    price: 370
+    price: 415
   - label: 22 x 22 in
-    price: 420
+    price: 520
 standardLanguages:
   - label: Hebrew/Aramaic only
   - label: Hebrew and English
     price: 50
 personalizationHeading: Personalization Options
 personalization:
-  - title: Free Personalization — We Add Your Names & Wedding Date
-    badge: Recommended
-    description: >-
-      We professionally add your names, wedding date, and location, translate
-      the details into Hebrew when needed, and custom-fit the text to your
-      artwork.
+  - title: Basic Personalization
+    description: Select a text and submit your names, wedding date, and location.
     preselected: true
-  - title: Officiant Fills in the Details at the Ceremony — Free
-    description: >-
-      Your ketubah will arrive with professionally typeset text and blank spaces
-      for your rabbi or officiant to complete by hand during the ceremony.
-    preselected: false
-  - title: I Submit a Fully Custom Text - Free
+  - title: Submit a Fully Custom Text
     description: >-
       Submit your text as a Google Doc or Word Doc (no PDFs). Includes expert
       layout adjustments to fit the artwork.
+    preselected: false
+  - title: Officiant fills in the text
+    description: >-
+      Your ketubah will be created with blank spaces for your rabbi or officiant
+      to complete by hand during the ceremony.
     preselected: false
 disclaimer: >-
   Rush orders with less than 4 weeks before their wedding date should submit a
