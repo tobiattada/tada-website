@@ -1,7 +1,10 @@
 {
   "title": "Campus2City",
   "published": true,
-  "category": "Website + UI/UX",
+  "categories": [
+    "website",
+    "ui-ux"
+  ],
   "tileColor": "#8a0129",
   "accent": "#8a0129",
   "cover": "/images/projects/campus2city/cover.jpg",

@@ -1,7 +1,10 @@
 {
   "title": "L'chaim Campaign",
   "published": true,
-  "category": "Branding + Digital",
+  "categories": [
+    "branding",
+    "digital"
+  ],
   "tileColor": "#8cafa9",
   "accent": "#7aa196",
   "cover": "/images/projects/chai/cover.jpg",

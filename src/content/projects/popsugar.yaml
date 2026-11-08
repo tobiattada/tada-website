@@ -1,7 +1,10 @@
 {
   "title": "Beauty by Popsugar",
   "published": true,
-  "category": "Packaging + Collateral",
+  "categories": [
+    "packaging",
+    "collateral"
+  ],
   "tileColor": "#7b8db7",
   "accent": "#194482",
   "cover": "/images/projects/popsugar/cover.jpg",

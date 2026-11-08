@@ -1,7 +1,9 @@
 {
   "title": "Book Covers",
   "published": true,
-  "category": "Assorted Artwork",
+  "categories": [
+    "assorted-artwork"
+  ],
   "tileColor": "#eb9b56",
   "accent": "#810201",
   "cover": "/images/projects/bookcovers/cover.jpg",

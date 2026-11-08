@@ -73,7 +73,7 @@ export default config({
       ),
     },
     navigation: {
-      'Design Work': ['projects', 'homepage'],
+      'Design Work': ['projects', 'categories', 'homepage'],
       Shop: ['ketubahs', 'ketubahPage'],
       Pages: ['services', 'about'],
       Settings: ['site', 'palette'],
@@ -81,13 +81,27 @@ export default config({
   },
 
   collections: {
+    categories: collection({
+      label: 'Categories',
+      slugField: 'name',
+      path: 'src/content/categories/*',
+      format: { data: 'yaml' },
+      schema: {
+        name: fields.slug({
+          name: {
+            label: 'Category name',
+            description: 'Becomes a filter button on the Design Work page, e.g. Branding, Website, Packaging.',
+          },
+        }),
+      },
+    }),
     projects: collection({
       label: 'Projects',
       slugField: 'title',
       path: 'src/content/projects/*',
       previewUrl: '/work/{slug}',
       format: { data: 'yaml' },
-      columns: ['title', 'category'],
+      columns: ['title'],
       schema: {
         title: fields.slug({ name: { label: 'Project name' } }),
         published: fields.checkbox({
@@ -95,9 +109,11 @@ export default config({
           description: 'Untick to keep this project as a draft.',
           defaultValue: true,
         }),
-        category: fields.text({
-          label: 'Category line',
-          description: 'Shown under the name on the home page, e.g. Branding + Website',
+        categories: fields.multiRelationship({
+          label: 'Categories',
+          description:
+            'Shown under the name as "Branding + Website", and used for the filter buttons on the Design Work page. Pick several. To add a new one, open Categories in the menu.',
+          collection: 'categories',
         }),
         tileColor: colorField({
           label: 'Tile colour',

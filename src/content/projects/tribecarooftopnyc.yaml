@@ -1,7 +1,10 @@
 {
   "title": "TR+360°",
   "published": true,
-  "category": "Website + Branding",
+  "categories": [
+    "website",
+    "branding"
+  ],
   "tileColor": "#393939",
   "accent": "#0a0a0a",
   "cover": "/images/projects/tribecarooftopnyc/cover.jpg",

@@ -1,7 +1,9 @@
 {
   "title": "Faces in a Window",
   "published": true,
-  "category": "Book Cover",
+  "categories": [
+    "book-cover"
+  ],
   "tileColor": "#e48c4c",
   "accent": "#ca583c",
   "cover": "/images/projects/faces-in-a-window/cover.jpg",

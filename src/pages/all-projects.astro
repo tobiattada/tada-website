@@ -4,15 +4,50 @@ import ProjectGrid from '../components/ProjectGrid.astro'
 import { getProjects } from '../lib/content'
 
 const projects = await getProjects()
+// Filter buttons: every category that at least one visible project uses, with how many.
+const counts = new Map<string, { name: string; n: number }>()
+for (const p of projects)
+  for (const c of p.categories) counts.set(c.slug, { name: c.name, n: (counts.get(c.slug)?.n ?? 0) + 1 })
+const filters = [...counts].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => a.name.localeCompare(b.name))
 ---
 
 <Base title="Design Work">
   <section class="page-hero">
     <h1>Design Work</h1>
-    <p>{projects.length} projects</p>
+    <p id="count">{projects.length} projects</p>
   </section>
-  <div class="wrap">
-    <ProjectGrid projects={projects} />
+  <div class="wrap-wide">
+    {
+      filters.length > 0 && (
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          {filters.map((f) => (
+            <button type="button" data-filter={f.slug} aria-pressed="false">{f.name}</button>
+          ))}
+        </div>
+      )
+    }
+    <ProjectGrid projects={projects} columns={3} />
   </div>
   <div style="height:70px"></div>
+
+  <script>
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')]
+    const items = [...document.querySelectorAll<HTMLElement>('.grid .item')]
+    const count = document.getElementById('count')
+    const apply = (slug: string) => {
+      let shown = 0
+      items.forEach((el) => {
+        const match = slug === 'all' || (el.dataset.cats ?? '').split(' ').includes(slug)
+        el.hidden = !match
+        if (match) shown++
+      })
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === slug)))
+      if (count) count.textContent = `${shown} project${shown === 1 ? '' : 's'}`
+      history.replaceState(null, '', slug === 'all' ? location.pathname : `#${slug}`)
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)))
+    const start = location.hash.slice(1)
+    if (start && buttons.some((b) => b.dataset.filter === start)) apply(start)
+  </script>
 </Base>

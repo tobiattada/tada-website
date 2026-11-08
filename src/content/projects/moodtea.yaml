@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 title: MoodTea
 published: false
 category: Branding + Packaging
@@ -44,3 +45,66 @@ layout:
       image: /images/projects/moodtea/layout/3/value/image.jpg
       background: none
       fill: true
+=======
+{
+  "title": "MoodTea",
+  "published": true,
+  "categories": [
+    "branding",
+    "packaging"
+  ],
+  "tileColor": "#a5383d",
+  "accent": "#61601a",
+  "cover": "/images/projects/moodtea/cover.jpg",
+  "headline": "The perfect formula for every state of mind, **packaging** for the *Moodtea* gift set was inspired by how tea affects one's mood.",
+  "description": "With research into the science of tea, each of the five canisters has a unique design and palette based on its molecular structures and the mood each chemical compound evokes - Wake, Focus, Relax, Sleep and Cure. The smooth sliding construction is engineered to encourage relaxation, just like drinking tea.",
+  "industries": "Retail, Food & Drink",
+  "services": [
+    "Branding",
+    "Packaging",
+    "Print Collateral"
+  ],
+  "website": "",
+  "layout": [
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/moodtea/photo-01.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "double",
+      "value": {
+        "left": {
+          "image": "/images/projects/moodtea/photo-02.jpg",
+          "background": "none",
+          "fill": true
+        },
+        "right": {
+          "image": "/images/projects/moodtea/photo-03.jpg",
+          "background": "none",
+          "fill": true
+        }
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/moodtea/photo-04.jpg",
+        "background": "none",
+        "fill": true
+      }
+    },
+    {
+      "discriminant": "single",
+      "value": {
+        "image": "/images/projects/moodtea/photo-05.jpg",
+        "background": "none",
+        "fill": true
+      }
+    }
+  ]
+}
+>>>>>>> Stashed changes

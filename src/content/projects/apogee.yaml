@@ -1,7 +1,10 @@
 {
   "title": "Apogee Events",
   "published": true,
-  "category": "Website + Collateral",
+  "categories": [
+    "website",
+    "collateral"
+  ],
   "tileColor": "#16b4e1",
   "accent": "#00acd6",
   "cover": "/images/projects/apogee/cover.jpg",

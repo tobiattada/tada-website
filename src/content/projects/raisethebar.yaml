@@ -1,7 +1,10 @@
 {
   "title": "Raise the Bar",
   "published": true,
-  "category": "Branding + Website",
+  "categories": [
+    "branding",
+    "website"
+  ],
   "tileColor": "#a23493",
   "accent": "#02b1af",
   "cover": "/images/projects/raisethebar/cover.jpg",

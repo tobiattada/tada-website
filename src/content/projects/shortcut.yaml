@@ -1,7 +1,10 @@
 {
   "title": "Shortcut",
   "published": true,
-  "category": "wireframes + Collateral",
+  "categories": [
+    "wireframes",
+    "collateral"
+  ],
   "tileColor": "#df3640",
   "accent": "#810201",
   "cover": "/images/projects/shortcut/cover.jpg",

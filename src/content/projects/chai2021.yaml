@@ -1,7 +1,10 @@
 {
   "title": "Ramah @ the Center",
   "published": true,
-  "category": "Branding + Collateral",
+  "categories": [
+    "branding",
+    "collateral"
+  ],
   "tileColor": "#e7d388",
   "accent": "#04ad5e",
   "cover": "/images/projects/chai2021/cover.jpg",

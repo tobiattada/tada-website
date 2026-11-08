@@ -1,7 +1,9 @@
 {
   "title": "First Ambassador",
   "published": true,
-  "category": "Book Covers",
+  "categories": [
+    "book-cover"
+  ],
   "tileColor": "#b0bfc2",
   "accent": "#02b1af",
   "cover": "/images/projects/first-ambassador/cover.jpg",

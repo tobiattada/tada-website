@@ -1,7 +1,10 @@
 {
   "title": "Seaside Cafe",
   "published": true,
-  "category": "Branding + signage",
+  "categories": [
+    "branding",
+    "signage"
+  ],
   "tileColor": "#4273b9",
   "accent": "#194482",
   "cover": "/images/projects/seasidecafe/cover.jpg",

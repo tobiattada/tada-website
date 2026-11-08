@@ -1,7 +1,10 @@
 {
   "title": "SkynICELAND OINC",
   "published": true,
-  "category": "Packaging + Collateral",
+  "categories": [
+    "packaging",
+    "collateral"
+  ],
   "tileColor": "#9c94bb",
   "accent": "#9c94bb",
   "cover": "/images/projects/oinc/cover.jpg",

@@ -1,7 +1,10 @@
 {
   "title": "SpanTran",
   "published": true,
-  "category": "Website + UI/UX",
+  "categories": [
+    "website",
+    "ui-ux"
+  ],
   "tileColor": "#314790",
   "accent": "#194482",
   "cover": "/images/projects/spantran/cover.jpg",

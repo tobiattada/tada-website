@@ -1,7 +1,9 @@
 {
   "title": "My First Summer!",
   "published": true,
-  "category": "Illustrated Children's Book",
+  "categories": [
+    "illustrated-children-s-book"
+  ],
   "tileColor": "#94c058",
   "accent": "#a2d1d7",
   "cover": "/images/projects/coloringbook/cover.jpg",

@@ -4,14 +4,15 @@ import type { Project } from '../lib/content'
 
 interface Props {
   projects: Project[]
+  columns?: 2 | 3
 }
-const { projects } = Astro.props
+const { projects, columns = 2 } = Astro.props
 ---
 
-<div class="grid">
+<div class:list={['grid', columns === 3 && 'grid-3']}>
   {
     projects.map((p) => (
-      <div>
+      <div class="item" data-cats={p.categories.map((c) => c.slug).join(' ')}>
         <a class="tile" href={`/work/${p.slug}`} style={`background:${hexFor(p.tileColor)};--tile:${hexFor(p.tileColor)}`}>
           {p.cover && <img class="cover" src={p.cover} alt="" loading="lazy" />}
           <div class="over">

@@ -1,7 +1,10 @@
 {
   "title": "Cinzia Spa",
   "published": true,
-  "category": "website + Branding",
+  "categories": [
+    "website",
+    "branding"
+  ],
   "tileColor": "#344766",
   "accent": "#73694e",
   "cover": "/images/projects/cinzia/cover.jpg",

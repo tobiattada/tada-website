@@ -7,7 +7,9 @@ export const reader = createReader(process.env.TADA_ROOT || process.cwd(), keyst
 export interface Project {
   slug: string
   title: string
+  /** The category names joined as "Branding + Website", for display. */
   category: string
+  categories: { slug: string; name: string }[]
   tileColor: string
   accent: string
   cover: string | null
@@ -33,16 +35,26 @@ export type LayoutRow =
 
 /** Every project (including hidden ones): the home-page order first, then the rest by name. */
 export async function getAllProjects(): Promise<Project[]> {
-  const [all, home] = await Promise.all([
+  const [all, home, cats] = await Promise.all([
     reader.collections.projects.all(),
     reader.singletons.homepage.read(),
+    reader.collections.categories.all(),
   ])
-  const projects: Project[] = all.map(({ slug, entry }) => ({
-    slug,
-    ...entry,
-    title: entry.title as unknown as string,
-    layout: (entry.layout ?? []) as unknown as LayoutRow[],
-  }))
+  const names = new Map(cats.map(({ slug, entry }) => [slug, entry.name as unknown as string]))
+  const projects: Project[] = all.map(({ slug, entry }) => {
+    const { categories, ...rest } = entry
+    const list = (categories ?? [])
+      .filter((s): s is string => Boolean(s) && names.has(s as string))
+      .map((s) => ({ slug: s, name: names.get(s)! }))
+    return {
+      slug,
+      ...rest,
+      title: entry.title as unknown as string,
+      categories: list,
+      category: list.map((c) => c.name).join(' + '),
+      layout: (entry.layout ?? []) as unknown as LayoutRow[],
+    }
+  })
   const featured = (home?.featured ?? []).filter((s): s is string => Boolean(s))
   const more = (home?.more ?? []).filter((s): s is string => Boolean(s))
   const rank = (p: Project) => {

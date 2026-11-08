@@ -1,7 +1,9 @@
 {
   "title": "Camp Ramah",
   "published": true,
-  "category": "Poster Series",
+  "categories": [
+    "poster-series"
+  ],
   "tileColor": "#1a4288",
   "accent": "#194482",
   "cover": "/images/projects/ramah/cover.jpg",

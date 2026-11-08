@@ -1,7 +1,10 @@
 {
   "title": "Audrey's Bakery",
   "published": true,
-  "category": "Website + Branding",
+  "categories": [
+    "website",
+    "branding"
+  ],
   "tileColor": "#80a7ad",
   "accent": "#01384c",
   "cover": "/images/projects/audreys/cover.jpg",

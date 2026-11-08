@@ -1,7 +1,10 @@
 {
   "title": "21 Main",
   "published": true,
-  "category": "Website + Branding",
+  "categories": [
+    "website",
+    "branding"
+  ],
   "tileColor": "#6d5d2c",
   "accent": "#73694e",
   "cover": "/images/projects/21main/cover.jpg",

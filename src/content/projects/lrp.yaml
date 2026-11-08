@@ -1,7 +1,9 @@
 {
   "title": "Lauren Radcliffe",
   "published": true,
-  "category": "branding",
+  "categories": [
+    "branding"
+  ],
   "tileColor": "#deb098",
   "accent": "#7aa196",
   "cover": "/images/projects/lrp/cover.jpg",

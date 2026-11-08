@@ -1,7 +1,10 @@
 {
   "title": "House of Potentia",
   "published": true,
-  "category": "Website + Collateral",
+  "categories": [
+    "website",
+    "collateral"
+  ],
   "tileColor": "#1c1c1c",
   "accent": "#73694e",
   "cover": "/images/projects/potentia/cover.jpg",
