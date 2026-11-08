@@ -140,8 +140,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .shop-card .price { font-family: var(--mono); letter-spacing: .15em; font-size: .78rem; color: var(--muted); text-transform: uppercase; }
 .prod { max-width: 1000px; margin: 0 auto; padding: clamp(36px, 8vh, 80px) 20px 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; }
 @media (max-width: 760px) { .prod { grid-template-columns: 1fr; gap: 28px; } }
+.gallery { align-self: start; }
 .gallery .main { border-radius: var(--radius); overflow: hidden; }
 .gallery .main img { width: 100%; height: auto; display: block; }
+/* On wide screens the photo stays in view while the details scroll past it. */
+@media (min-width: 761px) {
+  .gallery { position: sticky; top: 24px; }
+  .gallery .main img { max-height: calc(100vh - 150px); object-fit: contain; }
+}
 .thumbs { display: flex; gap: 10px; margin-top: 12px; }
 .thumbs button { border: 0; border-radius: 10px; padding: 0; width: 72px; height: 72px; cursor: pointer; background: var(--thumb); overflow: hidden; }
 .thumbs button[aria-pressed='true'] { outline: 2px solid var(--ink); outline-offset: 0; }
