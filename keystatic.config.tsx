@@ -494,6 +494,18 @@ export default config({
       previewUrl: '/',
       format: { data: 'yaml' },
       schema: {
+        logo: fields.image({
+          label: 'Logo',
+          description: 'Shown in the middle of the header. SVG or PNG with a transparent background works best. Leave empty to keep the current logo.',
+          directory: 'public/images/logo',
+          publicPath: '/images/logo/',
+        }),
+        logoHover: fields.image({
+          label: 'Logo on hover',
+          description: 'The logo fades to this one when the mouse is over it (computers only). Leave empty to keep the current one.',
+          directory: 'public/images/logo',
+          publicPath: '/images/logo/',
+        }),
         email: fields.text({ label: 'Contact email', defaultValue: 'tobi@tadagraphicdesign.com' }),
         instagram: fields.url({ label: 'Instagram link' }),
         linkedin: fields.url({ label: 'LinkedIn link' }),

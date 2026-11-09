@@ -148,6 +148,8 @@ export async function getKetubahs(): Promise<Ketubah[]> {
 export async function getSite() {
   const site = await reader.singletons.site.read()
   return {
+    logo: site?.logo || '/tada-logo.svg',
+    logoHover: site?.logoHover || '/tada-type.svg',
     email: site?.email || 'tobi@tadagraphicdesign.com',
     instagram: site?.instagram || '',
     linkedin: site?.linkedin || '',
