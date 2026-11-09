@@ -11,9 +11,10 @@ sizes:
 languageOptions:
   - label: Hebrew/Aramaic only
   - label: Hebrew and English
-    price: 50
+    price: 35
 personalization: []
 tileColor: '#2f3e63'
+cover: /images/ketubahs/wildflower-ketubah/cover.jpg
 photos:
   - /images/ketubahs/wildflower-ketubah/photos/0.jpg
   - /images/ketubahs/wildflower-ketubah/photos/1.jpg
