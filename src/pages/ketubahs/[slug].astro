@@ -27,6 +27,18 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
     <div class="gallery" style={`--thumb:${bg}`}>
       <div class="main" style={`background:${bg}`}>
         {photos[0] && <img id="main-photo" src={photos[0]} alt={k.title} />}
+        {
+          photos.length > 1 && (
+            <>
+              <button type="button" class="arrow prev" aria-label="Previous photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              </button>
+              <button type="button" class="arrow next" aria-label="Next photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </>
+          )
+        }
       </div>
       {
         photos.length > 1 && (
@@ -148,11 +160,21 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
     sync()
 
     const main = document.getElementById('main-photo') as HTMLImageElement | null
-    document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b) =>
-      b.addEventListener('click', () => {
-        if (main) main.src = b.dataset.src!
-        document.querySelectorAll('.thumbs button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)))
-      }),
-    )
+    const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.thumbs button')]
+    let current = 0
+    const show = (i: number) => {
+      if (!thumbs.length) return
+      current = (i + thumbs.length) % thumbs.length
+      if (main) main.src = thumbs[current].dataset.src!
+      thumbs.forEach((o, n) => o.setAttribute('aria-pressed', String(n === current)))
+    }
+    thumbs.forEach((b, i) => b.addEventListener('click', () => show(i)))
+    document.querySelector('.arrow.prev')?.addEventListener('click', () => show(current - 1))
+    document.querySelector('.arrow.next')?.addEventListener('click', () => show(current + 1))
+    document.querySelector('.gallery')?.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key
+      if (k === 'ArrowLeft') show(current - 1)
+      if (k === 'ArrowRight') show(current + 1)
+    })
   </script>
 </Base>
