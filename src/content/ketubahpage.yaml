@@ -16,7 +16,7 @@ standardSizes:
 standardLanguages:
   - label: Hebrew/Aramaic only
   - label: Hebrew and English
-    price: 50
+    price: 35
 personalizationHeading: Personalization Options
 personalization:
   - title: Basic Personalization
