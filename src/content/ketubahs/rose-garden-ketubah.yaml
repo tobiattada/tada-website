@@ -1,0 +1,28 @@
+title: Rose Garden Ketubah
+available: true
+price: 280
+sizes:
+  - label: 16 x 16 in
+    price: 280
+  - label: 18 x 18 in
+    price: 310
+  - label: 20 x 20 in
+    price: 335
+  - label: 22 x 22 in
+    price: 375
+languageOptions:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English
+    price: 35
+personalization: []
+tileColor: '#f0c9c4'
+cover: /images/ketubahs/rose-garden-ketubah/cover.jpg
+photos:
+  - /images/ketubahs/rose-garden-ketubah/photos/0.jpg
+  - /images/ketubahs/rose-garden-ketubah/photos/1.jpg
+  - /images/ketubahs/rose-garden-ketubah/photos/2.jpg
+  - /images/ketubahs/rose-garden-ketubah/photos/3.jpg
+  - /images/ketubahs/rose-garden-ketubah/photos/4.jpg
+  - /images/ketubahs/rose-garden-ketubah/photos/5.jpg
+description: Roses are red, violets are blue; a perfect Ketubah for a love so true!
+leadTime: Ships in 3–4 weeks
