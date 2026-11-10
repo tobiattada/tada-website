@@ -1,6 +1,7 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
 import { colorField, colorPickerField } from './src/lib/colorField'
 import { cropImage, photoList } from './src/lib/cropImageField'
+import { ketubahOrderField } from './src/lib/ketubahOrderField'
 import { optionListField } from './src/lib/optionListField'
 
 const projectImage = (label: string, defaultShape: 'orig' | 'tile' = 'orig') =>
@@ -375,10 +376,9 @@ export default config({
             'Appears under the Buy now button on every ketubah page. Press Enter twice to start a new paragraph. Leave empty to hide it.',
           multiline: true,
         }),
-        order: fields.array(fields.relationship({ label: 'Ketubah', collection: 'ketubahs' }), {
-          label: 'Order in the shop (drag to reorder)',
-          description: 'Any ketubah not listed here appears after these.',
-          itemLabel: (p) => p.value ?? 'Choose a ketubah',
+        order: ketubahOrderField({
+          label: 'Order in the shop',
+          description: 'Use the arrows to move a ketubah up or down. This is the order on the Ketubahs page. Hidden ketubahs are not listed.',
         }),
         quoteHeading: fields.text({
           label: 'Custom quote heading',
