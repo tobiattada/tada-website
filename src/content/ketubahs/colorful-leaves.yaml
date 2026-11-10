@@ -1,0 +1,31 @@
+title: Colorful Leaves
+available: true
+price: 300
+sizes:
+  - label: 16 x 16 in
+    price: 300
+  - label: 18 x 18 in
+    price: 325
+  - label: 20 x 20 in
+    price: 415
+  - label: 22 x 22 in
+    price: 520
+languageOptions:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English
+    price: 35
+personalization: []
+tileColor: '#f0c9c4'
+cover: /images/ketubahs/colorful-leaves/cover.jpg
+photos:
+  - /images/ketubahs/colorful-leaves/photos/0.jpg
+  - /images/ketubahs/colorful-leaves/photos/1.jpg
+  - /images/ketubahs/colorful-leaves/photos/2.jpg
+  - /images/ketubahs/colorful-leaves/photos/3.jpg
+  - /images/ketubahs/colorful-leaves/photos/4.jpg
+description: >-
+  Bursting with color, this watercolor Ketubah features a vibrant circle of
+  leaves that celebrates the joy and excitement of life. Rich, playful hues and
+  intertwining branches create a lively design, reflecting the spirit of love
+  and the colorful journey ahead.
+leadTime: Ships in 3–4 weeks
