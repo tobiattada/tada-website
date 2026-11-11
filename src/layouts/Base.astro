@@ -6,8 +6,10 @@ import { normalizeColor } from '../lib/colors'
 interface Props {
   title?: string
   description?: string
+  /** Dark background with light text (the Weddings landing pages). */
+  dark?: boolean
 }
-const { title, description = 'Tobi Afran Design Associates: branding, websites, packaging and custom ketubahs.' } = Astro.props
+const { title, description = 'Tobi Afran Design Associates: branding, websites, packaging and custom ketubahs.', dark = false } = Astro.props
 const site = await getSite()
 const colors = await getSiteColors()
 const themeCss = `html:root{--accent:${normalizeColor(colors.accent, '#17a8a4')};--bg:${normalizeColor(colors.background, '#f6f1ea')}}`
@@ -30,7 +32,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design Associates` : 'TAD
     <title>{pageTitle}</title>
     <style is:inline set:html={themeCss}></style>
   </head>
-  <body>
+  <body class={dark ? 'dark' : undefined}>
     <header class="site-header">
       <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false">
         <span>MENU</span>

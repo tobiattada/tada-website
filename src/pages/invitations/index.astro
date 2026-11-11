@@ -8,7 +8,7 @@ import { hexFor } from '../../lib/colors'
 const [invitations, page] = await Promise.all([getInvitations(), reader.singletons.invitationsPage.read()])
 ---
 
-<Base title="Wedding Invitations" description="Custom wedding invitations, designed for your day.">
+<Base dark title="Wedding Invitations" description="Custom wedding invitations, designed for your day.">
   <section class="page-hero">
     <WeddingToggle active="invitations" />
     <p>{page?.subheading}</p>

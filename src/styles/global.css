@@ -8,6 +8,7 @@
   --line: #e6dfd3;
   --card: #fffcf8;
   --accent: #17a8a4;
+  --on-ink: #fff;
   --bg: #f6f1ea;
   --radius: 16px;
   --font: 'Suisse', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -43,7 +44,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
   .menu-btn span, .contact-btn span { display: none; }
 }
 
-.menu-overlay { position: fixed; inset: 0; z-index: 40; background: var(--ink); display: none; align-items: center; justify-content: center; }
+.menu-overlay { --ink: #303445; position: fixed; inset: 0; z-index: 40; background: var(--ink); display: none; align-items: center; justify-content: center; }
 .menu-overlay.open { display: flex; }
 .menu-overlay nav { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .menu-overlay a { font-family: var(--display); font-size: clamp(2.6rem, 8vw, 4.4rem); letter-spacing: .12em; color: #fff; text-decoration: none; line-height: 1.2; }
@@ -70,7 +71,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .wrap-wide { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 34px; max-width: 900px; }
 .filters button { font: inherit; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
-.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tile { position: relative; display: block; border-radius: var(--radius); overflow: hidden; aspect-ratio: 7 / 5; text-decoration: none; }
 .tile img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -87,8 +88,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 }
 .more { text-align: center; padding: 56px 0 110px; }
 .btn { display: inline-block; font-family: var(--mono); letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; text-decoration: none; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 12px 24px; background: none; cursor: pointer; }
-.btn:hover { background: var(--ink); color: #fff; }
-.btn.solid { background: var(--ink); color: #fff; }
+.btn:hover { background: var(--ink); color: var(--on-ink); }
+.btn.solid { background: var(--ink); color: var(--on-ink); }
 .btn.solid:hover { background: #1f2330; }
 
 /* bands */
@@ -179,7 +180,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .chips label { cursor: pointer; }
 .chips input { position: absolute; opacity: 0; pointer-events: none; }
 .chips span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .82rem; }
-.chips input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chips input:checked + span { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 .back { grid-column: 1 / -1; justify-self: start; color: var(--ink); text-decoration: none; margin-bottom: 18px; padding: 6px 0; }
@@ -244,3 +245,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .switch a, .switch a::after { transition: none; } }
 @media (max-width: 560px) { .switch { flex-wrap: nowrap; gap: 20px; } .switch a { font-size: 1.55rem; letter-spacing: .08em; } }
+
+/* Dark version (Weddings landing pages): light text on a dark background so the images stand out */
+body.dark { --bg: #181a23; --card: #232634; --line: #363a4d; --ink: #f3ede4; --text: #f3ede4; --muted: #a9a597; --on-ink: #181a23; color-scheme: dark; }
+body.dark .site-header .logo img { filter: brightness(0) invert(.94); }
+body.dark .band.tint { background: color-mix(in srgb, var(--bg) 93%, #fff); }
+body.dark .gallery .arrow { color: #303445; }
