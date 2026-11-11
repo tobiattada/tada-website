@@ -361,7 +361,11 @@ export default config({
       previewUrl: '/invitations',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({ label: 'Heading', defaultValue: 'Wedding Invitations' }),
+        heading: fields.text({
+          label: 'Heading (not shown)',
+          description: 'The page title is the Ketubahs / Invitations switch, so this is not displayed.',
+          defaultValue: 'Wedding Invitations',
+        }),
         subheading: fields.text({ label: 'Subheading', defaultValue: 'Designed for your wedding day' }),
         intro: fields.text({ label: 'Intro paragraph', multiline: true }),
         order: ketubahOrderField({
@@ -384,7 +388,11 @@ export default config({
       previewUrl: '/ketubahs',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({ label: 'Heading', defaultValue: 'Custom Ketubahs' }),
+        heading: fields.text({
+          label: 'Heading (not shown)',
+          description: 'The page title is now the Ketubahs / Invitations switch, so this is not displayed.',
+          defaultValue: 'Custom Ketubahs',
+        }),
         subheading: fields.text({
           label: 'Subheading',
           defaultValue: 'Hand-designed for your wedding day',

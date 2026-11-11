@@ -234,10 +234,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
   .btn, .filters button, .chips span, .menu-btn, .contact-btn, .back, .site-footer a, .menu-overlay a, .band .email, .thumbs button, .pcard, .tile .over { transition: none; }
 }
 
-/* Ketubahs / Invitations switch on the Weddings pages */
-.seg { display: flex; width: fit-content; margin: 0 auto 36px; padding: 4px; gap: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
-.seg a { text-decoration: none; padding: 9px 22px; border-radius: 999px; font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transition: background .2s ease, color .2s ease; }
-.seg a:hover { color: var(--ink); }
-.seg a[aria-current='page'] { background: var(--ink); color: #fff; }
-.seg a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .seg a { transition: none; } }
+/* Ketubahs / Invitations headline switch on the Weddings pages */
+.switch { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px clamp(24px, 5vw, 44px); }
+.switch a { position: relative; text-decoration: none; color: var(--ink); opacity: .3; padding-bottom: 8px; font-family: var(--display); font-size: clamp(2.4rem, 6vw, 3.4rem); letter-spacing: .12em; text-transform: uppercase; line-height: 1.05; transition: opacity .3s ease; }
+.switch a h1, .switch a span { font: inherit; letter-spacing: inherit; color: inherit; text-transform: inherit; margin: 0; display: block; line-height: inherit; }
+.switch a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .3s ease; }
+.switch a:hover, .switch a[aria-current='page'] { opacity: 1; }
+.switch a[aria-current='page']::after { transform: scaleX(1); }
+.switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .switch a, .switch a::after { transition: none; } }
+@media (max-width: 560px) { .switch { flex-wrap: nowrap; gap: 20px; } .switch a { font-size: 1.55rem; letter-spacing: .08em; } }

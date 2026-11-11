@@ -10,10 +10,9 @@ const [ketubahs, page] = await Promise.all([getKetubahs(), reader.singletons.ket
 
 <Base title="Ketubahs" description="Custom ketubahs, hand-designed for your wedding day.">
   <section class="page-hero">
-    <h1>{page?.heading ?? 'Custom Ketubahs'}</h1>
+    <WeddingToggle active="ketubahs" />
     <p>{page?.subheading}</p>
   </section>
-  <WeddingToggle active="ketubahs" />
 
   {page?.intro && <div class="prose" style="text-align:center;padding-bottom:36px"><p>{page.intro}</p></div>}
 
