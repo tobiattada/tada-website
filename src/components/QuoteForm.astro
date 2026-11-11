@@ -1,11 +1,12 @@
 ---
-import type { Ketubah } from '../lib/content'
-
 interface Props {
-  ketubahs: Ketubah[]
+  ketubahs: { slug: string; title: string }[]
   selected?: string
+  /** 'invitation' lists invitation designs and tags the request as an invitation. */
+  kind?: 'ketubah' | 'invitation'
 }
-const { ketubahs, selected = '' } = Astro.props
+const { ketubahs, selected = '', kind = 'ketubah' } = Astro.props
+const prefix = kind === 'invitation' ? 'Invitation: ' : ''
 ---
 
 <form class="form" id="quote-form">
@@ -19,8 +20,8 @@ const { ketubahs, selected = '' } = Astro.props
     <label>
       Starting from
       <select name="ketubah">
-        <option value="">A custom design</option>
-        {ketubahs.map((k) => <option value={k.slug} selected={k.slug === selected}>{k.title}</option>)}
+        <option value="">{kind === 'invitation' ? 'A custom invitation' : 'A custom design'}</option>
+        {ketubahs.map((k) => <option value={kind === 'invitation' ? `${prefix}${k.title.trim()}` : k.slug} selected={k.slug === selected}>{k.title}</option>)}
       </select>
     </label>
   </div>

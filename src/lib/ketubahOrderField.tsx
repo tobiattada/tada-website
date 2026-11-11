@@ -14,7 +14,7 @@ const BORDER = '1px solid rgba(128,128,128,.45)'
  * Shows every ketubah in the order the shop uses, with thumbnails and arrows to move them.
  * It saves the same list of ketubah names as the old picker did.
  */
-export function ketubahOrderField({ label, description }: { label: string; description?: string }): BasicFormField<string[]> {
+export function ketubahOrderField({ label, description, source = 'ketubahs' }: { label: string; description?: string; source?: 'ketubahs' | 'invitations' }): BasicFormField<string[]> {
   const clean = (raw: unknown) => (Array.isArray(raw) ? raw.filter((s): s is string => typeof s === 'string' && s !== '') : [])
   return {
     kind: 'form',
@@ -24,18 +24,20 @@ export function ketubahOrderField({ label, description }: { label: string; descr
     serialize: (value) => ({ value }),
     validate: (value) => value,
     reader: { parse: (value) => clean(value) },
-    Input: ({ value, onChange }) => <OrderList label={label} description={description} value={value} onChange={onChange} />,
+    Input: ({ value, onChange }) => <OrderList label={label} description={description} source={source} value={value} onChange={onChange} />,
   }
 }
 
 function OrderList({
   label,
   description,
+  source,
   value,
   onChange,
 }: {
   label: string
   description?: string
+  source: 'ketubahs' | 'invitations'
   value: string[]
   onChange: (value: string[]) => void
 }) {
@@ -45,7 +47,7 @@ function OrderList({
   useEffect(() => {
     fetch('/api/standards', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => setItems((d as { ketubahs: Item[] }).ketubahs))
+      .then((d) => setItems((d as Record<string, Item[]>)[source]))
       .catch(() => setFailed(true))
   }, [])
 
@@ -68,7 +70,7 @@ function OrderList({
         <div style={{ fontWeight: 500 }}>{label}</div>
         {description && <div style={{ opacity: 0.7, fontSize: 13, marginTop: 2 }}>{description}</div>}
       </div>
-      {failed && <div style={{ color: '#b3261e' }}>Could not load the ketubahs. Reload the page to try again.</div>}
+      {failed && <div style={{ color: '#b3261e' }}>Could not load the list. Reload the page to try again.</div>}
       {!items && !failed && <div style={{ opacity: 0.7 }}>Loading…</div>}
       {order.map((slug, i) => {
         const k = bySlug.get(slug)!

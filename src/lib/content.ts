@@ -145,6 +145,35 @@ export async function getKetubahs(): Promise<Ketubah[]> {
     .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
 }
 
+export interface Invitation {
+  slug: string
+  title: string
+  /** Optional starting price; shown as "From $X" when set. */
+  price: number | null
+  tileColor: string
+  cover?: string | null
+  photos: readonly (string | null)[]
+  description: string
+  leadTime: string
+}
+
+/** Invitations that are available, in the order set on the invitations page. */
+export async function getInvitations(): Promise<Invitation[]> {
+  const [all, page] = await Promise.all([
+    reader.collections.invitations.all(),
+    reader.singletons.invitationsPage.read(),
+  ])
+  const order = (page?.order ?? []).filter((s): s is string => Boolean(s))
+  const rank = (k: { slug: string }) => {
+    const i = order.indexOf(k.slug)
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i
+  }
+  return all
+    .filter(({ entry }) => entry.available)
+    .map(({ slug, entry }) => ({ slug, ...entry, title: entry.title as unknown as string, price: entry.price ?? null }))
+    .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
+}
+
 export async function getSite() {
   const site = await reader.singletons.site.read()
   return {

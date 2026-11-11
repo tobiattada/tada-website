@@ -76,7 +76,7 @@ export default config({
     },
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage'],
-      Shop: ['ketubahs', 'ketubahPage'],
+      Shop: ['ketubahs', 'ketubahPage', 'invitations', 'invitationsPage'],
       Pages: ['about', 'services', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
@@ -253,6 +253,50 @@ export default config({
         }),
       },
     }),
+    invitations: collection({
+      label: 'Wedding invitations',
+      slugField: 'title',
+      path: 'src/content/invitations/*',
+      previewUrl: '/invitations/{slug}',
+      format: { data: 'yaml' },
+      columns: ['title', 'price'],
+      schema: {
+        title: fields.slug({ name: { label: 'Name' } }),
+        available: fields.checkbox({
+          label: 'Show on the website',
+          description: 'Untick to hide it.',
+          defaultValue: true,
+        }),
+        price: fields.number({
+          label: 'Starting price (USD, optional)',
+          description: 'Shown as "From $X". Leave empty to show no price.',
+          validation: { min: 0 },
+        }),
+        tileColor: colorField({
+          label: 'Tile colour',
+          defaultValue: 'blush',
+        }),
+        cover: cropImage({
+          label: 'Title image',
+          description: "The picture on this invitation's tile. Leave empty to use the first photo below.",
+          directory: 'public/images/invitations',
+          publicPath: '/images/invitations/',
+          defaultShape: 'tile',
+        }),
+        photos: photoList({
+          label: 'Photos on the invitation page',
+          description:
+            'The first one is the big photo when the page opens, and the tile picture if there is no title image. Add several at once, then use the arrows to reorder.',
+          directory: 'public/images/invitations',
+          publicPath: '/images/invitations/',
+        }),
+        description: fields.text({ label: 'Description', multiline: true }),
+        leadTime: fields.text({
+          label: 'Details line',
+          description: 'A short line under the name, e.g. Printed in 2–3 weeks',
+        }),
+      },
+    }),
   },
 
   singletons: {
@@ -307,6 +351,29 @@ export default config({
         email: fields.text({
           label: 'Email shown',
           description: 'Leave empty to use the contact email in Site settings.',
+        }),
+      },
+    }),
+
+    invitationsPage: singleton({
+      label: 'Invitations page',
+      path: 'src/content/invitationspage',
+      previewUrl: '/invitations',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Heading', defaultValue: 'Wedding Invitations' }),
+        subheading: fields.text({ label: 'Subheading', defaultValue: 'Designed for your wedding day' }),
+        intro: fields.text({ label: 'Intro paragraph', multiline: true }),
+        order: ketubahOrderField({
+          label: 'Order on the page',
+          description: 'Use the arrows to move an invitation up or down. Hidden invitations are not listed.',
+          source: 'invitations',
+        }),
+        quoteHeading: fields.text({ label: 'Quote heading', defaultValue: "Let's design yours" }),
+        quoteText: fields.text({
+          label: 'Quote text',
+          multiline: true,
+          defaultValue: 'Tell us about your day and the invitations you have in mind, and we will send you a quote.',
         }),
       },
     }),

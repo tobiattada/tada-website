@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro'
+import QuoteForm from '../../components/QuoteForm.astro'
+import Gallery from '../../components/Gallery.astro'
+import { getInvitations, paragraphs, usd } from '../../lib/content'
+import { hexFor } from '../../lib/colors'
+
+export async function getStaticPaths() {
+  const invitations = await getInvitations()
+  return invitations.map((k) => ({ params: { slug: k.slug }, props: { k, all: invitations } }))
+}
+
+const { k, all } = Astro.props
+const bg = hexFor(k.tileColor)
+const photos = k.photos.filter((p): p is string => Boolean(p))
+---
+
+<Base title={k.title} description={paragraphs(k.description)[0]}>
+  <div class="prod">
+    <a class="back mono" href="/invitations">← All invitations</a>
+    <Gallery photos={photos} title={k.title} bg={bg} />
+
+    <div>
+      <h1>{k.title}</h1>
+      {k.price !== null && <div class="price">From {usd(k.price)}</div>}
+      {k.leadTime && <p class="lead">{k.leadTime}</p>}
+      {paragraphs(k.description).map((p) => <p style="color:var(--muted)">{p}</p>)}
+      <div class="actions">
+        <a class="btn" href="#quote">Request a quote</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="band tint" id="quote">
+    <h2>Make it yours</h2>
+    <p style="max-width:560px;margin:16px auto 32px;color:var(--muted)">Tell us about your day and what you have in mind, and we'll send you a quote.</p>
+    <QuoteForm ketubahs={all} selected={k.slug} kind="invitation" />
+  </section>
+</Base>

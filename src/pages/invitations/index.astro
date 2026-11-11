@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro'
+import QuoteForm from '../../components/QuoteForm.astro'
+import WeddingToggle from '../../components/WeddingToggle.astro'
+import { getInvitations, reader, usd } from '../../lib/content'
+import { hexFor } from '../../lib/colors'
+
+const [invitations, page] = await Promise.all([getInvitations(), reader.singletons.invitationsPage.read()])
+---
+
+<Base title="Wedding Invitations" description="Custom wedding invitations, designed for your day.">
+  <section class="page-hero">
+    <h1>{page?.heading || 'Wedding Invitations'}</h1>
+    <p>{page?.subheading}</p>
+  </section>
+  <WeddingToggle active="invitations" />
+
+  {page?.intro && <div class="prose" style="text-align:center;padding-bottom:36px"><p>{page.intro}</p></div>}
+
+  <div class="wrap">
+    <div class="grid">
+      {
+        invitations.map((k) => (
+          <a class="shop-card" href={`/invitations/${k.slug}`}>
+            <div class="tile" style={`background:${hexFor(k.tileColor)}`}>
+              {(k.cover || k.photos[0]) && <img class="cover" src={(k.cover || k.photos[0])!} alt={k.title} loading="lazy" />}
+            </div>
+            <h3>{k.title}</h3>
+            {k.price !== null && <div class="price">From {usd(k.price)}</div>}
+          </a>
+        ))
+      }
+    </div>
+    {invitations.length === 0 && <p style="text-align:center;color:var(--muted)">New designs coming soon.</p>}
+  </div>
+
+  <section class="band tint" id="quote" style="margin-top:80px">
+    <h2>{page?.quoteHeading || "Let's design yours"}</h2>
+    <p style="max-width:560px;margin:16px auto 32px;color:var(--muted)">{page?.quoteText}</p>
+    <QuoteForm ketubahs={invitations} kind="invitation" />
+  </section>
+</Base>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  active: 'ketubahs' | 'invitations'
+}
+const { active } = Astro.props
+---
+
+<nav class="seg" aria-label="Wedding products">
+  <a href="/ketubahs" aria-current={active === 'ketubahs' ? 'page' : undefined}>Ketubahs</a>
+  <a href="/invitations" aria-current={active === 'invitations' ? 'page' : undefined}>Invitations</a>
+</nav>
