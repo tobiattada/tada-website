@@ -1,0 +1,25 @@
+title: Lilac Bunch
+available: true
+price: 275
+sizes:
+  - label: 16 x 16 in
+    price: 275
+  - label: 18 x 18 in
+    price: 285
+  - label: 20 x 20 in
+    price: 295
+  - label: 22 x 22 in
+    price: 315
+languageOptions:
+  - label: Hebrew and English
+personalization: []
+tileColor: '#f0c9c4'
+cover: /images/ketubahs/lilac-bunch/cover.jpg
+photos:
+  - /images/ketubahs/lilac-bunch/photos/0.jpg
+  - /images/ketubahs/lilac-bunch/photos/1.jpg
+  - /images/ketubahs/lilac-bunch/photos/2.jpg
+  - /images/ketubahs/lilac-bunch/photos/3.jpg
+  - /images/ketubahs/lilac-bunch/photos/4.jpg
+  - /images/ketubahs/lilac-bunch/photos/5.jpg
+leadTime: Ships in 3–4 weeks
