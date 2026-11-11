@@ -76,7 +76,7 @@ export default config({
     },
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage'],
-      Shop: ['ketubahs', 'ketubahPage', 'invitations', 'invitationsPage'],
+      Shop: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage'],
       Pages: ['about', 'services', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
@@ -355,49 +355,40 @@ export default config({
       },
     }),
 
-    invitationsPage: singleton({
-      label: 'Invitations page',
-      path: 'src/content/invitationspage',
-      previewUrl: '/invitations',
+    weddingsPage: singleton({
+      label: 'Weddings page',
+      path: 'src/content/weddingspage',
+      previewUrl: '/weddings',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({
-          label: 'Heading (not shown)',
-          description: 'The page title is the Ketubahs / Invitations switch, so this is not displayed.',
-          defaultValue: 'Wedding Invitations',
-        }),
-        subheading: fields.text({ label: 'Subheading', defaultValue: 'Designed for your wedding day' }),
-        intro: fields.text({ label: 'Intro paragraph', multiline: true }),
+        heading: fields.text({ label: 'Heading', defaultValue: 'Weddings' }),
+        subheading: fields.text({ label: 'Subheading', defaultValue: 'Custom designed for your wedding day' }),
+        intro: fields.text({ label: 'Intro paragraph (optional)', multiline: true }),
+        quoteHeading: fields.text({ label: 'Custom quote heading', defaultValue: 'Get a Custom Quote' }),
+        quoteText: fields.text({ label: 'Custom quote text', multiline: true }),
+      },
+    }),
+
+    invitationsPage: singleton({
+      label: 'Invitations order',
+      path: 'src/content/invitationspage',
+      previewUrl: '/weddings#invitations',
+      format: { data: 'yaml' },
+      schema: {
         order: ketubahOrderField({
-          label: 'Order on the page',
+          label: 'Order on the Weddings page',
           description: 'Use the arrows to move an invitation up or down. Hidden invitations are not listed.',
           source: 'invitations',
-        }),
-        quoteHeading: fields.text({ label: 'Quote heading', defaultValue: "Let's design yours" }),
-        quoteText: fields.text({
-          label: 'Quote text',
-          multiline: true,
-          defaultValue: 'Tell us about your day and the invitations you have in mind, and we will send you a quote.',
         }),
       },
     }),
 
     ketubahPage: singleton({
-      label: 'Ketubah shop page',
+      label: 'Ketubah settings',
       path: 'src/content/ketubahpage',
-      previewUrl: '/ketubahs',
+      previewUrl: '/weddings',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({
-          label: 'Heading (not shown)',
-          description: 'The page title is now the Ketubahs / Invitations switch, so this is not displayed.',
-          defaultValue: 'Custom Ketubahs',
-        }),
-        subheading: fields.text({
-          label: 'Subheading',
-          defaultValue: 'Hand-designed for your wedding day',
-        }),
-        intro: fields.text({ label: 'Intro paragraph', multiline: true }),
         standardSizes: fields.array(
           fields.object({
             label: fields.text({ label: 'Size', description: 'e.g. 20 x 20 in' }),
@@ -454,16 +445,6 @@ export default config({
         order: ketubahOrderField({
           label: 'Order in the shop',
           description: 'Use the arrows to move a ketubah up or down. This is the order on the Ketubahs page. Hidden ketubahs are not listed.',
-        }),
-        quoteHeading: fields.text({
-          label: 'Custom quote heading',
-          defaultValue: "Don't see what you want?",
-        }),
-        quoteText: fields.text({
-          label: 'Custom quote text',
-          multiline: true,
-          defaultValue:
-            "Every ketubah can be fully customized — colors, artwork, text and size. Tell us about your day and we'll send you a quote.",
         }),
       },
     }),

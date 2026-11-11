@@ -1,11 +1,13 @@
 ---
 interface Props {
   ketubahs: { slug: string; title: string }[]
+  /** Extra invitation designs to list alongside the ketubahs (the Weddings page). */
+  invitations?: { slug: string; title: string }[]
   selected?: string
   /** 'invitation' lists invitation designs and tags the request as an invitation. */
   kind?: 'ketubah' | 'invitation'
 }
-const { ketubahs, selected = '', kind = 'ketubah' } = Astro.props
+const { ketubahs, invitations = [], selected = '', kind = 'ketubah' } = Astro.props
 const prefix = kind === 'invitation' ? 'Invitation: ' : ''
 ---
 
@@ -20,8 +22,21 @@ const prefix = kind === 'invitation' ? 'Invitation: ' : ''
     <label>
       Starting from
       <select name="ketubah">
-        <option value="">{kind === 'invitation' ? 'A custom invitation' : 'A custom design'}</option>
-        {ketubahs.map((k) => <option value={kind === 'invitation' ? `${prefix}${k.title.trim()}` : k.slug} selected={k.slug === selected}>{k.title}</option>)}
+        <option value="">{kind === 'invitation' ? 'A custom invitation' : invitations.length > 0 ? 'Something custom' : 'A custom design'}</option>
+        {
+          invitations.length > 0 ? (
+            <>
+              <optgroup label="Ketubahs">
+                {ketubahs.map((k) => <option value={k.slug}>{k.title}</option>)}
+              </optgroup>
+              <optgroup label="Invitations">
+                {invitations.map((i) => <option value={`Invitation: ${i.title.trim()}`}>{i.title}</option>)}
+              </optgroup>
+            </>
+          ) : (
+            ketubahs.map((k) => <option value={kind === 'invitation' ? `${prefix}${k.title.trim()}` : k.slug} selected={k.slug === selected}>{k.title}</option>)
+          )
+        }
       </select>
     </label>
   </div>

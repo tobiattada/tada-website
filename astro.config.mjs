@@ -13,8 +13,8 @@ export default defineConfig({
   integrations: [react(), keystatic()],
   adapter: building ? cloudflare({ prerenderEnvironment: 'node' }) : undefined,
   output: 'static',
-  // Services now lives on the About page; old links still work.
-  redirects: { '/services': '/about#services' },
+  // Services now lives on the About page, and ketubahs / invitations share the Weddings page; old links still work.
+  redirects: { '/services': '/about#services', '/ketubahs': '/weddings#ketubahs', '/invitations': '/weddings#invitations' },
   vite: {
     resolve: {
       alias: building ? {} : { 'cloudflare:workers': fileURLToPath(new URL('./src/lib/cf-stub.ts', import.meta.url)) },

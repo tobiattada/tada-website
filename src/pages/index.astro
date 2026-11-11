@@ -32,7 +32,7 @@ const [{ featured, more }, home, site] = await Promise.all([
       <section class="band tint">
         <h2>{home?.marriedHeading || 'Getting married?'}</h2>
         <span class="mono">{home?.marriedText ?? 'Custom ketubahs, designed for your day'}</span>
-        <a class="btn solid" href={home?.marriedButtonLink || '/ketubahs'}>{home?.marriedButtonLabel || 'Explore ketubahs'}</a>
+        <a class="btn solid" href={home?.marriedButtonLink || '/weddings'}>{home?.marriedButtonLabel || 'Explore ketubahs'}</a>
       </section>
     )
   }
