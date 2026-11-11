@@ -257,3 +257,6 @@ body.dark { --bg: #181a23; --card: #232634; --line: #363a4d; --ink: #f3ede4; --t
 body.dark .site-header .logo img { filter: brightness(0) invert(.94); }
 body.dark .band.tint { background: color-mix(in srgb, var(--bg) 93%, #fff); }
 body.dark .gallery .arrow { color: #303445; }
+/* A little more air between the ketubah / invitation tiles */
+.grid:has(.shop-card) { gap: 48px 32px; }
+@media (max-width: 640px) { .grid:has(.shop-card) { gap: 36px; } }
