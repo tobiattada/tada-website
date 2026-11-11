@@ -1,0 +1,26 @@
+title: Pomegranate Square
+available: true
+sizes:
+  - label: 16 x 16 in
+    price: 300
+  - label: 18 x 18 in
+    price: 325
+  - label: 20 x 20 in
+    price: 415
+  - label: 22 x 22 in
+    price: 520
+languageOptions:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English
+    price: 35
+personalization: []
+tileColor: '#f0c9c4'
+cover: /images/ketubahs/pomegranate-square/cover.jpg
+photos:
+  - /images/ketubahs/pomegranate-square/photos/0.jpg
+  - /images/ketubahs/pomegranate-square/photos/1.jpg
+  - /images/ketubahs/pomegranate-square/photos/2.jpg
+  - /images/ketubahs/pomegranate-square/photos/3.jpg
+  - /images/ketubahs/pomegranate-square/photos/4.jpg
+  - /images/ketubahs/pomegranate-square/photos/5.jpg
+leadTime: Ships in 3–4 weeks
