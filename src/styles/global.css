@@ -242,7 +242,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 }
 
 /* Dark version (Weddings landing pages): light text on a dark background so the images stand out */
-body.dark { --bg: #181a23; --card: #232634; --line: #363a4d; --ink: #f3ede4; --text: #f3ede4; --muted: #a9a597; --on-ink: #181a23; color-scheme: dark; }
+body.dark { --bg: #181a23; --card: #232634; --line: #363a4d; --ink: #f3ede4; --text: #f3ede4; --muted: #f3ede4; --on-ink: #181a23; color-scheme: dark; }
 body.dark .site-header .logo img { filter: brightness(0) invert(.94); }
 body.dark .band.tint { background: color-mix(in srgb, var(--bg) 93%, #fff); }
 body.dark .gallery .arrow { color: #303445; }
