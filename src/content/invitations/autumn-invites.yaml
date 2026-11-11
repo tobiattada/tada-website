@@ -1,0 +1,10 @@
+title: Autumn Invites
+available: true
+price: 550
+tileColor: '#f0c9c4'
+cover: /images/invitations/autumn-invites/cover.jpg
+photos:
+  - /images/invitations/autumn-invites/photos/0.jpg
+  - /images/invitations/autumn-invites/photos/1.jpg
+  - /images/invitations/autumn-invites/photos/2.jpg
+  - /images/invitations/autumn-invites/photos/3.jpg
