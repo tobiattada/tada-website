@@ -32,7 +32,7 @@ export const GET: APIRoute = async ({ url }) => {
       text_notes: 'Please use the second line of the text from our rabbi.',
     },
   })
-  const quote = buildQuoteEmails({ name: 'Alex', email: 'alex@example.com', weddingDate: '2027-06-14', ketubah: k?.slug ?? '', message: 'We love the colors.' })
+  const quote = buildQuoteEmails({ name: 'Alex', email: 'alex@example.com', weddingDate: '2027-06-14', ketubah: k?.slug ?? '', message: 'We love the colors.' }, url.origin)
   const which = url.searchParams.get('which')
   const html = which === 'tobi' ? mail.toTobi : which === 'quote' ? quote.toTobi : which === 'quote-reply' ? quote.toSender : mail.toBuyer
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+import { env } from '../../lib/env'
 import { OrdersNotConfigured, sendToOrderFunction } from '../../lib/orders'
 
 export const prerender = false
@@ -9,6 +10,7 @@ const json = (data: unknown, status = 200) =>
 
 // A custom quote request: emailed to you, with a copy confirming it to the sender.
 export const POST: APIRoute = async ({ request }) => {
+  const siteUrl = (env('SITE_URL') || new URL(request.url).origin).replace(/\/$/, '')
   let body: Record<string, unknown>
   try {
     body = await request.json()
@@ -27,6 +29,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     await sendToOrderFunction({
       action: 'quote',
+      siteUrl,
       name,
       email,
       weddingDate: text(body.weddingDate, 10),

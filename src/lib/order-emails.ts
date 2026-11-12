@@ -6,7 +6,7 @@ import { env } from './env'
 const INK = '#303445'
 const MUTED = '#5c616d'
 const BG = '#f6f1ea'
-const CARD = '#fffcf8'
+const CARD = '#ffffff'
 const LINE = '#e6dfd3'
 const ACCENT = '#ee6a5b'
 const DISPLAY = "Impact,'Arial Narrow',Helvetica,Arial,sans-serif"
@@ -50,13 +50,19 @@ const button = (href: string, text: string) =>
   `<table role="presentation" align="center" style="margin:22px auto 26px"><tr><td style="border:1px solid ${INK};border-radius:999px">` +
   `<a href="${esc(href)}" style="display:inline-block;padding:12px 26px;font:11px ${MONO};letter-spacing:.2em;text-transform:uppercase;color:${INK};text-decoration:none">${esc(text)}</a></td></tr></table>`
 
+/** The TADA! logo picture (plain text if the site address is not known). */
+const logo = (siteUrl: string) =>
+  siteUrl
+    ? `<a href="${esc(siteUrl)}"><img src="${esc(siteUrl)}/tada-email-logo.png" alt="TADA!" width="128" style="display:inline-block;width:128px;height:auto;border:0"></a>`
+    : `<span style="font:34px ${DISPLAY};letter-spacing:.04em;color:${INK}">TADA!</span>`
+
 /** The shared page: cream background, centred white card with the TADA! name on top, a short footer. */
-function shell(inner: string, footerLine = 'Questions? Just reply to this email.') {
+function shell(inner: string, footerLine = 'Questions? Just reply to this email.', siteUrl = '') {
   return (
     `<div style="background:${BG};padding:24px 12px;font-family:${SANS};color:${INK}">` +
     `<table role="presentation" align="center" width="100%" style="max-width:560px;margin:0 auto"><tr><td>` +
     `<div style="background:${CARD};border:1px solid ${LINE};border-radius:14px;overflow:hidden;padding:0 0 4px">` +
-    `<div style="text-align:center;padding:24px 0 18px;font:34px ${DISPLAY};letter-spacing:.04em;color:${INK}">TADA!</div>` +
+    `<div style="text-align:center;padding:26px 0 20px">${logo(siteUrl)}</div>` +
     inner +
     `</div>` +
     `<div style="text-align:center;padding:18px 8px 0;font:12px/1.6 ${SANS};color:${MUTED}">` +
@@ -111,6 +117,8 @@ export function buildOrderEmails(o: OrderMailInput) {
           `<div style="margin:18px 0 0">${label('Shipping to')}<div style="font:14px/1.6 ${SANS};color:${INK}">${br(addressText(shipTo))}</div></div>`,
       ) +
       (itemUrl ? button(itemUrl, 'See your ketubah') : '<div style="height:22px"></div>'),
+    undefined,
+    site,
   )
 
   const toTobi = shell(
@@ -129,11 +137,13 @@ export function buildOrderEmails(o: OrderMailInput) {
       ) +
       '<div style="height:22px"></div>',
     'Reply to this email to write to the buyer.',
+    site,
   )
   return { toBuyer, toTobi, couple }
 }
 
-export function buildQuoteEmails(q: Record<string, string>) {
+export function buildQuoteEmails(q: Record<string, string>, siteUrl = '') {
+  const site = siteUrl.replace(/\/$/, '')
   const toTobi = shell(
     body(
       heading('New quote request') +
@@ -146,12 +156,15 @@ export function buildQuoteEmails(q: Record<string, string>) {
         ])}</table>`,
     ) + '<div style="height:22px"></div>',
     'Reply to this email to answer them directly.',
+    site,
   )
   const toSender = shell(
     body(
       heading('We got your request') +
         `<p style="margin:0 0 22px;font:15px/1.65 ${SANS};text-align:center;color:${MUTED}">Thank you, ${esc(q.name)}. I'll reply within a couple of days with a quote.</p>`,
     ),
+    undefined,
+    site,
   )
   return { toTobi, toSender }
 }
@@ -185,7 +198,7 @@ export async function emailOrder(o: OrderMailInput & Record<string, unknown>) {
 }
 
 export async function emailQuote(q: Record<string, string>) {
-  const { toTobi, toSender } = buildQuoteEmails(q)
+  const { toTobi, toSender } = buildQuoteEmails(q, q.siteUrl)
   await sendEmail(notifyEmail(), `Custom quote request — ${q.name}`, toTobi, q.email)
   await sendEmail(q.email, 'We got your quote request', toSender, notifyEmail()).catch(() => {})
   return { ok: true }
