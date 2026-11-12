@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { env } from '../../lib/env'
 import { OrdersNotConfigured, sendToOrderFunction } from '../../lib/orders'
+import { loadSnapshot } from '../../lib/snapshot'
 import { verifyStripeSignature } from '../../lib/stripe'
 
 export const prerender = false
@@ -46,9 +47,17 @@ export const POST: APIRoute = async ({ request }) => {
 
   const s = event.data.object
   const ship = s.collected_information?.shipping_details ?? s.shipping_details
+  // The purchased ketubah's picture and the site's address, for the email.
+  const siteUrl = (env('SITE_URL') || new URL(request.url).origin).replace(/\/$/, '')
+  const snapshot = await loadSnapshot().catch(() => null)
+  const bought = snapshot?.ketubahs.find((k) => k.slug === s.metadata?.ketubah)
+  const itemImage = bought?.cover || bought?.photos?.find(Boolean) || null
+
   let result: Record<string, unknown> = {}
   try {
     result = await sendToOrderFunction({
+      siteUrl,
+      itemImage,
       action: 'order',
       orderId: s.id,
       paidAt: new Date((s.created ?? Date.now() / 1000) * 1000).toISOString(),
