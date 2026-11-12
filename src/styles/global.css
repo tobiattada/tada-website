@@ -203,7 +203,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .form label { min-width: 0; }
 @media (max-width: 520px) { .form .row2 { grid-template-columns: minmax(0, 1fr); } }
 .form button { justify-self: start; }
-.msg { padding: 14px 18px; border-radius: 12px; background: #fff; color: #303445; font-size: .95rem; text-align: center; }
+.msg { padding: 14px 18px; border-radius: 12px; background: #f3ede4; color: #303445; font-size: .95rem; text-align: center; }
+.msg.done:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.msg.done svg { flex: none; color: var(--accent); }
+.btn[hidden] { display: none; }
 .summary { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 26px; display: grid; gap: 8px; }
 .summary .row { display: flex; justify-content: space-between; gap: 12px; }
 .summary .total { border-top: 1px solid var(--line); padding-top: 10px; font-size: 1.2rem; color: var(--ink); }

@@ -41,8 +41,11 @@ const prefix = kind === 'invitation' ? 'Invitation: ' : ''
     </label>
   </div>
   <label>Tell us about your day<textarea name="message" rows="4" placeholder="Colors, style, language, anything that matters to you."></textarea></label>
-  <button class="btn solid" type="submit" style="justify-self:center">Request a quote</button>
-  <div class="msg" id="quote-done" hidden>Thank you — your request is in. We'll reply within a couple of days.</div>
+  <button class="btn solid" id="quote-submit" type="submit" style="justify-self:center">Request a quote</button>
+  <div class="msg done" id="quote-done" role="status" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+    <span>Thank you — your request is in. We'll reply within a couple of days.</span>
+  </div>
   <div class="msg" id="quote-error" hidden style="background:#fdecec;color:#8a2a2a">Something went wrong. Please try again or email us directly.</div>
 </form>
 
@@ -50,14 +53,26 @@ const prefix = kind === 'invitation' ? 'Invitation: ' : ''
   const form = document.getElementById('quote-form') as HTMLFormElement
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
+    const submit = document.getElementById('quote-submit') as HTMLButtonElement
+    submit.disabled = true
+    document.getElementById('quote-error')!.hidden = true
     const body = Object.fromEntries(new FormData(form))
-    const res = await fetch('/api/quote', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
-    document.getElementById('quote-done')!.hidden = !res.ok
-    document.getElementById('quote-error')!.hidden = res.ok
-    if (res.ok) form.reset()
+    let ok = false
+    try {
+      const res = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      })
+      ok = res.ok
+    } catch {
+      ok = false
+    }
+    submit.disabled = false
+    // On success the thank-you message takes the button's place.
+    submit.hidden = ok
+    document.getElementById('quote-done')!.hidden = !ok
+    document.getElementById('quote-error')!.hidden = ok
+    if (ok) form.reset()
   })
 </script>
