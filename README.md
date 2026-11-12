@@ -39,13 +39,16 @@ Settings (Cloudflare > Workers & Pages > tada-website > Settings > Variables and
 |---|---|
 | `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_...` while testing, `sk_live_...` to go live) |
 | `STRIPE_WEBHOOK_SECRET` | The signing secret (`whsec_...`) of the Stripe webhook endpoint |
-| `ORDER_FUNCTION_URL` | `https://<project>.supabase.co/functions/v1/new-order` |
-| `ORDER_FUNCTION_SECRET` | A long random value; must equal the Supabase secret of the same name |
-| `SUPABASE_ANON_KEY` | The project's public (publishable) key |
+| `RESEND_API_KEY` | Resend API key. With `ORDER_FROM_EMAIL`, the site emails you (and the buyer) about paid orders and quote requests itself |
+| `ORDER_FROM_EMAIL` | The sender, e.g. `TADA! <orders@yourdomain.com>`; the domain must be verified in Resend |
+| `ORDER_NOTIFY_EMAIL` | Optional. Where order and quote notices go (default `tobi@tadagraphicdesign.com`) |
+| `ORDER_FUNCTION_URL` | Optional, only for the Freelance Tracker link: `https://<project>.supabase.co/functions/v1/new-order`. When set (with the secret) it is used instead of the direct emails |
+| `ORDER_FUNCTION_SECRET` | Optional (tracker link). A long random value; must equal the Supabase secret of the same name |
+| `SUPABASE_ANON_KEY` | Optional (tracker link). The project's public (publishable) key |
 | `SITE_URL` | Optional. The site's address, used for Stripe's return links |
 | `STRIPE_AUTOMATIC_TAX` | Optional. `true` turns on Stripe Tax (set up in Stripe first) |
 
-Supabase secrets: `ORDER_FUNCTION_SECRET` (above), optional `ORDER_NOTIFY_EMAIL`; the function also uses
+Tracker link only: Supabase secrets: `ORDER_FUNCTION_SECRET` (above), optional `ORDER_NOTIFY_EMAIL`; the function also uses
 `RESEND_API_KEY` and `INVOICE_FROM_EMAIL` from the invoice emailer.
 
 ## Still to do before real sales

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 import { env } from '../../lib/env'
-import { sendToOrderFunction } from '../../lib/orders'
+import { OrdersNotConfigured, sendToOrderFunction } from '../../lib/orders'
 import { verifyStripeSignature } from '../../lib/stripe'
 
 export const prerender = false
@@ -60,6 +60,11 @@ export const POST: APIRoute = async ({ request }) => {
       details: s.metadata ?? {},
     })
   } catch (err) {
+    // Nothing to send the order to yet: the payment is safe in Stripe, so answer normally instead of making Stripe retry.
+    if (err instanceof OrdersNotConfigured) {
+      console.warn('Order received but no email or tracker is set up:', s.id)
+      return ok({ received: true, notified: false })
+    }
     // A failure answer makes Stripe retry the notice for a few days, so an order is not lost.
     console.error('Could not record the order:', err)
     return ok({ error: 'Could not record the order.' }, 500)
