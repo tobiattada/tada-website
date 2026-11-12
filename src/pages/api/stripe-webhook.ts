@@ -46,8 +46,9 @@ export const POST: APIRoute = async ({ request }) => {
 
   const s = event.data.object
   const ship = s.collected_information?.shipping_details ?? s.shipping_details
+  let result: Record<string, unknown> = {}
   try {
-    await sendToOrderFunction({
+    result = await sendToOrderFunction({
       action: 'order',
       orderId: s.id,
       paidAt: new Date((s.created ?? Date.now() / 1000) * 1000).toISOString(),
@@ -69,5 +70,8 @@ export const POST: APIRoute = async ({ request }) => {
     console.error('Could not record the order:', err)
     return ok({ error: 'Could not record the order.' }, 500)
   }
-  return ok({ received: true })
+  // Email trouble does not make Stripe retry (the payment is safe), but it is logged and shown in Stripe's delivery details.
+  const emailErrors = Array.isArray(result.emailErrors) ? (result.emailErrors as string[]) : []
+  if (emailErrors.length) console.error('Order emails failed:', s.id, emailErrors)
+  return ok({ received: true, ...(emailErrors.length ? { emailErrors } : {}) })
 }
