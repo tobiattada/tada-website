@@ -1,4 +1,12 @@
 title: Vermont Escape
 available: true
 tileColor: '#303445'
-photos: []
+cover: /images/invitations/vermont-escape/cover.jpg
+photos:
+  - /images/invitations/vermont-escape/photos/0.jpg
+  - /images/invitations/vermont-escape/photos/1.jpg
+  - /images/invitations/vermont-escape/photos/2.jpg
+  - /images/invitations/vermont-escape/photos/3.jpg
+  - /images/invitations/vermont-escape/photos/4.jpg
+  - /images/invitations/vermont-escape/photos/5.jpg
+  - /images/invitations/vermont-escape/photos/6.jpg
