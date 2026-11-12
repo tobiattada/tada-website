@@ -70,9 +70,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 @media (max-width: 640px) { .grid { grid-template-columns: 1fr; gap: 16px; } }
-.grid-3 { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-@media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
-@media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
+.grid-3 { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+@media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+@media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; gap: 24px; } }
 .grid .item[hidden] { display: none; }
 .wrap-wide { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 34px; max-width: 900px; }
