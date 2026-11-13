@@ -112,6 +112,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .site-footer nav { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 20px; }
 .site-footer a { text-decoration: none; color: var(--ink); }
 .site-footer a:hover { color: var(--accent); }
+.site-footer nav a { font-family: var(--display); font-size: 1.25rem; letter-spacing: .14em; }
 .site-footer .social { margin-bottom: 18px; display: flex; gap: 18px; justify-content: center; }
 
 /* project page */
