@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro'
+import { reader } from '../lib/content'
+
+const p = await reader.singletons.splitPage.read()
+const left = {
+  heading: p?.designHeading || 'Design',
+  text: p?.designText || 'Branding, websites, packaging and everything in between.',
+  button: p?.designButton || 'View work',
+  link: p?.designLink || '/all-projects',
+}
+const right = {
+  heading: p?.artHeading || 'Art',
+  text: p?.artText || 'Custom ketubahs, wedding invitations and one-of-a-kind pieces.',
+  button: p?.artButton || 'Explore',
+  link: p?.artLink || '/weddings',
+}
+const symbol = p?.symbol ?? '&'
+---
+
+<Base title="Design and Art" noindex>
+  <main class="split">
+    <a class="side left" href={left.link}>
+      <h1>{left.heading}</h1>
+      <p>{left.text}</p>
+      <span class="pill">{left.button}</span>
+    </a>
+    {symbol && <div class="amp" aria-hidden="true"><span>{symbol}</span></div>}
+    <a class="side right" href={right.link}>
+      <h2>{right.heading}</h2>
+      <p>{right.text}</p>
+      <span class="pill">{right.button}</span>
+    </a>
+  </main>
+</Base>
+
+<style is:global>
+  .menu-btn, .contact-btn { color: #fff; mix-blend-mode: difference; }
+  .split { display: flex; min-height: calc(100svh - 86px); }
+  .split .side { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 28px; text-decoration: none; transition: flex .45s ease; }
+  .split .left { background: var(--bg); color: var(--ink); }
+  .split .right { background: var(--ink); color: var(--on-ink); }
+  .split h1, .split h2 { font-size: clamp(3.2rem, 9vw, 7rem); letter-spacing: .1em; line-height: 1; color: inherit; }
+  .split p { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; max-width: 26ch; margin: 22px 0 0; color: inherit; }
+  .split .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
+  .split .left:hover .pill, .split .left:focus-visible .pill { background: var(--ink); color: var(--on-ink); }
+  .split .right:hover .pill, .split .right:focus-visible .pill { background: var(--on-ink); color: var(--ink); }
+  .split .amp { width: 0; position: relative; z-index: 2; pointer-events: none; }
+  .split .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(7rem, 22vw, 17rem); line-height: 1; color: var(--accent); }
+  @media (hover: hover) and (min-width: 761px) {
+    .split .side:hover { flex: 1.6; }
+  }
+  @media (max-width: 760px) {
+    .split { flex-direction: column; min-height: auto; }
+    .split .side { padding: 64px 24px; min-height: 42svh; }
+    .split .amp { width: 100%; height: 0; }
+    .split .amp span { left: 50%; }
+  }
+</style>

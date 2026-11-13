@@ -8,8 +8,10 @@ interface Props {
   description?: string
   /** Dark background with light text (the Weddings landing pages). */
   dark?: boolean
+  /** Keep a preview page out of search results. */
+  noindex?: boolean
 }
-const { title, description = 'Tobi Afran Design and Arts: branding, websites, packaging and custom ketubahs.', dark = false } = Astro.props
+const { title, description = 'Tobi Afran Design and Arts: branding, websites, packaging and custom ketubahs.', dark = false, noindex = false } = Astro.props
 const site = await getSite()
 const colors = await getSiteColors()
 const themeCss = `html:root{--accent:${normalizeColor(colors.accent, '#17a8a4')};--bg:${normalizeColor(colors.background, '#f6f1ea')}}`
@@ -25,6 +27,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design and Arts` : 'TADA!
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={site.favicon} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -104,7 +104,7 @@ export default config({
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage'],
       Shop: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage'],
-      Pages: ['about', 'services', 'contactSection'],
+      Pages: ['splitPage', 'about', 'services', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
   },
@@ -368,6 +368,32 @@ export default config({
           description: 'A page on this site such as /ketubahs, or a full web address.',
           defaultValue: '/ketubahs',
         }),
+      },
+    }),
+
+    splitPage: singleton({
+      label: 'Split-screen landing page',
+      path: 'src/content/splitpage',
+      previewUrl: '/split',
+      format: { data: 'yaml' },
+      schema: {
+        designHeading: fields.text({ label: 'Left side heading', defaultValue: 'Design' }),
+        designText: fields.text({
+          label: 'Left side text',
+          multiline: true,
+          defaultValue: 'Branding, websites, packaging and everything in between.',
+        }),
+        designButton: fields.text({ label: 'Left side button text', defaultValue: 'View work' }),
+        designLink: fields.text({ label: 'Left side link', defaultValue: '/all-projects' }),
+        symbol: fields.text({ label: 'Symbol between the sides', defaultValue: '&' }),
+        artHeading: fields.text({ label: 'Right side heading', defaultValue: 'Art' }),
+        artText: fields.text({
+          label: 'Right side text',
+          multiline: true,
+          defaultValue: 'Custom ketubahs, wedding invitations and one-of-a-kind pieces.',
+        }),
+        artButton: fields.text({ label: 'Right side button text', defaultValue: 'Explore' }),
+        artLink: fields.text({ label: 'Right side link', defaultValue: '/weddings' }),
       },
     }),
 
