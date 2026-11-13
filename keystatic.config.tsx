@@ -499,9 +499,15 @@ export default config({
       previewUrl: '/art',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({ label: 'Heading', defaultValue: 'Weddings' }),
-        subheading: fields.text({ label: 'Subheading', defaultValue: 'Custom designed for your wedding day' }),
-        intro: fields.text({ label: 'Intro paragraph (optional)', multiline: true }),
+        heading: fields.text({ label: 'Heading (shown with Ketubahs)', defaultValue: 'Weddings' }),
+        subheading: fields.text({ label: 'Subheading (shown with Ketubahs)', defaultValue: 'Custom designed for your wedding day' }),
+        intro: fields.text({ label: 'Intro paragraph (shown with Ketubahs, optional)', multiline: true }),
+        invitationsHeading: fields.text({
+          label: 'Heading when Invitations is selected',
+          description: 'Leave blank to use the Ketubahs heading.',
+        }),
+        invitationsSubheading: fields.text({ label: 'Subheading when Invitations is selected', description: 'Leave blank to use the Ketubahs subheading.' }),
+        invitationsIntro: fields.text({ label: 'Intro paragraph when Invitations is selected', description: 'Leave blank to use the Ketubahs intro.', multiline: true }),
         background: colorField({
           label: 'Page background colour',
           description: 'Keep it dark, because the text on this page is light.',

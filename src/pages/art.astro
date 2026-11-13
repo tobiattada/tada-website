@@ -33,22 +33,36 @@ const items = [
 ]
 // Filter chips only make sense when both kinds exist.
 const both = ketubahs.length > 0 && invitations.length > 0
+// The heading, subheading and intro follow the selected tab (invitations falls back to the main text when blank).
+const texts = [
+  { kind: 'ketubahs', heading: page?.heading || 'Weddings', subheading: page?.subheading, intro: page?.intro },
+  {
+    kind: 'invitations',
+    heading: page?.invitationsHeading || page?.heading || 'Weddings',
+    subheading: page?.invitationsSubheading || page?.subheading,
+    intro: page?.invitationsIntro || page?.intro,
+  },
+]
 ---
 
 <Base dark background={page?.background || undefined} title="Weddings" description="Custom ketubahs and wedding invitations, designed for your day.">
-  <section class="page-hero">
-    <h1>{page?.heading || 'Weddings'}</h1>
-    {page?.subheading && <p>{page.subheading}</p>}
-  </section>
-
-  {page?.intro && <div class="prose" style="text-align:center;padding-bottom:30px"><p>{page.intro}</p></div>}
+  {
+    (both ? texts : [ketubahs.length > 0 ? texts[0] : texts[1]]).map((t) => (
+      <div class="kind-text" data-kind={t.kind} hidden={both && t.kind !== 'ketubahs'}>
+        <section class="page-hero">
+          <h1>{t.heading}</h1>
+          {t.subheading && <p>{t.subheading}</p>}
+        </section>
+        {t.intro && <div class="prose" style="text-align:center;padding-bottom:30px"><p>{t.intro}</p></div>}
+      </div>
+    ))
+  }
 
   <div class="wrap">
     {
       both && (
         <div class="filters" role="group" aria-label="Filter by type">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="ketubahs" aria-pressed="false">Ketubahs</button>
+          <button type="button" data-filter="ketubahs" aria-pressed="true">Ketubahs</button>
           <button type="button" data-filter="invitations" aria-pressed="false">Invitations</button>
         </div>
       )
@@ -56,7 +70,7 @@ const both = ketubahs.length > 0 && invitations.length > 0
     <div class:list={['grid', `cols-${layout.cols}`]} style={`--ratio:${layout.ratio}`}>
       {
         items.map((k) => (
-          <a class="shop-card item" href={k.href} data-kind={k.kind}>
+          <a class="shop-card item" href={k.href} data-kind={k.kind} hidden={both && k.kind !== 'ketubahs'}>
             <div class="tile" style={`background:${hexFor(k.color)}`}>
               {k.image && <img class="cover" src={k.image} alt={k.title} loading="lazy" />}
             </div>
@@ -78,10 +92,12 @@ const both = ketubahs.length > 0 && invitations.length > 0
   <script>
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')]
     const items = [...document.querySelectorAll<HTMLElement>('.grid .item')]
+    const texts = [...document.querySelectorAll<HTMLElement>('.kind-text')]
     const apply = (kind: string) => {
-      items.forEach((el) => (el.hidden = kind !== 'all' && el.dataset.kind !== kind))
+      items.forEach((el) => (el.hidden = el.dataset.kind !== kind))
+      texts.forEach((el) => (el.hidden = el.dataset.kind !== kind))
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === kind)))
-      history.replaceState(null, '', kind === 'all' ? location.pathname : `#${kind}`)
+      history.replaceState(null, '', kind === 'ketubahs' ? location.pathname : `#${kind}`)
     }
     buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)))
     const start = location.hash.slice(1)
