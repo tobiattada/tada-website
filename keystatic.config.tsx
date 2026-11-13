@@ -595,6 +595,12 @@ export default config({
           directory: 'public/images/logo',
           publicPath: '/images/logo/',
         }),
+        favicon: fields.image({
+          label: 'Browser tab icon (favicon)',
+          description: 'The small icon in the browser tab. A square PNG or SVG works best (at least 128 x 128). Leave empty to use the logo.',
+          directory: 'public/images/logo',
+          publicPath: '/images/logo/',
+        }),
         email: fields.text({ label: 'Contact email', defaultValue: 'tobi@tadagraphicdesign.com' }),
         instagram: fields.url({ label: 'Instagram link' }),
         linkedin: fields.url({ label: 'LinkedIn link' }),

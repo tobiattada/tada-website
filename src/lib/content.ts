@@ -179,6 +179,7 @@ export async function getSite() {
   return {
     logo: site?.logo || '/tada-logo.svg',
     logoHover: site?.logoHover || '/tada-type.svg',
+    favicon: site?.favicon || '/tada-logo.svg',
     email: site?.email || 'tobi@tadagraphicdesign.com',
     instagram: site?.instagram || '',
     linkedin: site?.linkedin || '',
