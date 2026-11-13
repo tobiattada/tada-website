@@ -1,0 +1,34 @@
+title: 'Silver Square '
+available: true
+price: 245
+sizes:
+  - label: 16 x 16 in
+    price: 245
+  - label: 18 x 18 in
+    price: 315
+  - label: 20 x 20 in
+    price: 375
+  - label: 22 x 22 in
+    price: 415
+languageOptions:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English
+    price: 35
+personalization: []
+tileColor: '#303445'
+cover: /images/ketubahs/silver-square/cover.jpg
+photos:
+  - /images/ketubahs/silver-square/photos/0.jpg
+  - /images/ketubahs/silver-square/photos/1.jpg
+  - /images/ketubahs/silver-square/photos/2.jpg
+  - /images/ketubahs/silver-square/photos/3.jpg
+  - /images/ketubahs/silver-square/photos/4.jpg
+  - /images/ketubahs/silver-square/photos/5.jpg
+description: >-
+  Elegant and timeless, this ketubah blends classic botanical beauty with clean,
+  modern lines. A sophisticated design, it evokes a sense of security,
+  stability, and enduring love.
+
+
+  Color palette for this design can be customized at no additional cost. 
+leadTime: Ships in 3–4 weeks
