@@ -474,7 +474,6 @@ export default config({
           ],
           defaultValue: '170',
         }),
-        symbol: fields.text({ label: 'Symbol between the boxes (optional)', description: 'Leave empty for none.', defaultValue: '' }),
       },
     }),
 
