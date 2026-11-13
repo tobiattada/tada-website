@@ -94,6 +94,7 @@ export interface Ketubah {
   photos: readonly (string | null)[]
   description: string
   leadTime: string
+  buttons?: readonly { label: string; link: string }[]
   personalization: readonly PersonalizationOption[]
 }
 
@@ -156,6 +157,7 @@ export interface Invitation {
   photos: readonly (string | null)[]
   description: string
   leadTime: string
+  buttons?: readonly { label: string; link: string }[]
 }
 
 /** Invitations that are available, in the order set on the invitations page. */

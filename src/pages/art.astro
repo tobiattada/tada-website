@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import ButtonRow from '../components/ButtonRow.astro'
 import QuoteForm from '../components/QuoteForm.astro'
 import { getInvitations, getKetubahs, reader, usd } from '../lib/content'
 import { hexFor } from '../lib/colors'
@@ -80,6 +81,13 @@ const texts = [
         ))
       }
     </div>
+    {
+      (both ? ['ketubahs', 'invitations'] : [ketubahs.length > 0 ? 'ketubahs' : 'invitations']).map((kind) => (
+        <div class="kind-buttons" data-kind={kind} hidden={both && kind !== 'ketubahs'}>
+          <ButtonRow buttons={kind === 'ketubahs' ? page?.ketubahButtons : page?.invitationsButtons} />
+        </div>
+      ))
+    }
     {items.length === 0 && <p style="text-align:center;color:var(--muted)">New designs coming soon.</p>}
   </div>
 
@@ -92,7 +100,7 @@ const texts = [
   <script>
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')]
     const items = [...document.querySelectorAll<HTMLElement>('.grid .item')]
-    const texts = [...document.querySelectorAll<HTMLElement>('.kind-text')]
+    const texts = [...document.querySelectorAll<HTMLElement>('.kind-text, .kind-buttons')]
     const apply = (kind: string) => {
       items.forEach((el) => (el.hidden = el.dataset.kind !== kind))
       texts.forEach((el) => (el.hidden = el.dataset.kind !== kind))

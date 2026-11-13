@@ -1,0 +1,19 @@
+---
+// A centred row of buttons set in the admin. Renders nothing when the list is empty.
+interface Props {
+  buttons?: readonly { label: string; link: string }[] | null
+}
+const list = (Astro.props.buttons ?? []).filter((b) => b.label && b.link)
+---
+
+{
+  list.length > 0 && (
+    <div class="button-row">
+      {list.map((b) => <a class="btn" href={b.link}>{b.label}</a>)}
+    </div>
+  )
+}
+
+<style>
+  .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 30px 20px 10px; }
+</style>

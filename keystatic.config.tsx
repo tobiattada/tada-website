@@ -31,6 +31,19 @@ const layoutFields = (what: string, cols: '1' | '2' | '3' | '4') => ({
   }),
 })
 
+const buttonList = (label: string, description: string) =>
+  fields.array(
+    fields.object({
+      label: fields.text({ label: 'Button text', validation: { isRequired: true } }),
+      link: fields.text({
+        label: 'Link',
+        description: 'A page on this site like /design/services or /art, or a full address like https://example.com.',
+        validation: { isRequired: true },
+      }),
+    }),
+    { label, description, itemLabel: (props) => props.fields.label.value || 'Button' },
+  )
+
 const faqItems = () =>
   fields.array(
     fields.object({
@@ -287,6 +300,7 @@ export default config({
           description: 'e.g. Ships in 3–4 weeks',
           defaultValue: 'Ships in 3–4 weeks',
         }),
+        buttons: buttonList('Buttons at the bottom of this page', "Optional. Shown near the bottom of this design's page, above the quote form."),
       },
     }),
     invitations: collection({
@@ -331,6 +345,7 @@ export default config({
           label: 'Details line',
           description: 'A short line under the name, e.g. Printed in 2–3 weeks',
         }),
+        buttons: buttonList('Buttons at the bottom of this page', "Optional. Shown near the bottom of this design's page, above the quote form."),
       },
     }),
   },
@@ -514,6 +529,8 @@ export default config({
         }),
         columns: layoutFields('Weddings tiles', '2').columns,
         shape: layoutFields('Weddings tiles', '2').shape,
+        ketubahButtons: buttonList('Buttons under the Ketubahs list', 'Shown below the ketubahs on this page.'),
+        invitationsButtons: buttonList('Buttons under the Invitations list', 'Shown below the invitations on this page.'),
         quoteHeading: fields.text({ label: 'Custom quote heading', defaultValue: 'Get a Custom Quote' }),
         quoteText: fields.text({ label: 'Custom quote text', multiline: true }),
       },

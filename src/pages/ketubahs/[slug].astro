@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import ButtonRow from '../../components/ButtonRow.astro'
 import QuoteForm from '../../components/QuoteForm.astro'
 import Gallery from '../../components/Gallery.astro'
 import { getKetubahs, getPersonalization, paragraphs, reader, usd } from '../../lib/content'
@@ -106,6 +107,8 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
       }
     </div>
   </div>
+
+  <ButtonRow buttons={k.buttons} />
 
   <section class="band tint" id="quote">
     <h2>Make it yours</h2>
