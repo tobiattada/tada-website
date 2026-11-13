@@ -1,7 +1,19 @@
 title: Tree of Love
 available: true
-sizes: []
-languageOptions: []
+price: 230
+sizes:
+  - label: 16 x 20 in
+    price: 230
+  - label: 18 x 22 in
+    price: 305
+  - label: 20 x 24 in
+    price: 390
+languageOptions:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English (stacked)
+    price: 35
+  - label: Hebrew and English (alternating)
+    price: 75
 personalization: []
 tileColor: '#f0c9c4'
 cover: /images/ketubahs/tree-of-love/cover.jpg
