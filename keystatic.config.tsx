@@ -431,7 +431,7 @@ export default config({
     }),
 
     weddingsPage: singleton({
-      label: 'Weddings page',
+      label: 'Art Landing Page',
       path: 'src/content/weddingspage',
       previewUrl: '/weddings',
       format: { data: 'yaml' },
