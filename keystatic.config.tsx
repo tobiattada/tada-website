@@ -112,7 +112,7 @@ export default config({
     },
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage', 'services', 'designFaq'],
-      Shop: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq'],
+      Art: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq'],
       Pages: ['splitPage', 'about', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
