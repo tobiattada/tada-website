@@ -4,6 +4,33 @@ import { cropImage, photoList } from './src/lib/cropImageField'
 import { ketubahOrderField } from './src/lib/ketubahOrderField'
 import { optionListField } from './src/lib/optionListField'
 
+const layoutFields = (what: string, cols: '1' | '2' | '3' | '4') => ({
+  columns: fields.select({
+    label: `${what}: columns`,
+    description: 'On tablets this drops to 2 columns and on phones to 1.',
+    options: [
+      { label: '1 column', value: '1' as const },
+      { label: '2 columns', value: '2' as const },
+      { label: '3 columns', value: '3' as const },
+      { label: '4 columns', value: '4' as const },
+    ],
+    defaultValue: cols,
+  }),
+  shape: fields.select({
+    label: `${what}: picture shape`,
+    description: 'The pictures are cropped to this shape. Crop the title image to match for the best result.',
+    options: [
+      { label: 'Landscape 7:5', value: '7/5' as const },
+      { label: 'Landscape 3:2', value: '3/2' as const },
+      { label: 'Wide 16:9', value: '16/9' as const },
+      { label: 'Square 1:1', value: '1/1' as const },
+      { label: 'Portrait 4:5', value: '4/5' as const },
+      { label: 'Tall portrait 2:3', value: '2/3' as const },
+    ],
+    defaultValue: '7/5',
+  }),
+})
+
 const projectImage = (label: string, defaultShape: 'orig' | 'tile' = 'orig') =>
   cropImage({
     label,
@@ -321,6 +348,10 @@ export default config({
           description: 'Shown on the Work page after the home page projects. Anything not listed anywhere appears last, A to Z.',
           itemLabel: (p) => p.value ?? 'Choose a project',
         }),
+        homeColumns: layoutFields('Home page tiles', '2').columns,
+        homeShape: layoutFields('Home page tiles', '2').shape,
+        workColumns: layoutFields('Design Work page tiles', '3').columns,
+        workShape: layoutFields('Design Work page tiles', '3').shape,
         showMarried: fields.checkbox({
           label: 'Show the "Getting married?" section',
           description: 'The tinted band above the contact section at the bottom of the home page.',
@@ -364,6 +395,8 @@ export default config({
         heading: fields.text({ label: 'Heading', defaultValue: 'Weddings' }),
         subheading: fields.text({ label: 'Subheading', defaultValue: 'Custom designed for your wedding day' }),
         intro: fields.text({ label: 'Intro paragraph (optional)', multiline: true }),
+        columns: layoutFields('Weddings tiles', '2').columns,
+        shape: layoutFields('Weddings tiles', '2').shape,
         quoteHeading: fields.text({ label: 'Custom quote heading', defaultValue: 'Get a Custom Quote' }),
         quoteText: fields.text({ label: 'Custom quote text', multiline: true }),
       },

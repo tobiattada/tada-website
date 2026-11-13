@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro'
 import ProjectGrid from '../components/ProjectGrid.astro'
 import { getFeaturedProjects, getSite, reader } from '../lib/content'
+import { gridLayout } from '../lib/gridLayout'
 
 const [{ featured, more }, home, site] = await Promise.all([
   getFeaturedProjects(),
   reader.singletons.homepage.read(),
   getSite(),
 ])
+const layout = gridLayout(home?.homeColumns, home?.homeShape, 2)
 ---
 
 <Base>
@@ -17,7 +19,7 @@ const [{ featured, more }, home, site] = await Promise.all([
   </section>
 
   <div class="wrap">
-    <ProjectGrid projects={featured} />
+    <ProjectGrid projects={featured} columns={layout.cols} ratio={layout.ratio} />
     {
       more.length > 0 && (
         <div class="more">

@@ -3,12 +3,14 @@ import Base from '../layouts/Base.astro'
 import QuoteForm from '../components/QuoteForm.astro'
 import { getInvitations, getKetubahs, reader, usd } from '../lib/content'
 import { hexFor } from '../lib/colors'
+import { gridLayout } from '../lib/gridLayout'
 
 const [ketubahs, invitations, page] = await Promise.all([
   getKetubahs(),
   getInvitations(),
   reader.singletons.weddingsPage.read(),
 ])
+const layout = gridLayout(page?.columns, page?.shape, 2)
 const items = [
   ...ketubahs.map((k) => ({
     kind: 'ketubahs',
@@ -51,7 +53,7 @@ const both = ketubahs.length > 0 && invitations.length > 0
         </div>
       )
     }
-    <div class="grid">
+    <div class:list={['grid', `cols-${layout.cols}`]} style={`--ratio:${layout.ratio}`}>
       {
         items.map((k) => (
           <a class="shop-card item" href={k.href} data-kind={k.kind}>

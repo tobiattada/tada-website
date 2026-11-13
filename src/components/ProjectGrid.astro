@@ -4,12 +4,13 @@ import type { Project } from '../lib/content'
 
 interface Props {
   projects: Project[]
-  columns?: 2 | 3
+  columns?: number
+  ratio?: string
 }
-const { projects, columns = 2 } = Astro.props
+const { projects, columns = 2, ratio = '7 / 5' } = Astro.props
 ---
 
-<div class:list={['grid', columns === 3 && 'grid-3']}>
+<div class:list={['grid', `cols-${columns}`]} style={`--ratio:${ratio}`}>
   {
     projects.map((p) => (
       <div class="item" data-cats={p.categories.map((c) => c.slug).join(' ')}>

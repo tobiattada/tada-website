@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro'
 import ProjectGrid from '../components/ProjectGrid.astro'
-import { getProjects } from '../lib/content'
+import { getProjects, reader } from '../lib/content'
+import { gridLayout } from '../lib/gridLayout'
 
-const projects = await getProjects()
+const [projects, home] = await Promise.all([getProjects(), reader.singletons.homepage.read()])
+const layout = gridLayout(home?.workColumns, home?.workShape, 3)
 // Filter buttons: every category that at least one visible project uses, with how many.
 const counts = new Map<string, { name: string; n: number }>()
 for (const p of projects)
@@ -27,7 +29,7 @@ const filters = [...counts].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => 
         </div>
       )
     }
-    <ProjectGrid projects={projects} columns={3} />
+    <ProjectGrid projects={projects} columns={layout.cols} ratio={layout.ratio} />
   </div>
   <div style="height:70px"></div>
 
