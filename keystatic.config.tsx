@@ -644,7 +644,7 @@ export default config({
       label: 'Weddings: About the Art page',
       path: 'src/content/weddings-about',
       previewUrl: '/art/about',
-      format: { data: 'yaml' },
+      format: { contentField: 'body' },
       schema: {
         heading: fields.text({ label: 'Headline', defaultValue: 'About the Art' }),
         subheading: fields.text({ label: 'Line under the headline', multiline: true }),
@@ -653,7 +653,7 @@ export default config({
           directory: 'public/images/weddings',
           publicPath: '/images/weddings/',
         }),
-        body: fields.text({ label: 'Text', description: 'Press Enter twice to start a new paragraph.', multiline: true }),
+        body: fields.markdoc({ label: 'Text', description: 'Use the toolbar for bold, italics, links, headings and lists.' }),
       },
     }),
 
@@ -691,14 +691,13 @@ export default config({
       label: 'About page',
       path: 'src/content/about',
       previewUrl: '/about',
-      format: { data: 'yaml' },
+      format: { contentField: 'body' },
       schema: {
         title: fields.text({ label: 'Headline', description: 'The big title at the top of the page.', defaultValue: 'About' }),
         heading: fields.text({ label: 'Line under the headline', multiline: true }),
-        body: fields.text({
+        body: fields.markdoc({
           label: 'Intro text',
-          description: 'Press Enter twice to start a new paragraph.',
-          multiline: true,
+          description: 'Use the toolbar for bold, italics, links, headings and lists.',
         }),
         testimonial: fields.object(
           {

@@ -1,4 +1,5 @@
 import { createReader } from '@keystatic/core/reader'
+import Markdoc from '@markdoc/markdoc'
 import keystaticConfig from '../../keystatic.config'
 
 // astro.config.mjs records the project folder; while building for Cloudflare the working folder is not it.
@@ -212,6 +213,14 @@ export function headlineHtml(text: string): string {
 export const paragraphs = (text: string | undefined | null) =>
   (text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
 
+/** Turns a rich text (Markdoc) field from the admin into HTML; '' when it is empty. */
+export async function richHtml(body: (() => Promise<{ node: unknown }>) | undefined | null): Promise<string> {
+  if (!body) return ''
+  const { node } = await body()
+  const tree = Markdoc.transform(node as Parameters<typeof Markdoc.transform>[0])
+  return Markdoc.renderers.html(tree).trim()
+}
+
 export { usd } from './format'
 
 /** Which secondary pages have content yet; pages without any are left out of the menu. */
@@ -224,7 +233,7 @@ export async function getPageStatus(): Promise<Record<string, boolean>> {
   ])
   return {
     '/design/faq': (dFaq?.items?.length ?? 0) > 0,
-    '/art/about': Boolean(wAbout?.body?.trim()),
+    '/art/about': Boolean(await richHtml(wAbout?.body)),
     '/art/process': (wProcess?.steps?.length ?? 0) > 0,
     '/art/faq': (wFaq?.items?.length ?? 0) > 0,
   }

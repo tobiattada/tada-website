@@ -149,6 +149,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 /* text pages */
 .prose { max-width: 680px; margin: 0 auto; padding: 0 20px 40px; }
 .prose p { color: var(--muted); font-size: 1.05rem; }
+.prose h2, .prose h3 { margin: 1.6em 0 .5em; }
+.prose ul, .prose ol { color: var(--muted); font-size: 1.05rem; line-height: 1.7; padding-left: 1.4em; margin: 0 0 1em; }
+.prose li { margin: .25em 0; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose blockquote { margin: 1.4em 0; padding-left: 1.1em; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose hr { border: 0; border-top: 1px solid currentColor; opacity: .2; margin: 2em 0; }
 .service { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
 .service h3 { font-size: 1.7rem; letter-spacing: .08em; }
 .service p { margin: 0; color: var(--muted); }

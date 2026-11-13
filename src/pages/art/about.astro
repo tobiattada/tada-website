@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
-import { paragraphs, reader } from '../../lib/content'
+import { reader, richHtml } from '../../lib/content'
 
 const [page, wp] = await Promise.all([reader.singletons.weddingsAbout.read(), reader.singletons.weddingsPage.read()])
-const hasBody = Boolean(page?.body?.trim())
+const bodyHtml = await richHtml(page?.body)
+const hasBody = Boolean(bodyHtml)
 ---
 
 <Base dark background={wp?.background || undefined} title="About the Art" noindex={!hasBody}>
@@ -19,7 +20,7 @@ const hasBody = Boolean(page?.body?.trim())
         </section>
         {page?.image && <div class="pic"><img src={page.image} alt="" /></div>}
         <div class="prose">
-          {paragraphs(page?.body).map((p) => <p>{p}</p>)}
+          <Fragment set:html={bodyHtml} />
         </div>
         <div class="cta"><a class="btn" href="/art">See the ketubahs and invitations</a></div>
       </>
