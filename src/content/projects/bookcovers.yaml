@@ -1,82 +1,59 @@
-{
-  "title": "Book Covers",
-  "published": true,
-  "categories": [
-    "assorted-artwork"
-  ],
-  "tileColor": "#eb9b56",
-  "accent": "#810201",
-  "cover": "/images/projects/bookcovers/cover.jpg",
-  "headline": "An assortment of paperback **book covers**, thoughtfully **designed and illustrated** to capture each author's fantastical tales in one image.",
-  "description": "",
-  "industries": "Retail, Literature",
-  "services": [
-    "Book Design",
-    "Illustration",
-    "Photo manipulation",
-    "Typography"
-  ],
-  "website": "",
-  "layout": [
-    {
-      "discriminant": "double",
-      "value": {
-        "left": {
-          "image": "/images/projects/bookcovers/photo-01.jpg",
-          "background": "none",
-          "fill": true
-        },
-        "right": {
-          "image": "/images/projects/bookcovers/photo-02.jpg",
-          "background": "none",
-          "fill": true
-        }
-      }
-    },
-    {
-      "discriminant": "double",
-      "value": {
-        "left": {
-          "image": "/images/projects/bookcovers/photo-03.jpg",
-          "background": "none",
-          "fill": true
-        },
-        "right": {
-          "image": "/images/projects/bookcovers/photo-04.jpg",
-          "background": "none",
-          "fill": true
-        }
-      }
-    },
-    {
-      "discriminant": "double",
-      "value": {
-        "left": {
-          "image": "/images/projects/bookcovers/photo-05.jpg",
-          "background": "none",
-          "fill": true
-        },
-        "right": {
-          "image": "/images/projects/bookcovers/photo-06.jpg",
-          "background": "none",
-          "fill": true
-        }
-      }
-    },
-    {
-      "discriminant": "double",
-      "value": {
-        "left": {
-          "image": "/images/projects/bookcovers/photo-07.jpg",
-          "background": "none",
-          "fill": true
-        },
-        "right": {
-          "image": "/images/projects/bookcovers/photo-08.jpg",
-          "background": "none",
-          "fill": true
-        }
-      }
-    }
-  ]
-}
+title: Book Covers
+published: true
+categories:
+  - assorted-artwork
+  - book-cover
+tileColor: '#eb9b56'
+accent: '#810201'
+cover: /images/projects/bookcovers/cover.jpg
+headline: >-
+  An assortment of paperback **book covers**, thoughtfully **designed and
+  illustrated** to capture each author's fantastical tales in one image.
+industries: Retail, Literature
+services:
+  - Book Design
+  - Illustration
+  - Photo manipulation
+  - Typography
+spacedGrid: true
+layout:
+  - discriminant: double
+    value:
+      left:
+        image: /images/projects/bookcovers/layout/0/value/left/image.jpg
+        background: none
+        fill: true
+      right:
+        image: /images/projects/bookcovers/layout/0/value/right/image.jpg
+        background: none
+        fill: true
+  - discriminant: double
+    value:
+      left:
+        image: /images/projects/bookcovers/layout/1/value/left/image.jpg
+        background: none
+        fill: true
+      right:
+        image: /images/projects/bookcovers/layout/1/value/right/image.jpg
+        background: none
+        fill: true
+  - discriminant: double
+    value:
+      left:
+        image: /images/projects/bookcovers/layout/2/value/left/image.jpg
+        background: none
+        fill: true
+      right:
+        image: /images/projects/bookcovers/layout/2/value/right/image.jpg
+        background: none
+        fill: true
+  - discriminant: double
+    value:
+      left:
+        image: /images/projects/bookcovers/layout/3/value/left/image.jpg
+        background: none
+        fill: true
+      right:
+        image: /images/projects/bookcovers/layout/3/value/right/image.jpg
+        background: none
+        fill: true
