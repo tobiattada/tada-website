@@ -224,6 +224,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 
 .disclaimer { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.55; }
 .disclaimer p { margin: 0 0 8px; }
+.disclaimer a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.disclaimer ul, .disclaimer ol { margin: 0 0 8px; padding-left: 1.3em; }
 
 /* Personalization cards */
 .personalize { margin: 22px 0 6px; }

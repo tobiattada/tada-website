@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'
 import ButtonRow from '../../components/ButtonRow.astro'
 import QuoteForm from '../../components/QuoteForm.astro'
 import Gallery from '../../components/Gallery.astro'
-import { getKetubahs, getPersonalization, paragraphs, reader, usd } from '../../lib/content'
+import { getKetubahs, getPersonalization, paragraphs, reader, richHtml, usd } from '../../lib/content'
 import { hexFor } from '../../lib/colors'
 
 export async function getStaticPaths() {
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { k, all } = Astro.props
 const page = await reader.singletons.ketubahPage.read()
-const disclaimer = paragraphs(page?.disclaimer)
+const disclaimerHtml = await richHtml(page?.disclaimer)
 // The badge follows the shipping fee set in the admin: no fee means shipping is free.
 const freeShipping = !Number(page?.shippingFee)
 const personalization = await getPersonalization(k)
@@ -99,9 +99,9 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
         <a class="btn" id="buy" href={`/checkout?k=${k.slug}`}>Continue to checkout</a>
       </div>
       {
-        disclaimer.length > 0 && (
+        disclaimerHtml && (
           <div class="disclaimer">
-            {disclaimer.map((p) => <p>{p}</p>)}
+            <Fragment set:html={disclaimerHtml} />
           </div>
         )
       }

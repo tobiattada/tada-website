@@ -554,7 +554,7 @@ export default config({
       label: 'Ketubah settings',
       path: 'src/content/ketubahpage',
       previewUrl: '/art',
-      format: { data: 'yaml' },
+      format: { contentField: 'disclaimer' },
       schema: {
         standardSizes: fields.array(
           fields.object({
@@ -603,11 +603,9 @@ export default config({
           'Standard personalization options',
           'Used on every ketubah that does not have its own personalization options.',
         ),
-        disclaimer: fields.text({
+        disclaimer: fields.markdoc({
           label: 'Disclaimer (shown on every ketubah)',
-          description:
-            'Appears under the Buy now button on every ketubah page. Press Enter twice to start a new paragraph. Leave empty to hide it.',
-          multiline: true,
+          description: 'Appears under the Buy now button on every ketubah page. Use the toolbar for bold, italics, links and lists. Leave empty to hide it.',
         }),
         order: ketubahOrderField({
           label: 'Order in the shop',
