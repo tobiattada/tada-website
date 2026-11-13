@@ -24,7 +24,7 @@ const boxStyle = (value: string | null | undefined) => {
   const light = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4
   return `--box:${hex};--fg:${light ? ink : '#ffffff'}`
 }
-const leftStyle = boxStyle(p?.designColor ?? '#f3ede4')
+const leftStyle = boxStyle(p?.designColor ?? '#e8dfd0')
 const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
 const symbol = p?.symbol ?? ''
 ---
