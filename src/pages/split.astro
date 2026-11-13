@@ -1,9 +1,25 @@
 ---
 import Base from '../layouts/Base.astro'
-import { reader } from '../lib/content'
+import { getFeaturedProjects, getInvitations, getKetubahs, reader } from '../lib/content'
 import { hexFor } from '../lib/colors'
 
-const [p, home] = await Promise.all([reader.singletons.splitPage.read(), reader.singletons.homepage.read()])
+const [p, home, { featured }, ketubahs, invitations] = await Promise.all([
+  reader.singletons.splitPage.read(),
+  reader.singletons.homepage.read(),
+  getFeaturedProjects(),
+  getKetubahs(),
+  getInvitations(),
+])
+type Preview = { image: string | null; color: string; title: string }
+const first = (list: { cover?: string | null; photos?: readonly (string | null)[]; tileColor: string; title: string }[], n: number): Preview[] =>
+  list
+    .map((x) => ({ image: x.cover || x.photos?.find(Boolean) || null, color: hexFor(x.tileColor), title: x.title }))
+    .filter((x) => x.image)
+    .slice(0, n)
+// Shown when a box is hovered: two pieces of design work, and one ketubah plus one invitation.
+const designPreviews = first(featured, 2)
+const artPreviews = [...first(ketubahs, 1), ...first(invitations, 1)]
+const artFill = artPreviews.length < 2 ? [...artPreviews, ...first([...ketubahs, ...invitations].slice(1), 2 - artPreviews.length)] : artPreviews
 const left = {
   heading: p?.designHeading || 'Design',
   text: p?.designText || 'Web, Print, and More',
@@ -36,15 +52,25 @@ const symbol = p?.symbol ?? ''
   </section>
   <main class="boxes">
     <a class="box left" href={left.link} style={leftStyle}>
-      <h2>{left.heading}</h2>
-      <p>{left.text}</p>
-      <span class="pill">{left.button}</span>
+      <div class="copy">
+        <h2>{left.heading}</h2>
+        <p>{left.text}</p>
+        <span class="pill">{left.button}</span>
+      </div>
+      <div class="previews" aria-hidden="true">
+        {designPreviews.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}
+      </div>
     </a>
     {symbol && <div class="amp" aria-hidden="true"><span>{symbol}</span></div>}
     <a class="box right" href={right.link} style={rightStyle}>
-      <h2>{right.heading}</h2>
-      <p>{right.text}</p>
-      <span class="pill">{right.button}</span>
+      <div class="copy">
+        <h2>{right.heading}</h2>
+        <p>{right.text}</p>
+        <span class="pill">{right.button}</span>
+      </div>
+      <div class="previews" aria-hidden="true">
+        {artFill.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}
+      </div>
     </a>
   </main>
 </Base>
@@ -52,7 +78,9 @@ const symbol = p?.symbol ?? ''
 <style is:global>
   .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; }
   .split-hero { padding-bottom: clamp(30px, 6vh, 60px); }
-  .boxes .box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; background: var(--box); color: var(--fg); transition: transform .3s ease; }
+  .boxes .box { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; overflow: hidden; min-width: 0; transition: flex .5s ease; background: var(--box); color: var(--fg); }
+  .boxes .copy { display: flex; flex-direction: column; align-items: center; flex: none; }
+  .boxes .previews { display: none; }
   .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
   .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; margin: 20px 0 0; color: inherit; }
   .boxes .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
@@ -60,7 +88,11 @@ const symbol = p?.symbol ?? ''
   .boxes .amp { align-self: center; width: 0; position: relative; z-index: 2; pointer-events: none; }
   .boxes .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(6rem, 14vw, 10rem); line-height: 1; color: var(--accent); }
   @media (hover: hover) and (min-width: 761px) {
-    .boxes .box:has(:is(h1, h2, p, .pill):hover) { transform: translateY(-4px); }
+    .boxes .previews { display: flex; gap: 10px; width: 0; margin-left: 0; opacity: 0; overflow: hidden; flex: none; transition: width .5s ease, margin-left .5s ease, opacity .35s ease; }
+    .boxes .previews span { flex: none; width: 128px; height: 168px; border-radius: 8px; overflow: hidden; }
+    .boxes .previews img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .boxes .box:hover, .boxes .box:focus-visible { flex: 1.6; }
+    .boxes .box:hover .previews, .boxes .box:focus-visible .previews { width: 266px; margin-left: 28px; opacity: 1; }
   }
   @media (max-width: 760px) {
     .boxes { flex-direction: column; gap: 18px; padding-top: 0; }
