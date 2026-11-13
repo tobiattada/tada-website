@@ -84,7 +84,10 @@ const symbol = p?.symbol ?? ''
   .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
   .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; margin: 20px 0 0; color: inherit; }
   .boxes .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
+  .boxes .pill { display: inline-flex; align-items: center; }
+  .boxes .pill::after { content: '\2192'; display: inline-block; max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; letter-spacing: 0; transition: max-width .3s ease, margin-left .3s ease, opacity .3s ease; }
   .boxes .box:hover .pill, .boxes .box:focus-visible .pill { background: var(--fg); color: var(--box); }
+  .boxes .box:hover .pill::after, .boxes .box:focus-visible .pill::after { max-width: 1.4em; margin-left: .7em; opacity: 1; }
   .boxes .amp { align-self: center; width: 0; position: relative; z-index: 2; pointer-events: none; }
   .boxes .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(6rem, 14vw, 10rem); line-height: 1; color: var(--accent); }
   @media (hover: hover) and (min-width: 761px) {
