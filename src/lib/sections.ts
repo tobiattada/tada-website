@@ -8,7 +8,7 @@ export interface NavLink {
 }
 
 export function sectionFor(pathname: string): Section {
-  if (/^\/(weddings|ketubahs|invitations)(\/|$)/.test(pathname)) return 'weddings'
+  if (/^\/(art|ketubahs|invitations)(\/|$)/.test(pathname)) return 'weddings'
   if (/^\/(design|all-projects|work)(\/|$)/.test(pathname)) return 'design'
   return 'general'
 }
@@ -20,21 +20,21 @@ export const MENUS: Record<Section, NavLink[]> = {
     { href: '/design/services', label: 'Services' },
     { href: '/design/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
-    { href: '/weddings', label: 'Weddings' },
+    { href: '/art', label: 'Weddings' },
   ],
   weddings: [
     { href: '/', label: 'Home' },
-    { href: '/weddings', label: 'Weddings' },
-    { href: '/weddings/about', label: 'About the Art' },
-    { href: '/weddings/process', label: 'Ordering' },
-    { href: '/weddings/faq', label: 'FAQ' },
+    { href: '/art', label: 'Weddings' },
+    { href: '/art/about', label: 'About the Art' },
+    { href: '/art/process', label: 'Ordering' },
+    { href: '/art/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
     { href: '/all-projects', label: 'Design Work' },
   ],
   general: [
     { href: '/', label: 'Home' },
     { href: '/all-projects', label: 'Design Work' },
-    { href: '/weddings', label: 'Weddings' },
+    { href: '/art', label: 'Weddings' },
     { href: '/about', label: 'About' },
   ],
 }

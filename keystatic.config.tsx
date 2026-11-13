@@ -393,8 +393,8 @@ export default config({
         artButton: fields.text({ label: 'Right box: button text', defaultValue: 'Explore' }),
         artLink: fields.text({
           label: 'Right box: link',
-          description: 'A page on this site such as /weddings, or a full web address.',
-          defaultValue: '/weddings',
+          description: 'A page on this site such as /art, or a full web address.',
+          defaultValue: '/art',
         }),
         artColor: colorField({ label: 'Right box: colour', defaultValue: 'charcoal' }),
         artPreview1: cropImage({
@@ -433,7 +433,7 @@ export default config({
     weddingsPage: singleton({
       label: 'Art Landing Page',
       path: 'src/content/weddingspage',
-      previewUrl: '/weddings',
+      previewUrl: '/art',
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Heading', defaultValue: 'Weddings' }),
@@ -454,7 +454,7 @@ export default config({
     invitationsPage: singleton({
       label: 'Invitations order',
       path: 'src/content/invitationspage',
-      previewUrl: '/weddings#invitations',
+      previewUrl: '/art#invitations',
       format: { data: 'yaml' },
       schema: {
         order: ketubahOrderField({
@@ -468,7 +468,7 @@ export default config({
     ketubahPage: singleton({
       label: 'Ketubah settings',
       path: 'src/content/ketubahpage',
-      previewUrl: '/weddings',
+      previewUrl: '/art',
       format: { data: 'yaml' },
       schema: {
         standardSizes: fields.array(
@@ -574,7 +574,7 @@ export default config({
     weddingsAbout: singleton({
       label: 'Weddings: About the Art page',
       path: 'src/content/weddings-about',
-      previewUrl: '/weddings/about',
+      previewUrl: '/art/about',
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Headline', defaultValue: 'About the Art' }),
@@ -591,7 +591,7 @@ export default config({
     weddingsProcess: singleton({
       label: 'Weddings: Ordering page',
       path: 'src/content/weddings-process',
-      previewUrl: '/weddings/process',
+      previewUrl: '/art/process',
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Headline', defaultValue: 'Ordering' }),
@@ -609,7 +609,7 @@ export default config({
     weddingsFaq: singleton({
       label: 'Weddings: FAQ page',
       path: 'src/content/weddings-faq',
-      previewUrl: '/weddings/faq',
+      previewUrl: '/art/faq',
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),

@@ -7,7 +7,7 @@ export const prerender = false
 
 const q = Astro.url.searchParams
 const order = await quoteOrder(q.get('k'), q.get('size'), q.get('lang'), q.get('opt'))
-if (!order) return Astro.redirect('/weddings')
+if (!order) return Astro.redirect('/art')
 
 const total = order.itemTotal + order.shippingFee
 ---

@@ -224,8 +224,8 @@ export async function getPageStatus(): Promise<Record<string, boolean>> {
   ])
   return {
     '/design/faq': (dFaq?.items?.length ?? 0) > 0,
-    '/weddings/about': Boolean(wAbout?.body?.trim()),
-    '/weddings/process': (wProcess?.steps?.length ?? 0) > 0,
-    '/weddings/faq': (wFaq?.items?.length ?? 0) > 0,
+    '/art/about': Boolean(wAbout?.body?.trim()),
+    '/art/process': (wProcess?.steps?.length ?? 0) > 0,
+    '/art/faq': (wFaq?.items?.length ?? 0) > 0,
   }
 }
