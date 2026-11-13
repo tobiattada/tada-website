@@ -328,7 +328,7 @@ export default config({
 
   singletons: {
     homepage: singleton({
-      label: 'Home page',
+      label: 'Home page: heading and work order',
       path: 'src/content/homepage',
       previewUrl: '/',
       format: { data: 'yaml' },
@@ -348,8 +348,6 @@ export default config({
           description: 'Shown on the Work page after the home page projects. Anything not listed anywhere appears last, A to Z.',
           itemLabel: (p) => p.value ?? 'Choose a project',
         }),
-        homeColumns: layoutFields('Home page tiles', '2').columns,
-        homeShape: layoutFields('Home page tiles', '2').shape,
         workColumns: layoutFields('Design Work page tiles', '3').columns,
         workShape: layoutFields('Design Work page tiles', '3').shape,
         showMarried: fields.checkbox({
@@ -372,9 +370,9 @@ export default config({
     }),
 
     splitPage: singleton({
-      label: 'Design / Art landing page',
+      label: 'Home page (Design / Art boxes)',
       path: 'src/content/splitpage',
-      previewUrl: '/split',
+      previewUrl: '/',
       format: { data: 'yaml' },
       schema: {
         designHeading: fields.text({ label: 'Left box: heading', defaultValue: 'Design' }),
