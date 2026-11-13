@@ -1,44 +1,32 @@
-{
-  "title": "My First Summer!",
-  "published": true,
-  "categories": [
-    "illustrated-children-s-book"
-  ],
-  "tileColor": "#94c058",
-  "accent": "#a2d1d7",
-  "cover": "/images/projects/coloringbook/cover.jpg",
-  "headline": "Welcome to camp! What better way to learn the ins and outs than from *My First Summer*, a custom **illustrated book**.",
-  "description": "",
-  "industries": "Non-profit, Youth Recreation",
-  "services": [
-    "Illustration",
-    "Type-setting"
-  ],
-  "website": "",
-  "layout": [
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/coloringbook/photo-01.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/coloringbook/photo-02.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/coloringbook/photo-03.jpg",
-        "background": "none",
-        "fill": true
-      }
-    }
-  ]
-}
+title: My First Summer!
+published: true
+categories:
+  - illustrated-children-s-book
+  - book-cover
+tileColor: '#94c058'
+accent: '#a2d1d7'
+cover: /images/projects/coloringbook/cover.jpg
+headline: >-
+  Welcome to camp! What better way to learn the ins and outs than from *My First
+  Summer*, a custom **illustrated book**.
+industries: Non-profit, Youth Recreation
+services:
+  - Illustration
+  - Type-setting
+spacedGrid: true
+layout:
+  - discriminant: single
+    value:
+      image: /images/projects/coloringbook/layout/0/value/image.jpg
+      background: none
+      fill: true
+  - discriminant: single
+    value:
+      image: /images/projects/coloringbook/layout/1/value/image.jpg
+      background: none
+      fill: true
+  - discriminant: single
+    value:
+      image: /images/projects/coloringbook/layout/2/value/image.jpg
+      background: none
+      fill: true
