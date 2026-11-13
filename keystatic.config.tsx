@@ -652,12 +652,12 @@ export default config({
     }),
 
     weddingsProcess: singleton({
-      label: 'Weddings: Ordering page',
+      label: 'Art: Process page',
       path: 'src/content/weddings-process',
       previewUrl: '/art/process',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({ label: 'Headline', defaultValue: 'Ordering' }),
+        heading: fields.text({ label: 'Headline', defaultValue: 'Process' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         steps: fields.array(
           fields.object({

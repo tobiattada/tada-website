@@ -25,7 +25,7 @@ export const MENUS: Record<Section, NavLink[]> = {
     { href: '/', label: 'Home' },
     { href: '/art', label: 'Art' },
     { href: '/art/about', label: 'About the Art' },
-    { href: '/art/process', label: 'Ordering' },
+    { href: '/art/process', label: 'Process' },
     { href: '/art/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
   ],
