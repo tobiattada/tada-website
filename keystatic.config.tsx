@@ -421,6 +421,11 @@ export default config({
         heading: fields.text({ label: 'Heading', defaultValue: 'Weddings' }),
         subheading: fields.text({ label: 'Subheading', defaultValue: 'Custom designed for your wedding day' }),
         intro: fields.text({ label: 'Intro paragraph (optional)', multiline: true }),
+        background: colorField({
+          label: 'Page background colour',
+          description: 'Keep it dark, because the text on this page is light.',
+          defaultValue: '#181a23',
+        }),
         columns: layoutFields('Weddings tiles', '2').columns,
         shape: layoutFields('Weddings tiles', '2').shape,
         quoteHeading: fields.text({ label: 'Custom quote heading', defaultValue: 'Get a Custom Quote' }),

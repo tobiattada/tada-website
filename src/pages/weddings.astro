@@ -35,7 +35,7 @@ const items = [
 const both = ketubahs.length > 0 && invitations.length > 0
 ---
 
-<Base dark title="Weddings" description="Custom ketubahs and wedding invitations, designed for your day.">
+<Base dark background={page?.background || undefined} title="Weddings" description="Custom ketubahs and wedding invitations, designed for your day.">
   <section class="page-hero">
     <h1>{page?.heading || 'Weddings'}</h1>
     {page?.subheading && <p>{page.subheading}</p>}

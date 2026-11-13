@@ -10,8 +10,10 @@ interface Props {
   dark?: boolean
   /** Keep a preview page out of search results. */
   noindex?: boolean
+  /** Overrides the page background colour. */
+  background?: string
 }
-const { title, description = 'Tobi Afran Design and Arts: branding, websites, packaging and custom ketubahs.', dark = false, noindex = false } = Astro.props
+const { title, description = 'Tobi Afran Design and Arts: branding, websites, packaging and custom ketubahs.', dark = false, noindex = false, background } = Astro.props
 const site = await getSite()
 const colors = await getSiteColors()
 const themeCss = `html:root{--accent:${normalizeColor(colors.accent, '#17a8a4')};--bg:${normalizeColor(colors.background, '#f6f1ea')}}`
@@ -35,7 +37,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design and Arts` : 'TADA!
     <title>{pageTitle}</title>
     <style is:inline set:html={themeCss}></style>
   </head>
-  <body class={dark ? 'dark' : undefined}>
+  <body class={dark ? 'dark' : undefined} style={background ? `--bg:${normalizeColor(background, '#181a23')}` : undefined}>
     <header class="site-header">
       <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false">
         <span>MENU</span>
