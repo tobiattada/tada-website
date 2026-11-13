@@ -1,11 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
+import Faq from '../../components/Faq.astro'
 import { reader } from '../../lib/content'
 
-const page = await reader.singletons.weddingsPage.read()
+const [page, wp] = await Promise.all([reader.singletons.weddingsFaq.read(), reader.singletons.weddingsPage.read()])
+const items = page?.items ?? []
 ---
 
-<Base dark background={page?.background || undefined} title="FAQ" noindex>
-  <ComingSoon title="FAQ" line="Ketubahs and invitations" />
+<Base dark background={wp?.background || undefined} title="Wedding FAQ" noindex={items.length === 0}>
+  {
+    items.length === 0 ? (
+      <ComingSoon title="FAQ" line="Ketubahs and invitations" />
+    ) : (
+      <>
+        <section class="page-hero">
+          <h1>{page?.heading || 'FAQ'}</h1>
+        </section>
+        {page?.intro && <div class="prose" style="text-align:center"><p>{page.intro}</p></div>}
+        <Faq items={items} />
+      </>
+    )
+  }
 </Base>

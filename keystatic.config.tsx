@@ -31,6 +31,15 @@ const layoutFields = (what: string, cols: '1' | '2' | '3' | '4') => ({
   }),
 })
 
+const faqItems = () =>
+  fields.array(
+    fields.object({
+      question: fields.text({ label: 'Question' }),
+      answer: fields.text({ label: 'Answer', multiline: true, description: 'Press Enter twice to start a new paragraph.' }),
+    }),
+    { label: 'Questions (drag to reorder)', itemLabel: (p) => p.fields.question.value || 'Question' },
+  )
+
 const projectImage = (label: string, defaultShape: 'orig' | 'tile' = 'orig') =>
   cropImage({
     label,
@@ -102,9 +111,9 @@ export default config({
       ),
     },
     navigation: {
-      'Design Work': ['projects', 'categories', 'homepage'],
-      Shop: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage'],
-      Pages: ['splitPage', 'about', 'services', 'contactSection'],
+      'Design Work': ['projects', 'categories', 'homepage', 'services', 'designFaq'],
+      Shop: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq'],
+      Pages: ['splitPage', 'about', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
   },
@@ -542,16 +551,12 @@ export default config({
     }),
 
     services: singleton({
-      label: 'Services (on the About page)',
+      label: 'Design: Services page',
       path: 'src/content/services',
-      previewUrl: '/about#services',
+      previewUrl: '/design/services',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({
-          label: 'Headline',
-          description: 'The title of the Services section on the About page.',
-          defaultValue: 'Services',
-        }),
+        heading: fields.text({ label: 'Headline', description: 'The title at the top of the Services page.', defaultValue: 'Services' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         items: fields.array(
           fields.object({
@@ -560,6 +565,75 @@ export default config({
           }),
           { label: 'Services (drag to reorder)', itemLabel: (p) => p.fields.title.value || 'Service' },
         ),
+        processHeading: fields.text({ label: 'Process heading', defaultValue: 'How we do it' }),
+        processIntro: fields.text({ label: 'Process intro', multiline: true }),
+        process: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Title' }),
+            quote: fields.text({ label: 'Pull quote (optional)' }),
+            text: fields.text({ label: 'Text', multiline: true }),
+          }),
+          { label: 'Process steps (drag to reorder)', itemLabel: (p) => p.fields.title.value || 'Step' },
+        ),
+      },
+    }),
+
+    designFaq: singleton({
+      label: 'Design: FAQ page',
+      path: 'src/content/design-faq',
+      previewUrl: '/design/faq',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),
+        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        items: faqItems(),
+      },
+    }),
+
+    weddingsAbout: singleton({
+      label: 'Weddings: About the Art page',
+      path: 'src/content/weddings-about',
+      previewUrl: '/weddings/about',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Headline', defaultValue: 'About the Art' }),
+        subheading: fields.text({ label: 'Line under the headline', multiline: true }),
+        image: cropImage({
+          label: 'Picture (optional)',
+          directory: 'public/images/weddings',
+          publicPath: '/images/weddings/',
+        }),
+        body: fields.text({ label: 'Text', description: 'Press Enter twice to start a new paragraph.', multiline: true }),
+      },
+    }),
+
+    weddingsProcess: singleton({
+      label: 'Weddings: Ordering page',
+      path: 'src/content/weddings-process',
+      previewUrl: '/weddings/process',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Headline', defaultValue: 'Ordering' }),
+        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        steps: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Step' }),
+            text: fields.text({ label: 'Text', multiline: true }),
+          }),
+          { label: 'Steps (drag to reorder)', itemLabel: (p) => p.fields.title.value || 'Step' },
+        ),
+      },
+    }),
+
+    weddingsFaq: singleton({
+      label: 'Weddings: FAQ page',
+      path: 'src/content/weddings-faq',
+      previewUrl: '/weddings/faq',
+      format: { data: 'yaml' },
+      schema: {
+        heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),
+        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        items: faqItems(),
       },
     }),
 
@@ -583,16 +657,6 @@ export default config({
             role: fields.text({ label: 'Role', description: 'e.g. branding client' }),
           },
           { label: 'Testimonial' },
-        ),
-        sectionsHeading: fields.text({ label: 'Process heading', defaultValue: 'How we do it' }),
-        sectionsIntro: fields.text({ label: 'Process intro', multiline: true }),
-        sections: fields.array(
-          fields.object({
-            title: fields.text({ label: 'Title' }),
-            quote: fields.text({ label: 'Pull quote (optional)' }),
-            text: fields.text({ label: 'Text', multiline: true }),
-          }),
-          { label: 'Process steps (drag to reorder)', itemLabel: (p) => p.fields.title.value || 'Step' },
         ),
       },
     }),

@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro'
 import { paragraphs, reader } from '../../lib/content'
 
-const [services, about] = await Promise.all([reader.singletons.services.read(), reader.singletons.about.read()])
+const services = await reader.singletons.services.read()
 const items = services?.items ?? []
-const steps = about?.sections ?? []
+const steps = services?.process ?? []
 ---
 
 <Base title="Services" description="Branding, websites, packaging, publications and more.">
@@ -25,8 +25,8 @@ const steps = about?.sections ?? []
   {
     steps.length > 0 && (
       <section class="process">
-        <h2>{about?.sectionsHeading}</h2>
-        {about?.sectionsIntro && <p class="intro">{about.sectionsIntro}</p>}
+        <h2>{services?.processHeading}</h2>
+        {services?.processIntro && <p class="intro">{services.processIntro}</p>}
         {steps.map((s) => (
           <div class="step">
             <h3>{s.title}</h3>

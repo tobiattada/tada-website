@@ -213,3 +213,19 @@ export const paragraphs = (text: string | undefined | null) =>
   (text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
 
 export { usd } from './format'
+
+/** Which secondary pages have content yet; pages without any are left out of the menu. */
+export async function getPageStatus(): Promise<Record<string, boolean>> {
+  const [dFaq, wAbout, wProcess, wFaq] = await Promise.all([
+    reader.singletons.designFaq.read(),
+    reader.singletons.weddingsAbout.read(),
+    reader.singletons.weddingsProcess.read(),
+    reader.singletons.weddingsFaq.read(),
+  ])
+  return {
+    '/design/faq': (dFaq?.items?.length ?? 0) > 0,
+    '/weddings/about': Boolean(wAbout?.body?.trim()),
+    '/weddings/process': (wProcess?.steps?.length ?? 0) > 0,
+    '/weddings/faq': (wFaq?.items?.length ?? 0) > 0,
+  }
+}

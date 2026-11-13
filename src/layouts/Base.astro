@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import { getContact, getSite, getSiteColors } from '../lib/content'
+import { getContact, getPageStatus, getSite, getSiteColors } from '../lib/content'
 import { normalizeColor } from '../lib/colors'
 import { MENUS, sectionFor, type Section } from '../lib/sections'
 
@@ -17,7 +17,8 @@ interface Props {
   section?: Section
 }
 const { title, description = 'Tobi Afran Design and Arts: branding, websites, packaging and custom ketubahs.', dark = false, noindex = false, background, section } = Astro.props
-const menu = MENUS[section ?? sectionFor(Astro.url.pathname)]
+const status = await getPageStatus()
+const menu = MENUS[section ?? sectionFor(Astro.url.pathname)].filter((l) => status[l.href] !== false)
 const site = await getSite()
 const colors = await getSiteColors()
 const themeCss = `html:root{--accent:${normalizeColor(colors.accent, '#17a8a4')};--bg:${normalizeColor(colors.background, '#f6f1ea')}}`

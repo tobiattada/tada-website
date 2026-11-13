@@ -4,9 +4,6 @@ import { paragraphs, reader } from '../lib/content'
 
 const page = await reader.singletons.about.read()
 const t = page?.testimonial
-const sections = page?.sections ?? []
-const services = await reader.singletons.services.read()
-const serviceItems = services?.items ?? []
 ---
 
 <Base title="About">
@@ -20,21 +17,6 @@ const serviceItems = services?.items ?? []
   </div>
 
   {
-    serviceItems.length > 0 && (
-      <section class="services" id="services">
-        <h2>{services?.heading || 'Services'}</h2>
-        {services?.intro && <p class="intro">{services.intro}</p>}
-        {serviceItems.map((item) => (
-          <div class="service">
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </div>
-        ))}
-      </section>
-    )
-  }
-
-  {
     t?.quote && (
       <section class="testimonial">
         <blockquote>“{t.quote}”</blockquote>
@@ -43,37 +25,15 @@ const serviceItems = services?.items ?? []
     )
   }
 
-  {
-    sections.length > 0 && (
-      <section class="process">
-        <h2>{page?.sectionsHeading}</h2>
-        {page?.sectionsIntro && <p class="intro">{page.sectionsIntro}</p>}
-        {
-          sections.map((s) => (
-            <div class="step">
-              <h3>{s.title}</h3>
-              {s.quote && <div class="mono quote">“{s.quote}”</div>}
-              {paragraphs(s.text).map((p) => <p>{p}</p>)}
-            </div>
-          ))
-        }
-      </section>
-    )
-  }
+  <section class="more-pages">
+    <a class="btn" href="/design/services">Design services</a>
+    <a class="btn" href="/weddings">Weddings and art</a>
+  </section>
 </Base>
 
 <style>
-  .services { max-width: 820px; margin: 10px auto 70px; padding: 0 20px; scroll-margin-top: 20px; }
-  .services h2 { text-align: center; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: .1em; }
-  .services .intro { text-align: center; color: var(--muted); max-width: 620px; margin: 16px auto 30px; }
   .testimonial { max-width: 760px; margin: 30px auto 70px; padding: 0 20px; text-align: center; }
   .testimonial blockquote { margin: 0 0 16px; font-size: 1.25rem; line-height: 1.6; color: var(--ink); }
   .testimonial .mono { color: var(--muted); }
-  .process { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
-  .process h2 { text-align: center; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: .1em; }
-  .process .intro { text-align: center; color: var(--muted); max-width: 620px; margin: 16px auto 40px; }
-  .step { padding: 28px 0; border-top: 1px solid var(--line); }
-  .step h3 { font-size: 1.8rem; letter-spacing: .08em; }
-  .step .quote { color: var(--accent); margin: 8px 0 12px; }
-  .step p { color: var(--muted); margin: 0 0 12px; }
+  .more-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 10px 20px 90px; }
 </style>

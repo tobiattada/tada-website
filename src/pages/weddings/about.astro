@@ -1,11 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
-import { reader } from '../../lib/content'
+import { paragraphs, reader } from '../../lib/content'
 
-const page = await reader.singletons.weddingsPage.read()
+const [page, wp] = await Promise.all([reader.singletons.weddingsAbout.read(), reader.singletons.weddingsPage.read()])
+const hasBody = Boolean(page?.body?.trim())
 ---
 
-<Base dark background={page?.background || undefined} title="About the Art" noindex>
-  <ComingSoon title="About the Art" line="Weddings and art" />
+<Base dark background={wp?.background || undefined} title="About the Art" noindex={!hasBody}>
+  {
+    !hasBody ? (
+      <ComingSoon title="About the Art" line="Weddings and art" />
+    ) : (
+      <>
+        <section class="page-hero">
+          <h1>{page?.heading || 'About the Art'}</h1>
+          {page?.subheading && <p>{page.subheading}</p>}
+        </section>
+        {page?.image && <div class="pic"><img src={page.image} alt="" /></div>}
+        <div class="prose">
+          {paragraphs(page?.body).map((p) => <p>{p}</p>)}
+        </div>
+        <div class="cta"><a class="btn" href="/weddings">See the ketubahs and invitations</a></div>
+      </>
+    )
+  }
 </Base>
+
+<style>
+  .pic { max-width: 760px; margin: 0 auto 36px; padding: 0 20px; }
+  .pic img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+  .cta { text-align: center; padding: 20px 0 90px; }
+</style>
