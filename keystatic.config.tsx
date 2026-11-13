@@ -381,7 +381,7 @@ export default config({
         designText: fields.text({
           label: 'Left side text',
           multiline: true,
-          defaultValue: 'Branding, websites, packaging and everything in between.',
+          defaultValue: 'Web, Print, and More',
         }),
         designButton: fields.text({ label: 'Left side button text', defaultValue: 'View work' }),
         designLink: fields.text({ label: 'Left side link', defaultValue: '/all-projects' }),
@@ -392,7 +392,7 @@ export default config({
         artText: fields.text({
           label: 'Right side text',
           multiline: true,
-          defaultValue: 'Custom ketubahs, wedding invitations and one-of-a-kind pieces.',
+          defaultValue: 'Ketubahs & wedding design',
         }),
         artButton: fields.text({ label: 'Right side button text', defaultValue: 'Explore' }),
         artLink: fields.text({ label: 'Right side link', defaultValue: '/weddings' }),
