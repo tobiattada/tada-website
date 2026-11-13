@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'
 import { reader } from '../lib/content'
 
-const p = await reader.singletons.splitPage.read()
+const [p, home] = await Promise.all([reader.singletons.splitPage.read(), reader.singletons.homepage.read()])
 const left = {
   heading: p?.designHeading || 'Design',
   text: p?.designText || 'Branding, websites, packaging and everything in between.',
@@ -19,9 +19,13 @@ const symbol = p?.symbol ?? ''
 ---
 
 <Base title="Design and Art" noindex>
+  <section class="hero split-hero">
+    <h1>{home?.warningTitle ?? 'Warning!'}</h1>
+    <p>{home?.warningSubtitle ?? ''}</p>
+  </section>
   <main class="boxes">
     <a class="box left" href={left.link}>
-      <h1>{left.heading}</h1>
+      <h2>{left.heading}</h2>
       <p>{left.text}</p>
       <span class="pill">{left.button}</span>
     </a>
@@ -35,11 +39,12 @@ const symbol = p?.symbol ?? ''
 </Base>
 
 <style is:global>
-  .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 24px 20px 70px; min-height: calc(100svh - 86px); }
+  .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; }
+  .split-hero { padding-bottom: clamp(30px, 6vh, 60px); }
   .boxes .box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; transition: transform .3s ease; }
   .boxes .left { background: #fff; color: var(--ink); border: 1px solid var(--line); }
   .boxes .right { background: var(--ink); color: var(--on-ink); }
-  .boxes h1, .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
+  .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
   .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; max-width: 26ch; margin: 20px 0 0; color: inherit; }
   .boxes .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
   .boxes .left:hover .pill, .boxes .left:focus-visible .pill { background: var(--ink); color: var(--on-ink); }
@@ -50,7 +55,7 @@ const symbol = p?.symbol ?? ''
     .boxes .box:has(:is(h1, h2, p, .pill):hover) { transform: translateY(-4px); }
   }
   @media (max-width: 760px) {
-    .boxes { flex-direction: column; gap: 18px; min-height: auto; padding-top: 12px; }
+    .boxes { flex-direction: column; gap: 18px; padding-top: 0; }
     .boxes .box { min-height: 300px; padding: 44px 24px; }
     .boxes .amp { width: 100%; height: 0; }
     .boxes .amp span { left: 50%; }
