@@ -86,7 +86,7 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
 <style is:global>
   .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; }
   .split-hero { padding-bottom: clamp(30px, 6vh, 60px); }
-  .boxes .box { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; overflow: hidden; min-width: 0; transition: flex .5s ease; background: var(--box); color: var(--fg); }
+  .boxes .box { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; text-align: center; padding: 40px; border-radius: 14px; text-decoration: none; min-height: 360px; overflow: hidden; min-width: 0; transition: flex .5s ease; background: var(--box); color: var(--fg); }
   .boxes .copy { display: flex; flex-direction: column; align-items: center; flex: none; }
   .boxes .previews { display: none; }
   .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
@@ -102,7 +102,7 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
     .boxes .previews { display: flex; flex-direction: column; gap: 10px; width: 0; margin-left: 0; opacity: 0; overflow: hidden; flex: none; transition: width .5s ease, margin-left .5s ease, opacity .35s ease; }
     .boxes .previews span { flex: none; width: 170px; height: 119px; border-radius: 8px; overflow: hidden; }
     .boxes .previews img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .boxes .box:hover, .boxes .box:focus-visible { flex: 1.6; }
+    .boxes .box:hover, .boxes .box:focus-visible { flex: 1.45; }
     .boxes .box:hover .previews, .boxes .box:focus-visible .previews { width: 170px; margin-left: 28px; opacity: 1; }
   }
   @media (max-width: 760px) {
