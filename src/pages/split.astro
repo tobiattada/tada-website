@@ -76,24 +76,28 @@ const symbol = p?.symbol ?? ''
 </Base>
 
 <style is:global>
-  .boxes { display: flex; flex-direction: column; gap: 20px; max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; }
+  .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; }
   .split-hero { padding-bottom: clamp(30px, 6vh, 60px); }
-  .boxes .box { display: flex; flex-direction: row; align-items: center; justify-content: center; text-align: center; padding: 44px 28px; border-radius: 14px; text-decoration: none; min-height: 270px; overflow: hidden; background: var(--box); color: var(--fg); }
+  .boxes .box { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; overflow: hidden; min-width: 0; transition: flex .5s ease; background: var(--box); color: var(--fg); }
   .boxes .copy { display: flex; flex-direction: column; align-items: center; flex: none; }
   .boxes .previews { display: none; }
   .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
-  .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; margin: 18px 0 0; color: inherit; }
-  .boxes .pill { margin-top: 22px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
+  .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; margin: 20px 0 0; color: inherit; }
+  .boxes .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
   .boxes .box:hover .pill, .boxes .box:focus-visible .pill { background: var(--fg); color: var(--box); }
-  .boxes .amp { width: 100%; height: 0; position: relative; z-index: 2; pointer-events: none; }
-  .boxes .amp span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(6rem, 14vw, 10rem); line-height: 1; color: var(--accent); }
+  .boxes .amp { align-self: center; width: 0; position: relative; z-index: 2; pointer-events: none; }
+  .boxes .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(6rem, 14vw, 10rem); line-height: 1; color: var(--accent); }
   @media (hover: hover) and (min-width: 761px) {
-    .boxes .previews { display: flex; gap: 12px; width: 0; margin-left: 0; opacity: 0; overflow: hidden; flex: none; transition: width .5s ease, margin-left .5s ease, opacity .35s ease; }
-    .boxes .previews span { flex: none; width: 150px; height: 182px; border-radius: 8px; overflow: hidden; }
+    .boxes .previews { display: flex; flex-direction: column; gap: 10px; width: 0; margin-left: 0; opacity: 0; overflow: hidden; flex: none; transition: width .5s ease, margin-left .5s ease, opacity .35s ease; }
+    .boxes .previews span { flex: none; width: 170px; height: 119px; border-radius: 8px; overflow: hidden; }
     .boxes .previews img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .boxes .box:hover .previews, .boxes .box:focus-visible .previews { width: 312px; margin-left: 64px; opacity: 1; }
+    .boxes .box:hover, .boxes .box:focus-visible { flex: 1.6; }
+    .boxes .box:hover .previews, .boxes .box:focus-visible .previews { width: 170px; margin-left: 28px; opacity: 1; }
   }
   @media (max-width: 760px) {
-    .boxes .box { min-height: 260px; padding: 40px 24px; }
+    .boxes { flex-direction: column; gap: 18px; padding-top: 0; }
+    .boxes .box { min-height: 300px; padding: 44px 24px; }
+    .boxes .amp { width: 100%; height: 0; }
+    .boxes .amp span { left: 50%; }
   }
 </style>
