@@ -14,7 +14,7 @@ export default defineConfig({
   adapter: building ? cloudflare({ prerenderEnvironment: 'node' }) : undefined,
   output: 'static',
   // Services now lives on the About page, and ketubahs / invitations share the Weddings page; old links still work.
-  redirects: { '/services': '/about#services', '/ketubahs': '/weddings#ketubahs', '/invitations': '/weddings#invitations', '/split': '/' },
+  redirects: { '/services': '/design/services', '/ketubahs': '/weddings#ketubahs', '/invitations': '/weddings#invitations', '/split': '/' },
   vite: {
     resolve: {
       alias: building ? {} : { 'cloudflare:workers': fileURLToPath(new URL('./src/lib/cf-stub.ts', import.meta.url)) },

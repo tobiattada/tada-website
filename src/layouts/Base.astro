@@ -2,6 +2,7 @@
 import '../styles/global.css'
 import { getContact, getSite, getSiteColors } from '../lib/content'
 import { normalizeColor } from '../lib/colors'
+import { MENUS, sectionFor, type Section } from '../lib/sections'
 
 interface Props {
   title?: string
@@ -12,8 +13,11 @@ interface Props {
   noindex?: boolean
   /** Overrides the page background colour. */
   background?: string
+  /** Which section's menu to show; by default it follows the address. */
+  section?: Section
 }
-const { title, description = 'Tobi Afran Design and Arts: branding, websites, packaging and custom ketubahs.', dark = false, noindex = false, background } = Astro.props
+const { title, description = 'Tobi Afran Design and Arts: branding, websites, packaging and custom ketubahs.', dark = false, noindex = false, background, section } = Astro.props
+const menu = MENUS[section ?? sectionFor(Astro.url.pathname)]
 const site = await getSite()
 const colors = await getSiteColors()
 const themeCss = `html:root{--accent:${normalizeColor(colors.accent, '#17a8a4')};--bg:${normalizeColor(colors.background, '#f6f1ea')}}`
@@ -55,10 +59,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design and Arts` : 'TADA!
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
       </button>
       <nav>
-        <a href="/">Home</a>
-        <a href="/all-projects">Design Work</a>
-        <a href="/weddings">Weddings</a>
-        <a href="/about">About</a>
+        {menu.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
     </div>
 
@@ -76,9 +77,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design and Arts` : 'TADA!
 
     <footer class="site-footer">
       <nav>
-        <a href="/all-projects">Design Work</a>
-        <a href="/weddings">Weddings</a>
-        <a href="/about">About</a>
+        {menu.filter((l) => l.href !== '/').map((l) => <a href={l.href}>{l.label}</a>)}
         <a href="/#contact">Contact</a>
       </nav>
       <div class="social">

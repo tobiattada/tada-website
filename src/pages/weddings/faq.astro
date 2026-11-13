@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'
+import ComingSoon from '../../components/ComingSoon.astro'
+import { reader } from '../../lib/content'
+
+const page = await reader.singletons.weddingsPage.read()
+---
+
+<Base dark background={page?.background || undefined} title="FAQ" noindex>
+  <ComingSoon title="FAQ" line="Ketubahs and invitations" />
+</Base>
