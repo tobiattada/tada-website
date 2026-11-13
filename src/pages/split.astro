@@ -19,14 +19,14 @@ const symbol = p?.symbol ?? ''
 ---
 
 <Base title="Design and Art" noindex>
-  <main class="split">
-    <a class="side left" href={left.link}>
+  <main class="boxes">
+    <a class="box left" href={left.link}>
       <h1>{left.heading}</h1>
       <p>{left.text}</p>
       <span class="pill">{left.button}</span>
     </a>
     {symbol && <div class="amp" aria-hidden="true"><span>{symbol}</span></div>}
-    <a class="side right" href={right.link}>
+    <a class="box right" href={right.link}>
       <h2>{right.heading}</h2>
       <p>{right.text}</p>
       <span class="pill">{right.button}</span>
@@ -35,25 +35,24 @@ const symbol = p?.symbol ?? ''
 </Base>
 
 <style is:global>
-  .menu-btn, .contact-btn { color: #fff; mix-blend-mode: difference; }
-  .split { display: flex; min-height: calc(100svh - 86px); }
-  .split .side { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 28px; text-decoration: none; transition: flex .45s ease; }
-  .split .left { background: var(--bg); color: var(--ink); }
-  .split .right { background: var(--ink); color: var(--on-ink); }
-  .split h1, .split h2 { font-size: clamp(3.2rem, 9vw, 7rem); letter-spacing: .1em; line-height: 1; color: inherit; }
-  .split p { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; max-width: 26ch; margin: 22px 0 0; color: inherit; }
-  .split .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
-  .split .left:hover .pill, .split .left:focus-visible .pill { background: var(--ink); color: var(--on-ink); }
-  .split .right:hover .pill, .split .right:focus-visible .pill { background: var(--on-ink); color: var(--ink); }
-  .split .amp { width: 0; position: relative; z-index: 2; pointer-events: none; }
-  .split .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(7rem, 22vw, 17rem); line-height: 1; color: var(--accent); }
+  .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 24px 20px 70px; min-height: calc(100svh - 86px); }
+  .boxes .box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; transition: transform .3s ease; }
+  .boxes .left { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .boxes .right { background: var(--ink); color: var(--on-ink); }
+  .boxes h1, .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
+  .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; max-width: 26ch; margin: 20px 0 0; color: inherit; }
+  .boxes .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
+  .boxes .left:hover .pill, .boxes .left:focus-visible .pill { background: var(--ink); color: var(--on-ink); }
+  .boxes .right:hover .pill, .boxes .right:focus-visible .pill { background: var(--on-ink); color: var(--ink); }
+  .boxes .amp { align-self: center; width: 0; position: relative; z-index: 2; pointer-events: none; }
+  .boxes .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(6rem, 14vw, 10rem); line-height: 1; color: var(--accent); }
   @media (hover: hover) and (min-width: 761px) {
-    .split .side:has(:is(h1, h2, p, .pill):hover) { flex: 1.12; }
+    .boxes .box:has(:is(h1, h2, p, .pill):hover) { transform: translateY(-4px); }
   }
   @media (max-width: 760px) {
-    .split { flex-direction: column; min-height: auto; }
-    .split .side { padding: 64px 24px; min-height: 42svh; }
-    .split .amp { width: 100%; height: 0; }
-    .split .amp span { left: 50%; }
+    .boxes { flex-direction: column; gap: 18px; min-height: auto; padding-top: 12px; }
+    .boxes .box { min-height: 300px; padding: 44px 24px; }
+    .boxes .amp { width: 100%; height: 0; }
+    .boxes .amp span { left: 50%; }
   }
 </style>
