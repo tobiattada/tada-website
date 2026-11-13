@@ -16,7 +16,7 @@ export function sectionFor(pathname: string): Section {
 export const MENUS: Record<Section, NavLink[]> = {
   design: [
     { href: '/', label: 'Home' },
-    { href: '/all-projects', label: 'Design Work' },
+    { href: '/all-projects', label: 'Design' },
     { href: '/design/services', label: 'Services' },
     { href: '/design/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
@@ -29,11 +29,11 @@ export const MENUS: Record<Section, NavLink[]> = {
     { href: '/art/process', label: 'Ordering' },
     { href: '/art/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
-    { href: '/all-projects', label: 'Design Work' },
+    { href: '/all-projects', label: 'Design' },
   ],
   general: [
     { href: '/', label: 'Home' },
-    { href: '/all-projects', label: 'Design Work' },
+    { href: '/all-projects', label: 'Design' },
     { href: '/art', label: 'Art' },
     { href: '/about', label: 'About' },
   ],
