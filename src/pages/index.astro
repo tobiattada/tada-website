@@ -3,9 +3,8 @@ import Base from '../layouts/Base.astro'
 import { getFeaturedProjects, getInvitations, getKetubahs, reader } from '../lib/content'
 import { hexFor } from '../lib/colors'
 
-const [p, home, { featured }, ketubahs, invitations] = await Promise.all([
+const [p, { featured }, ketubahs, invitations] = await Promise.all([
   reader.singletons.splitPage.read(),
-  reader.singletons.homepage.read(),
   getFeaturedProjects(),
   getKetubahs(),
   getInvitations(),
@@ -55,8 +54,8 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
 
 <Base>
   <section class="hero split-hero">
-    <h1>{home?.warningTitle ?? 'Warning!'}</h1>
-    <p>{home?.warningSubtitle ?? ''}</p>
+    <h1>{p?.heading ?? 'Warning!'}</h1>
+    <p>{p?.subheading ?? ''}</p>
   </section>
   <main class="boxes">
     <a class="box left" href={left.link} style={leftStyle}>

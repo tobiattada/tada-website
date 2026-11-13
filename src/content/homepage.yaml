@@ -1,5 +1,3 @@
-warningTitle: Warning!
-warningSubtitle: '[ the following content may be graphic ]'
 featured:
   - raisethebar
   - cinzia
@@ -30,6 +28,3 @@ more:
   - lullaby
   - moodtea
   - tesera
-showMarried: true
-marriedHeading: Invitations & Ketubahs
-marriedButtonLabel: View Wedding Design & Art

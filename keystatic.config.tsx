@@ -337,53 +337,34 @@ export default config({
 
   singletons: {
     homepage: singleton({
-      label: 'Home page: heading and work order',
+      label: 'Design: Project order and tile layout',
       path: 'src/content/homepage',
-      previewUrl: '/',
+      previewUrl: '/all-projects',
       format: { data: 'yaml' },
       schema: {
-        warningTitle: fields.text({ label: 'Intro heading', defaultValue: 'Warning!' }),
-        warningSubtitle: fields.text({
-          label: 'Intro line',
-          defaultValue: '[ the following content may be graphic ]',
-        }),
         featured: fields.array(fields.relationship({ label: 'Project', collection: 'projects' }), {
-          label: 'Projects on the home page (drag to reorder)',
-          description: 'The first ones show first. Everything else is found through the "View All Work" button.',
+          label: 'First projects (drag to reorder)',
+          description: 'These come first on the Design Work page. The first two also appear as the preview pictures when the Design box on the Home page is hovered (unless you pick pictures there).',
           itemLabel: (p) => p.value ?? 'Choose a project',
         }),
         more: fields.array(fields.relationship({ label: 'Project', collection: 'projects' }), {
-          label: 'More projects, after the home page ones (drag to reorder)',
-          description: 'Shown on the Work page after the home page projects. Anything not listed anywhere appears last, A to Z.',
+          label: 'More projects, after those (drag to reorder)',
+          description: 'Shown on the Design Work page after the first projects. Anything not listed anywhere appears last, A to Z.',
           itemLabel: (p) => p.value ?? 'Choose a project',
         }),
         workColumns: layoutFields('Design Work page tiles', '3').columns,
         workShape: layoutFields('Design Work page tiles', '3').shape,
-        showMarried: fields.checkbox({
-          label: 'Show the "Getting married?" section',
-          description: 'The tinted band above the contact section at the bottom of the home page.',
-          defaultValue: true,
-        }),
-        marriedHeading: fields.text({ label: '"Getting married?" heading', defaultValue: 'Getting married?' }),
-        marriedText: fields.text({
-          label: '"Getting married?" line',
-          defaultValue: 'Custom ketubahs, designed for your day',
-        }),
-        marriedButtonLabel: fields.text({ label: '"Getting married?" button text', defaultValue: 'Explore ketubahs' }),
-        marriedButtonLink: fields.text({
-          label: '"Getting married?" button link',
-          description: 'A page on this site such as /ketubahs, or a full web address.',
-          defaultValue: '/ketubahs',
-        }),
       },
     }),
 
     splitPage: singleton({
-      label: 'Home page (Design / Art boxes)',
+      label: 'Home page',
       path: 'src/content/splitpage',
       previewUrl: '/',
       format: { data: 'yaml' },
       schema: {
+        heading: fields.text({ label: 'Heading above the boxes', defaultValue: 'Warning!' }),
+        subheading: fields.text({ label: 'Line under the heading', defaultValue: '[ the following content may be graphic ]' }),
         designHeading: fields.text({ label: 'Left box: heading', defaultValue: 'Design' }),
         designText: fields.text({ label: 'Left box: line under the heading', defaultValue: 'Web, Print, and More' }),
         designButton: fields.text({ label: 'Left box: button text', defaultValue: 'View work' }),
