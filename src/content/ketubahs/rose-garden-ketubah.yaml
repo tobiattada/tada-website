@@ -1,21 +1,21 @@
 title: Rose Garden Ketubah
 available: true
-price: 280
+price: 350
 sizes:
   - label: 16 x 16 in
-    price: 280
+    price: 350
   - label: 18 x 18 in
-    price: 310
+    price: 365
   - label: 20 x 20 in
-    price: 335
+    price: 385
   - label: 22 x 22 in
-    price: 375
+    price: 425
 languageOptions:
   - label: Hebrew/Aramaic only
   - label: Hebrew and English
     price: 35
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#303445'
 cover: /images/ketubahs/rose-garden-ketubah/cover.jpg
 photos:
   - /images/ketubahs/rose-garden-ketubah/photos/0.jpg
