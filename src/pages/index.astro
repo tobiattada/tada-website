@@ -47,8 +47,8 @@ const previewRatio = SHAPES[p?.previewShape ?? '7/5'] ?? SHAPES['7/5']
 const previewStyle = (n: number) => {
   const cols = n > 2 ? 2 : 1
   // Share of the row the hovered box takes: enough for its text, the pictures and padding, the other box keeps the rest.
-  const need = 80 + 28 + cols * previewWidth + (cols - 1) * 10 + 240
-  const grow = Math.min(3, Math.max(1.3, need / Math.max(1, 1032 - need)))
+  const need = 80 + 28 + cols * previewWidth + (cols - 1) * 10 + 300
+  const grow = Math.min(3, Math.max(1.55, need / Math.max(1, 1032 - need)))
   return `--pw:${previewWidth}px;--pr:${previewRatio};--pc:${cols};--grow:${grow.toFixed(2)}`
 }
 const left = {
@@ -126,7 +126,7 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
     .boxes .previews span { width: var(--pw); aspect-ratio: var(--pr); border-radius: 8px; overflow: hidden; }
     .boxes .previews img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .boxes .box:has(.previews):hover, .boxes .box:has(.previews):focus-visible { flex: var(--grow); }
-    .boxes .box:not(:has(.previews)):hover { flex: 1.3; }
+    .boxes .box:not(:has(.previews)):hover { flex: 1.55; }
     .boxes .box:hover .previews, .boxes .box:focus-visible .previews { width: calc(var(--pc) * var(--pw) + (var(--pc) - 1) * 10px); margin-left: 28px; opacity: 1; }
   }
   @media (max-width: 760px) {
