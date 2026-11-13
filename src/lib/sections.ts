@@ -20,11 +20,11 @@ export const MENUS: Record<Section, NavLink[]> = {
     { href: '/design/services', label: 'Services' },
     { href: '/design/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
-    { href: '/art', label: 'Weddings' },
+    { href: '/art', label: 'Art' },
   ],
   weddings: [
     { href: '/', label: 'Home' },
-    { href: '/art', label: 'Weddings' },
+    { href: '/art', label: 'Art' },
     { href: '/art/about', label: 'About the Art' },
     { href: '/art/process', label: 'Ordering' },
     { href: '/art/faq', label: 'FAQ' },
@@ -34,7 +34,7 @@ export const MENUS: Record<Section, NavLink[]> = {
   general: [
     { href: '/', label: 'Home' },
     { href: '/all-projects', label: 'Design Work' },
-    { href: '/art', label: 'Weddings' },
+    { href: '/art', label: 'Art' },
     { href: '/about', label: 'About' },
   ],
 }
