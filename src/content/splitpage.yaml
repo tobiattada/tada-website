@@ -1,2 +1,12 @@
 heading: Warning!
-subheading: '[ the following content may be graphic ]'
+subheading: '[ the following content may be ''graphic'' ]'
+designHeading: Design
+designText: Branding & Websites
+designButton: View work
+designLink: /all-projects
+designColor: '#e8dfd0'
+artHeading: Art
+artText: Shop Custom Ketubahs & Invitations
+artButton: Explore
+artLink: /weddings
+artColor: '#303445'
