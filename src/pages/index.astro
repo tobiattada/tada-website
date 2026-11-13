@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import { getFeaturedProjects, getInvitations, getKetubahs, reader } from '../lib/content'
 import { hexFor } from '../lib/colors'
+import { SHAPES } from '../lib/gridLayout'
 
 const [p, { featured }, ketubahs, invitations] = await Promise.all([
   reader.singletons.splitPage.read(),
@@ -15,18 +16,41 @@ const first = (list: { cover?: string | null; photos?: readonly (string | null)[
     .map((x) => ({ image: x.cover || x.photos?.find(Boolean) || null, color: hexFor(x.tileColor), title: x.title }))
     .filter((x) => x.image)
     .slice(0, n)
-// Shown when a box is hovered: the pictures chosen in the admin, otherwise two pieces picked automatically
-// (design work from the home page list, one ketubah and one invitation).
-const auto = {
-  design: first(featured, 2),
-  art: [...first(ketubahs, 1), ...first(invitations, 1)].concat(first([...ketubahs, ...invitations].slice(1), 2)).slice(0, 2),
+// Shown when a box is hovered: the pictures chosen in the admin, otherwise pieces picked automatically
+// (design work in your project order; ketubahs and invitations taking turns).
+const alternate = <T,>(a: T[], b: T[]): T[] => {
+  const out: T[] = []
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i]) out.push(a[i])
+    if (b[i]) out.push(b[i])
+  }
+  return out
 }
-const choose = (picked: (string | null | undefined)[], fallback: Preview[]): Preview[] =>
+const auto = {
+  design: first(featured, 4),
+  art: alternate(first(ketubahs, 4), first(invitations, 4)).slice(0, 4),
+}
+const choose = (picked: (string | null | undefined)[], fallback: Preview[], count: number): Preview[] =>
   picked
+    .slice(0, count)
     .map((image, i) => (image ? { image, color: '#d9d2c5', title: '' } : fallback[i]))
     .filter((x): x is Preview => Boolean(x))
-const designPreviews = choose([p?.designPreview1, p?.designPreview2], auto.design)
-const artFill = choose([p?.artPreview1, p?.artPreview2], auto.art)
+const countOf = (v: string | null | undefined) => {
+  const n = Number(v ?? '2')
+  return n >= 0 && n <= 4 ? n : 2
+}
+const designPreviews = choose([p?.designPreview1, p?.designPreview2, p?.designPreview3, p?.designPreview4], auto.design, countOf(p?.designPreviewCount))
+const artFill = choose([p?.artPreview1, p?.artPreview2, p?.artPreview3, p?.artPreview4], auto.art, countOf(p?.artPreviewCount))
+// Size and shape of the preview pictures; three or four sit in two columns.
+const previewWidth = Number(p?.previewSize ?? '170') || 170
+const previewRatio = SHAPES[p?.previewShape ?? '7/5'] ?? SHAPES['7/5']
+const previewStyle = (n: number) => {
+  const cols = n > 2 ? 2 : 1
+  // Share of the row the hovered box takes: enough for its text, the pictures and padding, the other box keeps the rest.
+  const need = 80 + 28 + cols * previewWidth + (cols - 1) * 10 + 240
+  const grow = Math.min(3, Math.max(1.3, need / Math.max(1, 1032 - need)))
+  return `--pw:${previewWidth}px;--pr:${previewRatio};--pc:${cols};--grow:${grow.toFixed(2)}`
+}
 const left = {
   heading: p?.designHeading || 'Design',
   text: p?.designText || 'Web, Print, and More',
@@ -58,35 +82,35 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
     <p>{p?.subheading ?? ''}</p>
   </section>
   <main class="boxes">
-    <a class="box left" href={left.link} style={leftStyle}>
+    <a class="box left" href={left.link} style={`${leftStyle};${previewStyle(designPreviews.length)}`}>
       <div class="copy">
         <h2>{left.heading}</h2>
         <p>{left.text}</p>
         <span class="pill">{left.button}</span>
       </div>
-      <div class="previews" aria-hidden="true">
+      {designPreviews.length > 0 && <div class="previews" aria-hidden="true">
         {designPreviews.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}
-      </div>
+      </div>}
     </a>
     {symbol && <div class="amp" aria-hidden="true"><span>{symbol}</span></div>}
-    <a class="box right" href={right.link} style={rightStyle}>
+    <a class="box right" href={right.link} style={`${rightStyle};${previewStyle(artFill.length)}`}>
       <div class="copy">
         <h2>{right.heading}</h2>
         <p>{right.text}</p>
         <span class="pill">{right.button}</span>
       </div>
-      <div class="previews" aria-hidden="true">
+      {artFill.length > 0 && <div class="previews" aria-hidden="true">
         {artFill.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}
-      </div>
+      </div>}
     </a>
   </main>
 </Base>
 
 <style is:global>
-  .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; }
+  .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1100px; margin: 0 auto; padding: 0 20px 90px; }
   .split-hero { padding-bottom: clamp(30px, 6vh, 60px); }
   .boxes .box { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; text-align: center; padding: 40px; border-radius: 14px; text-decoration: none; min-height: 360px; overflow: hidden; min-width: 0; transition: flex .5s ease; background: var(--box); color: var(--fg); }
-  .boxes .copy { display: flex; flex-direction: column; align-items: center; flex: none; }
+  .boxes .copy { display: flex; flex-direction: column; align-items: center; flex: 0 1 auto; min-width: 0; }
   .boxes .previews { display: none; }
   .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
   .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; margin: 20px 0 0; color: inherit; }
@@ -97,12 +121,13 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
   .boxes .box:hover .pill::after, .boxes .box:focus-visible .pill::after { max-width: 1.4em; margin-left: .7em; opacity: 1; }
   .boxes .amp { align-self: center; width: 0; position: relative; z-index: 2; pointer-events: none; }
   .boxes .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(6rem, 14vw, 10rem); line-height: 1; color: var(--accent); }
-  @media (hover: hover) and (min-width: 761px) {
-    .boxes .previews { display: flex; flex-direction: column; gap: 10px; width: 0; margin-left: 0; opacity: 0; overflow: hidden; flex: none; transition: width .5s ease, margin-left .5s ease, opacity .35s ease; }
-    .boxes .previews span { flex: none; width: 170px; height: 119px; border-radius: 8px; overflow: hidden; }
+  @media (hover: hover) and (min-width: 1100px) {
+    .boxes .previews { display: grid; grid-template-columns: repeat(var(--pc), var(--pw)); gap: 10px; width: 0; margin-left: 0; opacity: 0; overflow: hidden; flex: none; align-content: center; transition: width .5s ease, margin-left .5s ease, opacity .35s ease; }
+    .boxes .previews span { width: var(--pw); aspect-ratio: var(--pr); border-radius: 8px; overflow: hidden; }
     .boxes .previews img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .boxes .box:hover, .boxes .box:focus-visible { flex: 1.45; }
-    .boxes .box:hover .previews, .boxes .box:focus-visible .previews { width: 170px; margin-left: 28px; opacity: 1; }
+    .boxes .box:has(.previews):hover, .boxes .box:has(.previews):focus-visible { flex: var(--grow); }
+    .boxes .box:not(:has(.previews)):hover { flex: 1.3; }
+    .boxes .box:hover .previews, .boxes .box:focus-visible .previews { width: calc(var(--pc) * var(--pw) + (var(--pc) - 1) * 10px); margin-left: 28px; opacity: 1; }
   }
   @media (max-width: 760px) {
     .boxes { flex-direction: column; gap: 18px; padding-top: 0; }
