@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import { reader } from '../lib/content'
+import { hexFor } from '../lib/colors'
 
 const [p, home] = await Promise.all([reader.singletons.splitPage.read(), reader.singletons.homepage.read()])
 const left = {
@@ -15,6 +16,16 @@ const right = {
   button: p?.artButton || 'Explore',
   link: p?.artLink || '/weddings',
 }
+const ink = '#303445'
+// Light text on dark boxes, dark text on light ones.
+const boxStyle = (value: string | null | undefined) => {
+  const hex = hexFor(value)
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4
+  return `--box:${hex};--fg:${light ? ink : '#ffffff'}`
+}
+const leftStyle = boxStyle(p?.designColor ?? 'teal')
+const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
 const symbol = p?.symbol ?? ''
 ---
 
@@ -24,13 +35,13 @@ const symbol = p?.symbol ?? ''
     <p>{home?.warningSubtitle ?? ''}</p>
   </section>
   <main class="boxes">
-    <a class="box left" href={left.link}>
+    <a class="box left" href={left.link} style={leftStyle}>
       <h2>{left.heading}</h2>
       <p>{left.text}</p>
       <span class="pill">{left.button}</span>
     </a>
     {symbol && <div class="amp" aria-hidden="true"><span>{symbol}</span></div>}
-    <a class="box right" href={right.link}>
+    <a class="box right" href={right.link} style={rightStyle}>
       <h2>{right.heading}</h2>
       <p>{right.text}</p>
       <span class="pill">{right.button}</span>
@@ -41,14 +52,11 @@ const symbol = p?.symbol ?? ''
 <style is:global>
   .boxes { display: flex; align-items: stretch; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; }
   .split-hero { padding-bottom: clamp(30px, 6vh, 60px); }
-  .boxes .box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; transition: transform .3s ease; }
-  .boxes .left { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-  .boxes .right { background: var(--ink); color: var(--on-ink); }
+  .boxes .box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px 28px; border-radius: 14px; text-decoration: none; min-height: 360px; background: var(--box); color: var(--fg); transition: transform .3s ease; }
   .boxes h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: .1em; line-height: 1; color: inherit; }
   .boxes p { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; max-width: 26ch; margin: 20px 0 0; color: inherit; }
   .boxes .pill { margin-top: 26px; border: 1px solid currentColor; border-radius: 999px; padding: 10px 22px; font-family: var(--mono); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
-  .boxes .left:hover .pill, .boxes .left:focus-visible .pill { background: var(--ink); color: var(--on-ink); }
-  .boxes .right:hover .pill, .boxes .right:focus-visible .pill { background: var(--on-ink); color: var(--ink); }
+  .boxes .box:hover .pill, .boxes .box:focus-visible .pill { background: var(--fg); color: var(--box); }
   .boxes .amp { align-self: center; width: 0; position: relative; z-index: 2; pointer-events: none; }
   .boxes .amp span { position: absolute; left: 0; top: 50%; transform: translate(-50%, -52%); font-family: var(--display); font-size: clamp(6rem, 14vw, 10rem); line-height: 1; color: var(--accent); }
   @media (hover: hover) and (min-width: 761px) {

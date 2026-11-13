@@ -385,6 +385,8 @@ export default config({
         }),
         designButton: fields.text({ label: 'Left side button text', defaultValue: 'View work' }),
         designLink: fields.text({ label: 'Left side link', defaultValue: '/all-projects' }),
+        designColor: colorField({ label: 'Left box colour', description: 'Text turns light or dark automatically.', defaultValue: 'teal' }),
+        artColor: colorField({ label: 'Right box colour', defaultValue: 'charcoal' }),
         symbol: fields.text({ label: 'Symbol between the sides (optional)', description: 'Leave empty for none.', defaultValue: '' }),
         artHeading: fields.text({ label: 'Right side heading', defaultValue: 'Art' }),
         artText: fields.text({
