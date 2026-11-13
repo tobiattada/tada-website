@@ -1,13 +1,15 @@
 title: Wildflower Ketubah
 available: true
-price: 500
+price: 325
 sizes:
-  - label: 18 x 18 in
+  - label: 16 x 16 in
     price: 325
+  - label: 18 x 18 in
+    price: 345
   - label: 20 x 20 in
-    price: 370
+    price: 355
   - label: 22 x 22 in
-    price: 420
+    price: 415
 languageOptions:
   - label: Hebrew/Aramaic only
   - label: Hebrew and English
