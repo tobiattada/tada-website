@@ -1,4 +1,4 @@
-title: 'Floral Bouquet '
+title: 'Cool Floral Bouquet '
 available: true
 price: 325
 sizes:
@@ -13,7 +13,7 @@ sizes:
 languageOptions:
   - label: Hebrew & English
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#303445'
 cover: /images/ketubahs/floral-bouquet/cover.jpg
 photos:
   - /images/ketubahs/floral-bouquet/photos/0.jpg
