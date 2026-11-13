@@ -706,6 +706,21 @@ export default config({
           },
           { label: 'Testimonial' },
         ),
+        buttons: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Button text', validation: { isRequired: true } }),
+            link: fields.text({
+              label: 'Link',
+              description: 'A page on this site like /design/services or /art, or a full address like https://example.com.',
+              validation: { isRequired: true },
+            }),
+          }),
+          {
+            label: 'Buttons at the bottom',
+            description: 'Add, remove, reorder or edit the buttons shown under the testimonial.',
+            itemLabel: (props) => props.fields.label.value || 'Button',
+          },
+        ),
       },
     }),
 

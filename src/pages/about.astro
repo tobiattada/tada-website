@@ -4,6 +4,7 @@ import { reader, richHtml } from '../lib/content'
 
 const page = await reader.singletons.about.read()
 const t = page?.testimonial
+const buttons = (page?.buttons ?? []).filter((b) => b.label && b.link)
 const bodyHtml = await richHtml(page?.body)
 ---
 
@@ -26,10 +27,13 @@ const bodyHtml = await richHtml(page?.body)
     )
   }
 
-  <section class="more-pages">
-    <a class="btn" href="/design/services">Design services</a>
-    <a class="btn" href="/art">Weddings and art</a>
-  </section>
+  {
+    buttons.length > 0 && (
+      <section class="more-pages">
+        {buttons.map((b) => <a class="btn" href={b.link}>{b.label}</a>)}
+      </section>
+    )
+  }
 </Base>
 
 <style>
