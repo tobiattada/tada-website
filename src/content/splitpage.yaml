@@ -5,10 +5,20 @@ designText: Branding & Websites
 designButton: View work
 designLink: /all-projects
 designColor: '#e8dfd0'
+designPreviewCount: '4'
+designPreview1: /images/landing/designPreview1.jpg
+designPreview2: /images/landing/designPreview2.jpg
+designPreview3: /images/landing/designPreview3.jpg
+designPreview4: /images/landing/designPreview4.jpg
 artHeading: Art
 artText: Custom Ketubahs & Invitations
 artButton: Explore Shop
-artLink: /art
+artLink: /weddings
 artColor: '#303445'
+artPreviewCount: '4'
 artPreview1: /images/landing/artPreview1.jpg
 artPreview2: /images/landing/artPreview2.jpg
+artPreview3: /images/landing/artPreview3.jpg
+artPreview4: /images/landing/artPreview4.jpg
+previewShape: 1/1
+previewSize: '170'
