@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
-import { paragraphs, reader } from '../../lib/content'
+import { getPageStatus, paragraphs, reader } from '../../lib/content'
 
 const [page, wp] = await Promise.all([reader.singletons.weddingsProcess.read(), reader.singletons.weddingsPage.read()])
 const steps = page?.steps ?? []
+const hasFaq = (await getPageStatus())['/art/faq'] !== false
 ---
 
 <Base dark background={wp?.background || undefined} title="Process" noindex={steps.length === 0}>
@@ -28,7 +29,10 @@ const steps = page?.steps ?? []
             </div>
           ))}
         </section>
-        <div class="cta"><a class="btn" href="/art">Browse ketubahs and invitations</a></div>
+        <div class="cta">
+          <a class="btn" href="/art">Browse ketubahs and invitations</a>
+          {hasFaq && <a class="btn" href="/art/faq">FAQ</a>}
+        </div>
       </>
     )
   }
@@ -40,5 +44,5 @@ const steps = page?.steps ?? []
   .num { font-family: var(--mono); color: var(--accent); letter-spacing: .14em; padding-top: 8px; }
   .step h3 { font-size: 1.8rem; letter-spacing: .08em; }
   .step p { color: var(--muted); margin: 8px 0 0; }
-  .cta { text-align: center; padding: 40px 0 90px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 40px 20px 90px; }
 </style>
