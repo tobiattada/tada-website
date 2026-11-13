@@ -1,15 +1,15 @@
 title: 'Cool Floral Bouquet '
 available: true
-price: 325
+price: 345
 sizes:
   - label: 16 x 16 in
-    price: 325
+    price: 345
   - label: 18 x 18 in
-    price: 360
+    price: 395
   - label: 20 x 20 in
-    price: 415
+    price: 425
   - label: 22 x 22 in
-    price: 440
+    price: 515
 languageOptions:
   - label: Hebrew & English
 personalization: []
@@ -21,4 +21,12 @@ photos:
   - /images/ketubahs/cool-floral-bouquet/photos/2.jpg
   - /images/ketubahs/cool-floral-bouquet/photos/3.jpg
   - /images/ketubahs/cool-floral-bouquet/photos/4.jpg
+description: >-
+  Inspired by meadow land flora, this ketubah layout evokes the Yin and Yang: a
+  philosophy that opposite forces are really complementary, that two people from
+  different backgrounds can be inextricably interconnected in perpetuity.
+
+
+  This design typically works best with shorter text selections. The color
+  palette can be altered at no additional cost. 
 leadTime: Ships in 3–4 weeks
