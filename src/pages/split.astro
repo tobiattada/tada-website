@@ -16,10 +16,18 @@ const first = (list: { cover?: string | null; photos?: readonly (string | null)[
     .map((x) => ({ image: x.cover || x.photos?.find(Boolean) || null, color: hexFor(x.tileColor), title: x.title }))
     .filter((x) => x.image)
     .slice(0, n)
-// Shown when a box is hovered: two pieces of design work, and one ketubah plus one invitation.
-const designPreviews = first(featured, 2)
-const artPreviews = [...first(ketubahs, 1), ...first(invitations, 1)]
-const artFill = artPreviews.length < 2 ? [...artPreviews, ...first([...ketubahs, ...invitations].slice(1), 2 - artPreviews.length)] : artPreviews
+// Shown when a box is hovered: the pictures chosen in the admin, otherwise two pieces picked automatically
+// (design work from the home page list, one ketubah and one invitation).
+const auto = {
+  design: first(featured, 2),
+  art: [...first(ketubahs, 1), ...first(invitations, 1)].concat(first([...ketubahs, ...invitations].slice(1), 2)).slice(0, 2),
+}
+const choose = (picked: (string | null | undefined)[], fallback: Preview[]): Preview[] =>
+  picked
+    .map((image, i) => (image ? { image, color: '#d9d2c5', title: '' } : fallback[i]))
+    .filter((x): x is Preview => Boolean(x))
+const designPreviews = choose([p?.designPreview1, p?.designPreview2], auto.design)
+const artFill = choose([p?.artPreview1, p?.artPreview2], auto.art)
 const left = {
   heading: p?.designHeading || 'Design',
   text: p?.designText || 'Web, Print, and More',
@@ -32,6 +40,7 @@ const right = {
   button: p?.artButton || 'Explore',
   link: p?.artLink || '/weddings',
 }
+const symbol = p?.symbol ?? ''
 const ink = '#303445'
 // Light text on dark boxes, dark text on light ones.
 const boxStyle = (value: string | null | undefined) => {
@@ -42,7 +51,6 @@ const boxStyle = (value: string | null | undefined) => {
 }
 const leftStyle = boxStyle(p?.designColor ?? '#e8dfd0')
 const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
-const symbol = p?.symbol ?? ''
 ---
 
 <Base title="Design and Art" noindex>
