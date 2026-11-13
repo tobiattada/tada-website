@@ -16,15 +16,14 @@ const filters = [...counts].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => 
 <Base title="Design Work">
   <section class="page-hero">
     <h1>Design Work</h1>
-    <p id="count">{projects.length} projects</p>
   </section>
   <div class="wrap-wide">
     {
       filters.length > 0 && (
         <div class="filters" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="all" data-label="All" aria-pressed="true">All ({projects.length})</button>
           {filters.map((f) => (
-            <button type="button" data-filter={f.slug} aria-pressed="false">{f.name}</button>
+            <button type="button" data-filter={f.slug} data-label={f.name} aria-pressed="false">{f.name}</button>
           ))}
         </div>
       )
@@ -36,7 +35,6 @@ const filters = [...counts].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => 
   <script>
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')]
     const items = [...document.querySelectorAll<HTMLElement>('.grid .item')]
-    const count = document.getElementById('count')
     const apply = (slug: string) => {
       let shown = 0
       items.forEach((el) => {
@@ -44,8 +42,12 @@ const filters = [...counts].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => 
         el.hidden = !match
         if (match) shown++
       })
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === slug)))
-      if (count) count.textContent = `${shown} project${shown === 1 ? '' : 's'}`
+      // The selected button shows how many projects it is showing, e.g. "Branding (4)".
+      buttons.forEach((b) => {
+        const on = b.dataset.filter === slug
+        b.setAttribute('aria-pressed', String(on))
+        b.textContent = on ? `${b.dataset.label} (${shown})` : b.dataset.label!
+      })
       history.replaceState(null, '', slug === 'all' ? location.pathname : `#${slug}`)
     }
     buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)))
