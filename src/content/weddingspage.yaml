@@ -1,14 +1,19 @@
-heading: Ketubahs & Invites
-subheading: Custom artwork for your wedding day
+heading: Ketubahs
+subheading: 'Handmade, Custom Ketubahs  '
 intro: >-
-  Every Ketubah and invitation package is handcrafted to bring unique meaning to
-  your day. Pick from these selections, or use them as inspiration for a custom
-  piece we can create together.
+  Every Ketubah is handcrafted (art and writing) to bring unique meaning to your
+  day. Pick from these selections, or use them as inspiration for a custom piece
+  we can create together.
 invitationsHeading: Wedding Invitations
 invitationsSubheading: Custom invitation suites for your wedding day
+invitationsIntro: >-
+  Pick from these selections, or use them as inspiration for custom invitations
+  that capture your wedding day. 
 background: '#242634'
 columns: '2'
 shape: 1/1
+ketubahButtons: []
+invitationsButtons: []
 quoteHeading: Get a Custom Quote
 quoteText: >-
   Every piece can be fully customized — colors, artwork, text and size. Tell us
