@@ -167,7 +167,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .shop-card h3 { font-size: 1.7rem; letter-spacing: .1em; margin-top: 14px; }
 .shop-card .price { font-family: var(--mono); letter-spacing: .15em; font-size: .78rem; color: var(--muted); text-transform: uppercase; }
 .prod { max-width: 1000px; margin: 0 auto; padding: clamp(36px, 8vh, 80px) 20px 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; }
-@media (max-width: 760px) { .prod { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 760px) { .prod { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 28px; padding-bottom: 40px; } }
+.prod > * { min-width: 0; }
 .gallery { align-self: start; }
 .gallery .main { border-radius: var(--radius); overflow: hidden; position: relative; }
 .gallery .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--ink); background: color-mix(in srgb, var(--card) 85%, transparent); box-shadow: 0 1px 4px rgba(0,0,0,.18); transition: background .2s ease, transform .2s ease; }
@@ -182,7 +183,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
   .gallery { position: sticky; top: 24px; }
   .gallery .main img { max-height: calc(100vh - 150px); object-fit: contain; }
 }
-.thumbs { display: flex; gap: 10px; margin-top: 12px; }
+.thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px; margin-left: -2px; margin-right: -2px; }
+.thumbs::-webkit-scrollbar { display: none; }
+.thumbs button { flex: none; }
+@media (max-width: 760px) { .thumbs button { width: 60px; height: 60px; } }
 .thumbs button { border: 0; border-radius: 10px; padding: 0; width: 72px; height: 72px; cursor: pointer; background: var(--thumb); overflow: hidden; }
 .thumbs button[aria-pressed='true'] { outline: 2px solid var(--ink); outline-offset: 0; }
 .thumbs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
