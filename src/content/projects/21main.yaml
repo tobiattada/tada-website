@@ -1,72 +1,59 @@
-{
-  "title": "21 Main",
-  "published": true,
-  "categories": [
-    "website",
-    "branding"
-  ],
-  "tileColor": "#6d5d2c",
-  "accent": "#73694e",
-  "cover": "/images/projects/21main/cover.jpg",
-  "headline": "Refresh of the **brand identity** for *21 Main Prime Steakhouse*, an iconic landmark of the South Carolina Grand Strand.",
-  "description": "This project was a balancing act between the elegance of the past, and energy of the future. The limited, neutral color palette represents the historical traditions of the venue, juxtaposed with overlapping geometric shapes and neoclassical typography. These elements add a modern edge to the classic designs of the Art Deco age.",
-  "industries": "Food & Drink, Hospitality",
-  "services": [
-    "Website & UX Design",
-    "Front-End Development",
-    "Identity Refresh",
-    "Print Collateral",
-    "Digital Marketing",
-    "Signage",
-    "Art Direction"
-  ],
-  "website": "",
-  "layout": [
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/21main/photo-01.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "double",
-      "value": {
-        "left": {
-          "image": "/images/projects/21main/photo-02.jpg",
-          "background": "none",
-          "fill": true
-        },
-        "right": {
-          "image": "/images/projects/21main/photo-03.jpg",
-          "background": "none",
-          "fill": true
-        }
-      }
-    },
-    {
-      "discriminant": "single",
-      "value": {
-        "image": "/images/projects/21main/photo-04.jpg",
-        "background": "none",
-        "fill": true
-      }
-    },
-    {
-      "discriminant": "double",
-      "value": {
-        "left": {
-          "image": "/images/projects/21main/photo-05.jpg",
-          "background": "none",
-          "fill": true
-        },
-        "right": {
-          "image": "/images/projects/21main/photo-06.jpg",
-          "background": "none",
-          "fill": true
-        }
-      }
-    }
-  ]
-}
+title: 21 Main Steakhouse
+published: true
+categories:
+  - branding
+  - website
+tileColor: '#6d5d2c'
+accent: '#73694e'
+cover: /images/projects/21main/cover.jpg
+headline: >-
+  Refresh of the **brand identity** for *21 Main Prime Steakhouse*, an iconic
+  landmark of the South Carolina Grand Strand.
+description: >-
+  This project was a balancing act between the elegance of the past and boldness
+  of the future. The neutral color palette represents the historical traditions
+  of the venue, juxtaposed with overlapping geometric shapes and neoclassical
+  typography. These elements add a modern edge to the classic designs of the Art
+  Deco age.
+industries: Food & Drink, Hospitality
+servicesLabel: Scope
+services:
+  - Website & UX Design
+  - Front-End Development
+  - Identity Refresh
+  - Print Collateral
+  - Digital Marketing
+  - Signage
+  - Art Direction
+spacedGrid: true
+layout:
+  - discriminant: single
+    value:
+      image: /images/projects/21main/layout/0/value/image.jpg
+      background: none
+      fill: true
+  - discriminant: double
+    value:
+      left:
+        image: /images/projects/21main/layout/1/value/left/image.jpg
+        background: none
+        fill: true
+      right:
+        image: /images/projects/21main/layout/1/value/right/image.jpg
+        background: none
+        fill: true
+  - discriminant: single
+    value:
+      image: /images/projects/21main/layout/2/value/image.jpg
+      background: none
+      fill: true
+  - discriminant: double
+    value:
+      left:
+        image: /images/projects/21main/layout/3/value/left/image.jpg
+        background: none
+        fill: true
+      right:
+        image: /images/projects/21main/layout/3/value/right/image.jpg
+        background: none
+        fill: true
