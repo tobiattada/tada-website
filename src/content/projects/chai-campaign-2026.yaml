@@ -17,4 +17,29 @@ services:
   - Email marketing
   - Social Media Posts
 spacedGrid: true
-layout: []
+layout:
+  - discriminant: single
+    value:
+      image: /images/projects/chai-campaign-2026/layout/0/value/image.jpg
+      background: none
+      fill: false
+  - discriminant: single
+    value:
+      image: /images/projects/chai-campaign-2026/layout/1/value/image.jpg
+      background: none
+      fill: false
+  - discriminant: double
+    value:
+      left:
+        image: /images/projects/chai-campaign-2026/layout/2/value/left/image.jpg
+        background: none
+        fill: false
+      right:
+        image: /images/projects/chai-campaign-2026/layout/2/value/right/image.jpg
+        background: none
+        fill: false
+  - discriminant: single
+    value:
+      image: /images/projects/chai-campaign-2026/layout/3/value/image.jpg
+      background: none
+      fill: false
