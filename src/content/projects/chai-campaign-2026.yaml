@@ -10,8 +10,11 @@ headline: >-
   An annual fundraising campaign, this iteration of the **Chai Campaign** was
   designed to highlight 5 different people who are the beating heart of the
   organization. 
-industriesLabel: Scope
-industries: Print brochure
-services: []
+industries: Non-profit
+servicesLabel: Scope
+services:
+  - Print brochure
+  - Email marketing
+  - Social Media Posts
 spacedGrid: true
 layout: []
