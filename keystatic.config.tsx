@@ -1,6 +1,7 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
 import { colorField, colorPickerField } from './src/lib/colorField'
 import { cropImage, photoList } from './src/lib/cropImageField'
+import { layoutRows } from './src/lib/layoutField'
 import { ketubahOrderField } from './src/lib/ketubahOrderField'
 import { optionListField } from './src/lib/optionListField'
 
@@ -208,7 +209,8 @@ export default config({
             'On: 20px between the images and rounded corners on every image. Off: the images touch, with square corners on full-bleed ones.',
           defaultValue: true,
         }),
-        layout: fields.blocks(
+        layout: layoutRows(
+          fields.blocks(
           {
             single: {
               label: 'One image (full width)',
@@ -228,6 +230,11 @@ export default config({
             label: 'Image layout',
             description:
               'Build the page from top to bottom. Add a row, choose one image or two side by side, and drag rows to reorder.',
+          },
+          ),
+          {
+            label: 'Image layout',
+            description: 'Each row is one image or two side by side. Use Up / Down to reorder, Edit to change the pictures, background or fill.',
           },
         ),
       },

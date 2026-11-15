@@ -3,9 +3,9 @@ import Cropper from 'react-easy-crop'
 import type { Area } from 'react-easy-crop'
 import { fields } from '@keystatic/core'
 
-type ImageValue = { data: Uint8Array; extension: string; filename: string } | null
+export type ImageValue = { data: Uint8Array; extension: string; filename: string } | null
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+export const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
 
 export const SHAPES = [
   { id: 'orig', label: 'Original shape', ratio: null as number | null },
@@ -24,7 +24,7 @@ const WIDTHS = [
   { value: 0, label: 'Keep full size' },
 ]
 
-const mimeFor = (ext: string) => (ext === 'svg' ? 'image/svg+xml' : ext === 'png' ? 'image/png' : ext === 'gif' ? 'image/gif' : 'image/jpeg')
+export const mimeFor = (ext: string) => (ext === 'svg' ? 'image/svg+xml' : ext === 'png' ? 'image/png' : ext === 'gif' ? 'image/gif' : 'image/jpeg')
 const extOf = (name: string) => (name.match(/\.([^.]+$)/)?.[1] ?? '').toLowerCase()
 const baseOf = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[^a-z0-9._-]+/gi, '-').replace(/^-+|-+$/g, '') || 'image'
 
@@ -68,7 +68,7 @@ async function turnedUrl(src: string, rotation: number): Promise<string> {
 }
 
 /** An uploaded file ready to save: large photos are scaled down to 2000 px wide, nothing is cropped. */
-async function prepareFile(file: File): Promise<{ data: Uint8Array; extension: string; filename: string }> {
+export async function prepareFile(file: File): Promise<{ data: Uint8Array; extension: string; filename: string }> {
   const ext = extOf(file.name)
   // Animated GIFs and SVGs would be flattened by a redraw, so they are used as they are.
   if (ext === 'gif' || ext === 'svg') return { data: new Uint8Array(await file.arrayBuffer()), extension: ext, filename: file.name }
@@ -83,7 +83,7 @@ async function prepareFile(file: File): Promise<{ data: Uint8Array; extension: s
   }
 }
 
-const button = (primary = false): React.CSSProperties => ({
+export const button = (primary = false): React.CSSProperties => ({
   font: `500 14px ${FONT}`,
   padding: '9px 16px',
   borderRadius: 8,
