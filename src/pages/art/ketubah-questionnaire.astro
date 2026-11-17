@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import { reader } from '../../lib/content'
 
-const [q, wp] = await Promise.all([reader.singletons.ketubahQuestionnaire.read(), reader.singletons.weddingsPage.read()])
+const q = await reader.singletons.ketubahQuestionnaire.read()
 
 const clean = (list: readonly { question: string | null; options: readonly { label: string; description: string }[] }[] | undefined) =>
   (list ?? [])
@@ -19,13 +19,13 @@ const data = {
 }
 ---
 
-<Base dark background={wp?.background || undefined} title="Find your ketubah text" description="Answer a few questions to find the right ketubah text, then send your choices to us." noindex={data.texts.length === 0}>
+<Base title="Find your ketubah text" description="Answer a few questions to find the right ketubah text, then send your choices to us." noindex={data.texts.length === 0}>
   <section class="page-hero">
     <h1>{data.heading}</h1>
     {data.intro && <p>{data.intro}</p>}
   </section>
 
-  <section class="band tint qwrap">
+  <section class="qwrap">
     <div class="q" id="q" aria-live="polite"></div>
     <noscript><p>This questionnaire needs JavaScript. Please email us instead.</p></noscript>
   </section>
