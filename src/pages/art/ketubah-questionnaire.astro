@@ -22,7 +22,7 @@ const data = {
 <Base title="Find your ketubah text" description="Answer a few questions to find the right ketubah text, then send your choices to us." noindex={data.texts.length === 0}>
   <section class="page-hero">
     <h1>{data.heading}</h1>
-    {data.intro && <p>{data.intro}</p>}
+    {data.intro && <p class="qintro">{data.intro}</p>}
   </section>
 
   <section class="qwrap">
@@ -189,6 +189,7 @@ const data = {
 </Base>
 
 <style is:global>
+  .page-hero .qintro { font-family: var(--font); letter-spacing: 0; text-transform: none; font-size: 1.1rem; line-height: 1.6; width: 80%; max-width: none; margin: 18px auto 0; }
   .qwrap { padding: 40px 20px 70px; }
   .q { max-width: 860px; margin: 0 auto; text-align: center; }
   .q h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; }
