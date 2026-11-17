@@ -15,7 +15,7 @@ const data = {
   thankYou: q?.thankYou || 'Thank you. Your answers are with us, and we will reply within a couple of days.',
   questions: { trad: clean(q?.traditionalQuestions), modern: clean(q?.modernQuestions) },
   languages: (q?.languages ?? []).filter((l) => l.label).map((l) => ({ label: l.label, description: l.description })),
-  texts: (q?.texts ?? []).filter((t) => t.name).map((t) => ({ name: t.name, type: t.type, description: t.description, excerpt: t.excerpt, fullText: t.fullText || t.excerpt })),
+  texts: (q?.texts ?? []).filter((t) => t.name).map((t) => ({ name: t.name, type: t.type, description: t.description, fullText: t.fullText })),
 }
 ---
 
@@ -127,7 +127,7 @@ const data = {
           if (!help) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
           var list = textList()
           h += list.length ? '<div class="qopts">' + list.map(function (t) {
-            return '<div class="qcard"><button type="button" class="qopt' + (a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag ' + t.type + '">' + (t.type === 'trad' ? 'Rabbinically approved' : 'Custom modern') + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + (t.excerpt ? '<em>' + esc(t.excerpt) + '</em>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qlink qread" data-read="' + esc(t.name) + '">Read the full text</button>' : '') + '</div>'
+            return '<div class="qcard"><button type="button" class="qopt' + (a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag ' + t.type + '">' + (t.type === 'trad' ? 'Rabbinically approved' : 'Custom modern') + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qlink qread" data-read="' + esc(t.name) + '">Read the full text</button>' : '') + '</div>'
           }).join('') + '</div>' : '<p class="qsub">No texts are listed here yet.</p>'
           if (help) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }

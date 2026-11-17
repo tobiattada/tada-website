@@ -747,7 +747,6 @@ export default config({
               defaultValue: 'trad',
             }),
             description: fields.text({ label: 'One-line description' }),
-            excerpt: fields.text({ label: 'Short sample of the wording', description: 'The opening lines, shown on the card.', multiline: true }),
             fullText: fields.text({ label: 'Full text', description: 'The complete wording. Opens in a pop-up when someone clicks Read the full text. Blank lines start a new paragraph.', multiline: true }),
           }),
           { label: 'Texts to choose from (drag to reorder)', itemLabel: (p) => p.fields.name.value || 'Text' },
