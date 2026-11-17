@@ -12,7 +12,9 @@ invitationsIntro: >-
 background: '#242634'
 columns: '2'
 shape: 1/1
-ketubahButtons: []
+ketubahButtons:
+  - label: Find your ketubah text
+    link: /art/ketubah-questionnaire
 invitationsButtons: []
 quoteHeading: Get a Custom Quote
 quoteText: >-

@@ -1,0 +1,66 @@
+heading: Let's find the right ketubah text
+intro: >-
+  Your ketubah says what you promise each other. We can help you choose, or you
+  can read the options yourself. It takes about five minutes, and your answers
+  are saved on this device as you go.
+thankYou: >-
+  Thank you. Your answers are with Tobi, and a copy is on its way to your
+  inbox. Expect a reply within a couple of days.
+traditionalQuestions:
+  - question: Which tradition does your rabbi follow?
+    options:
+      - label: Orthodox
+        description: The classic Aramaic text
+      - label: Conservative
+        description: Includes the Lieberman clause
+      - label: I am not sure
+        description: We will help you find out
+modernQuestions:
+  - question: What tone feels right?
+    options:
+      - label: Poetic
+        description: Reads like a love letter
+      - label: Plain and warm
+        description: Simple promises in everyday words
+  - question: Who is the ketubah for?
+    options:
+      - label: Two Jewish partners
+        description: Equal, mutual wording
+      - label: An interfaith couple
+        description: Both traditions honored
+      - label: A secular couple
+        description: Spiritual without a rabbi
+languages:
+  - label: Hebrew and English
+    description: Side by side
+  - label: English only
+    description: ''
+  - label: Hebrew only
+    description: ''
+  - label: Another language
+    description: Tell us in the next step
+texts:
+  - name: Ketubah d'Rabbanan
+    type: trad
+    description: The classic Aramaic text, fully traditional.
+    excerpt: Sample wording goes here. Replace it in the admin with the opening lines of the text.
+  - name: Conservative with Lieberman
+    type: trad
+    description: Includes the Lieberman clause.
+    excerpt: Sample wording goes here. Replace it in the admin with the opening lines of the text.
+  - name: Egalitarian covenant
+    type: modern
+    description: Mutual promises, equal voices.
+    excerpt: This day, in the presence of those who love them, they make a covenant of equals.
+  - name: Two traditions
+    type: modern
+    description: Names both heritages with respect.
+    excerpt: Sample wording goes here. Replace it in the admin with the opening lines of the text.
+  - name: A love letter
+    type: modern
+    description: Poetic and personal.
+    excerpt: Sample wording goes here. Replace it in the admin with the opening lines of the text.
+  - name: Our promises
+    type: modern
+    description: Plain words, sincere promises.
+    excerpt: Sample wording goes here. Replace it in the admin with the opening lines of the text.
