@@ -49,7 +49,11 @@ const data = {
       function steps() {
         var browse = S.a.start === 'browse'
         var s = ['start']
-        if (!browse) { s.push('type'); s.push('follow') }
+        if (!browse) {
+          s.push('type')
+          if ((D.questions[S.a.type] || []).length) s.push('follow')
+          if (D.languages.length) s.push('lang')
+        }
         return s.concat(['text', 'info', 'review'])
       }
       function cur() { return steps()[Math.min(S.i, steps().length - 1)] }
@@ -60,7 +64,8 @@ const data = {
         var a = S.a, c = cur()
         if (c === 'start') return !!a.start
         if (c === 'type') return !!a.type
-        if (c === 'follow') return qs().every(function (_, n) { return a['q' + n] != null }) && (D.languages.length === 0 || a.lang != null)
+        if (c === 'follow') return qs().every(function (_, n) { return a['q' + n] != null })
+        if (c === 'lang') return a.lang != null
         if (c === 'text') return !!a.text
         if (c === 'info') return !!(a.n1 && a.n2 && /^\S+@\S+\.\S+$/.test(a.email || ''))
         return true
@@ -105,7 +110,9 @@ const data = {
         if (c === 'follow') {
           h += '<h2>' + (a.type === 'trad' ? 'A little more about your ceremony' : 'Tell us how you imagine it') + '</h2>'
           qs().forEach(function (q, n) { h += '<p class="qq">' + esc(q.question) + '</p>' + opts(q.options, 'q' + n) })
-          if (D.languages.length) h += '<p class="qq">Which languages would you like on the ketubah?</p>' + opts(D.languages, 'lang')
+        }
+        if (c === 'lang') {
+          h += '<h2>Which languages would you like on the ketubah?</h2><p class="qsub">Choose what you would like printed on it.</p>' + opts(D.languages, 'lang')
         }
         if (c === 'text') {
           var help = a.start === 'help'
@@ -125,7 +132,7 @@ const data = {
             '<label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
         }
         if (c === 'review') {
-          var rows = answers().map(function (r) { return [r.question, r.answer, r.question === 'Chosen text' ? steps().indexOf('text') : (a.start === 'help' ? (r.question === 'Text type' ? 1 : 2) : 0)] })
+          var rows = answers().map(function (r) { return [r.question, r.answer, r.question === 'Chosen text' ? steps().indexOf('text') : (a.start === 'help' ? (r.question === 'Text type' ? 1 : r.question === 'Languages' ? steps().indexOf('lang') : steps().indexOf('follow')) : 0)] })
           rows.push(['Partners', a.n1 + ' and ' + a.n2, steps().indexOf('info')], ['Date', a.date || 'Not given', steps().indexOf('info')], ['Venue', a.venue || 'Not given', steps().indexOf('info')], ['Contact', a.email, steps().indexOf('info')])
           h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
         }
@@ -141,7 +148,7 @@ const data = {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all' }
-            if (k === 'type' && S.a.type !== v) { Object.keys(S.a).forEach(function (x) { if (/^q\d|^lang$|^text$/.test(x)) delete S.a[x] }) }
+            if (k === 'type' && S.a.type !== v) { Object.keys(S.a).forEach(function (x) { if (/^q\d|^text$/.test(x)) delete S.a[x] }) }
             S.a[k] = v; S.msg = ''; persist(); draw()
           }
         })
