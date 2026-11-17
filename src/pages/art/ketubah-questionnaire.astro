@@ -36,7 +36,6 @@ const data = {
     (function () {
       var D = JSON.parse(document.getElementById('q-data').textContent)
       var KEY = 'tada-ketubah-questionnaire'
-      var NAMES = { start: 'Start', type: 'Your text', follow: 'A few details', text: 'Choose a text', info: 'Your information', review: 'Review' }
       var S = { i: 0, a: {}, f: 'all', msg: '', sent: false, busy: false }
       var root = document.getElementById('q')
 
@@ -79,8 +78,8 @@ const data = {
       }
 
       function bar() {
-        var s = steps()
-        return '<ol class="qsteps">' + s.map(function (id, i) { return '<li class="' + (i === S.i ? 'on' : i < S.i ? 'done' : '') + '">' + (i + 1) + '. ' + NAMES[id] + '</li>' }).join('') + '</ol>'
+        var n = steps().length, pct = Math.round(((S.i + 1) / n) * 100)
+        return '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Progress"><div style="width:' + pct + '%"></div></div>'
       }
 
       function answers() {
@@ -195,10 +194,8 @@ const data = {
   .q h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; }
   .qsub { color: var(--muted); max-width: 560px; margin: 0 auto 22px; }
   .qq { font-weight: 600; margin: 28px 0 12px; }
-  .qsteps { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0; margin: 0 0 28px; }
-  .qsteps li { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
-  .qsteps li.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
-  .qsteps li.done { color: var(--ink); border-color: var(--ink); }
+  .qbar { height: 8px; max-width: 560px; margin: 0 auto 32px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .qbar > div { height: 100%; background: var(--ink); border-radius: 999px; transition: width .35s ease; }
   .qopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; text-align: left; }
   .qopt { font: inherit; text-align: left; display: block; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; }
   .qopt:hover { border-color: var(--ink); }
@@ -221,5 +218,5 @@ const data = {
   .qsum a { font-size: .8rem; margin-left: 8px; color: inherit; text-decoration: underline; opacity: .75; }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
-  @media (max-width: 520px) { .qsteps li { font-size: .6rem; padding: 4px 8px; } .qsum > div { flex-direction: column; gap: 2px; } .qsum > div > span:last-child { text-align: left; } }
+  @media (max-width: 520px) { .qsum > div { flex-direction: column; gap: 2px; } .qsum > div > span:last-child { text-align: left; } }
 </style>
