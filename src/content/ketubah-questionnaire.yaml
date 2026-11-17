@@ -52,6 +52,10 @@ texts:
     type: modern
     description: Mutual promises, equal voices.
     excerpt: This day, in the presence of those who love them, they make a covenant of equals.
+    fullText: |-
+      This day, in the presence of those who love them, they make a covenant of equals.
+
+      Sample paragraph. Replace this with the complete wording in the admin.
   - name: Two traditions
     type: modern
     description: Names both heritages with respect.

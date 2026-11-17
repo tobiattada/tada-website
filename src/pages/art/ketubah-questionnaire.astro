@@ -15,7 +15,7 @@ const data = {
   thankYou: q?.thankYou || 'Thank you. Your answers are with us, and we will reply within a couple of days.',
   questions: { trad: clean(q?.traditionalQuestions), modern: clean(q?.modernQuestions) },
   languages: (q?.languages ?? []).filter((l) => l.label).map((l) => ({ label: l.label, description: l.description })),
-  texts: (q?.texts ?? []).filter((t) => t.name).map((t) => ({ name: t.name, type: t.type, description: t.description, excerpt: t.excerpt })),
+  texts: (q?.texts ?? []).filter((t) => t.name).map((t) => ({ name: t.name, type: t.type, description: t.description, excerpt: t.excerpt, fullText: t.fullText || t.excerpt })),
 }
 ---
 
@@ -27,6 +27,13 @@ const data = {
 
   <section class="qwrap">
     <div class="q" id="q" aria-live="polite"></div>
+    <dialog id="q-dialog" class="qdialog" aria-labelledby="q-dialog-title">
+      <button type="button" class="qclose" aria-label="Close">&times;</button>
+      <i class="qtag" id="q-dialog-tag"></i>
+      <h2 id="q-dialog-title"></h2>
+      <div class="qtext" id="q-dialog-body"></div>
+      <div class="qdlgnav"><button type="button" class="btn solid" id="q-dialog-pick">Choose this text</button></div>
+    </dialog>
     <noscript><p>This questionnaire needs JavaScript. Please email us instead.</p></noscript>
   </section>
 
@@ -120,7 +127,7 @@ const data = {
           if (!help) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
           var list = textList()
           h += list.length ? '<div class="qopts">' + list.map(function (t) {
-            return '<button type="button" class="qopt' + (a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '" data-raw="1"><i class="qtag ' + t.type + '">' + (t.type === 'trad' ? 'Rabbinically approved' : 'Custom modern') + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + (t.excerpt ? '<em>' + esc(t.excerpt) + '</em>' : '') + '</button>'
+            return '<div class="qcard"><button type="button" class="qopt' + (a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag ' + t.type + '">' + (t.type === 'trad' ? 'Rabbinically approved' : 'Custom modern') + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + (t.excerpt ? '<em>' + esc(t.excerpt) + '</em>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qlink qread" data-read="' + esc(t.name) + '">Read the full text</button>' : '') + '</div>'
           }).join('') + '</div>' : '<p class="qsub">No texts are listed here yet.</p>'
           if (help) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
@@ -152,6 +159,7 @@ const data = {
             S.a[k] = v; S.msg = ''; persist(); draw()
           }
         })
+        root.querySelectorAll('.qread').forEach(function (b) { b.onclick = function () { openText(b.dataset.read) } })
         root.querySelectorAll('.filters button').forEach(function (b) { b.onclick = function () { S.f = b.dataset.f; persist(); draw() } })
         root.querySelectorAll('[data-f]').forEach(function (el) {
           if (el.tagName === 'BUTTON') return
@@ -169,6 +177,21 @@ const data = {
           S.i++; persist(); draw(); root.scrollIntoView({ block: 'start' })
         }
       }
+
+      var dlg = document.getElementById('q-dialog')
+      function openText(name) {
+        var t = D.texts.filter(function (x) { return x.name === name })[0]
+        if (!t) return
+        document.getElementById('q-dialog-title').textContent = t.name
+        document.getElementById('q-dialog-tag').textContent = t.type === 'trad' ? 'Rabbinically approved' : 'Custom modern'
+        document.getElementById('q-dialog-body').innerHTML = String(t.fullText).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>' }).join('')
+        var pick = document.getElementById('q-dialog-pick')
+        pick.textContent = S.a.text === name ? 'Chosen' : 'Choose this text'
+        pick.onclick = function () { S.a.text = name; S.msg = ''; persist(); dlg.close(); draw() }
+        dlg.showModal()
+      }
+      dlg.querySelector('.qclose').onclick = function () { dlg.close() }
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close() })
 
       async function send() {
         var a = S.a
@@ -223,6 +246,15 @@ const data = {
   .qsum > div > span:first-child { color: var(--muted); }
   .qsum > div > span:last-child { text-align: right; }
   .qsum a { font-size: .8rem; margin-left: 8px; color: inherit; text-decoration: underline; opacity: .75; }
+  .qcard { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .qcard .qopt { width: 100%; flex: 1; }
+  .qread { font-size: .9rem; padding: 2px 6px; }
+  .qdialog { border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--text); padding: 30px 30px 24px; width: min(680px, calc(100vw - 32px)); max-height: 85vh; overflow: auto; text-align: left; }
+  .qdialog::backdrop { background: rgba(30, 33, 45, .55); }
+  .qdialog h2 { margin: 4px 0 14px; }
+  .qtext p { margin: 0 0 1em; line-height: 1.7; }
+  .qclose { position: absolute; top: 10px; right: 14px; font-size: 1.8rem; line-height: 1; background: none; border: none; color: var(--muted); cursor: pointer; }
+  .qdlgnav { display: flex; justify-content: center; margin-top: 18px; }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   @media (max-width: 520px) { .qsum > div { flex-direction: column; gap: 2px; } .qsum > div > span:last-child { text-align: left; } }
