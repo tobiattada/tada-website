@@ -709,7 +709,8 @@ export default config({
           fields.object({
             name: fields.text({ label: 'Name of the text' }),
             description: fields.text({ label: 'One-line description', description: 'Shown on the card.' }),
-            fullText: fields.text({ label: 'Full text', description: 'The complete wording. Opens in a pop-up when someone clicks Read the full text. Blank lines start a new paragraph.', multiline: true }),
+            fullText: fields.text({ label: 'Full text, English', description: 'The complete English wording. Opens in a pop-up when someone clicks Read text. Blank lines start a new paragraph.', multiline: true }),
+            hebrewText: fields.text({ label: 'Full text, Hebrew (or Aramaic)', description: 'The Hebrew or Aramaic wording. Use the same number of paragraphs as the English so the two line up side by side in the pop-up.', multiline: true }),
             category: fields.select({
               label: 'Category',
               description: 'Orthodox and Conservative are shown as rabbinically approved traditional texts; the others as modern.',

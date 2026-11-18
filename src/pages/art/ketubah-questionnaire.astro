@@ -14,6 +14,7 @@ const data = {
       name: t.name,
       description: t.description,
       fullText: t.fullText,
+      hebrewText: t.hebrewText,
       category: t.category,
       languages: [...t.languages],
       tones: [...t.tones],
@@ -33,6 +34,7 @@ const data = {
       <button type="button" class="qclose" aria-label="Close">&times;</button>
       <i class="qtag" id="q-dialog-tag"></i>
       <h2 id="q-dialog-title"></h2>
+      <div class="qlangs" id="q-dialog-langs" role="group" aria-label="Language"></div>
       <div class="qtext" id="q-dialog-body"></div>
       <div class="qdlgnav"><button type="button" class="btn solid" id="q-dialog-pick">Choose this text</button></div>
     </dialog>
@@ -171,7 +173,7 @@ const data = {
           '<label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
       }
       function card(t) {
-        return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
+        return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + ((t.fullText || t.hebrewText) ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
       }
       function answerRows() {
         var a = S.a, rows = []
@@ -279,12 +281,28 @@ const data = {
         }
       }
 
+      function paras(x) { return String(x || '').split(/\n\s*\n/).map(function (p) { return p.trim() }).filter(Boolean) }
+      function p2h(p) { return esc(p).replace(/\n/g, '<br>') }
+      var popView = 'both'
+      function renderPopup(t) {
+        var en = paras(t.fullText), he = paras(t.hebrewText), both = en.length && he.length
+        var view = both ? popView : (he.length ? 'he' : 'en')
+        document.getElementById('q-dialog-langs').innerHTML = both ? [['both', 'Hebrew and English'], ['en', 'English'], ['he', 'Hebrew']].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (view === x[0]) + '">' + x[1] + '</button>' }).join('') : ''
+        var body = ''
+        if (view === 'both') {
+          for (var i = 0; i < Math.max(en.length, he.length); i++) body += '<div class="qbi"><div class="qen">' + (en[i] ? '<p>' + p2h(en[i]) + '</p>' : '') + '</div><div class="qhe" lang="he" dir="rtl">' + (he[i] ? '<p>' + p2h(he[i]) + '</p>' : '') + '</div></div>'
+        } else if (view === 'he') body = '<div class="qhe" lang="he" dir="rtl">' + he.map(function (p) { return '<p>' + p2h(p) + '</p>' }).join('') + '</div>'
+        else body = '<div class="qen">' + en.map(function (p) { return '<p>' + p2h(p) + '</p>' }).join('') + '</div>'
+        document.getElementById('q-dialog-body').innerHTML = body
+        document.querySelectorAll('#q-dialog-langs button').forEach(function (b) { b.onclick = function () { popView = b.dataset.v; renderPopup(t) } })
+      }
       function openText(name) {
         var t = D.texts.filter(function (x) { return x.name === name })[0]
         if (!t) return
         document.getElementById('q-dialog-title').textContent = t.name
         var tg = document.getElementById('q-dialog-tag'); tg.textContent = tagText(t); tg.className = 'qtag c-' + t.category
-        document.getElementById('q-dialog-body').innerHTML = String(t.fullText).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>' }).join('')
+        popView = 'both'
+        renderPopup(t)
         var pick = document.getElementById('q-dialog-pick')
         pick.textContent = S.a.text === name ? 'Chosen' : 'Choose this text'
         pick.onclick = function () { S.a.text = name; S.msg = ''; persist(); dlg.close(); draw() }
@@ -365,9 +383,16 @@ const data = {
   .qpick:focus-visible, .qread:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .qread { font: inherit; font-size: .85rem; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; }
   .qread:hover { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
-  .qdialog { border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--text); padding: 30px 30px 24px; width: min(680px, calc(100vw - 32px)); max-height: 85vh; overflow: auto; text-align: left; }
+  .qdialog { border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--text); padding: 30px 30px 24px; width: min(860px, calc(100vw - 32px)); max-height: 85vh; overflow: auto; text-align: left; }
   .qdialog::backdrop { background: rgba(30, 33, 45, .55); }
   .qdialog h2 { margin: 4px 0 14px; }
+  .qlangs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .qlangs button { font: inherit; font-size: .85rem; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; }
+  .qlangs button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .qbi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 32px; }
+  .qhe { direction: rtl; text-align: right; font-family: "David", "Times New Roman", "SBL Hebrew", serif; font-size: 1.3rem; line-height: 1.9; }
+  .qhe p { line-height: 1.9; }
+  @media (max-width: 640px) { .qbi { grid-template-columns: minmax(0, 1fr); } }
   .qtext p { margin: 0 0 1em; line-height: 1.7; }
   .qclose { position: absolute; top: 10px; right: 14px; font-size: 1.8rem; line-height: 1; background: none; border: none; color: var(--muted); cursor: pointer; }
   .qdlgnav { display: flex; justify-content: center; margin-top: 18px; }

@@ -25,9 +25,17 @@ texts:
   - name: Egalitarian covenant
     description: Mutual promises, equal voices.
     fullText: |-
-      This day, in the presence of those who love them, they make a covenant of equals.
+      I am my beloved's and my beloved is mine.
 
-      Sample paragraph. Replace this with the complete wording in the admin.
+      Set me as a seal upon your heart, as a seal upon your arm, for love is strong as death.
+
+      (Sample wording. Replace it with the complete text in the admin.)
+    hebrewText: |-
+      אֲנִי לְדוֹדִי וְדוֹדִי לִי.
+
+      שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ, כַּחוֹתָם עַל זְרוֹעֶךָ, כִּי עַזָּה כַמָּוֶת אַהֲבָה.
+
+      (דוגמה. יש להחליף בנוסח המלא בממשק הניהול.)
     category: egalitarian
     languages:
       - he-en
