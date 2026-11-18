@@ -141,7 +141,10 @@ const data = {
 
       function optBtns(list, key) {
         return '<div class="qopts' + (key === 'signers' ? ' stack' : list.length === 4 ? ' four' : list.length === 6 ? ' six' : '') + '">' + list.map(function (o) {
-          return '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'
+          var btn = '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'
+          // Choosing Other shrinks its box to the left and opens a text field right beside it.
+          if (key === 'signers' && o[0] === 'other' && S.a.signers === 'other') return '<div class="qotherrow">' + btn + '<input class="qotherin" data-f="signersOther" value="' + esc(S.a.signersOther) + '" autocomplete="off" placeholder="For example: 2 Witnesses and the Cantor" aria-label="Who will sign?" /></div>'
+          return btn
         }).join('') + '</div>'
       }
       // Only scroll when the quiz has been scrolled out of view, so short screens do not jump the page.
@@ -221,7 +224,7 @@ const data = {
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
         else if (AUTO[c]) {
           var d = opts(c)
-          h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c) + (c === 'lang' ? '<p class="qfine">For an alternative language or third translation, please contact me directly.</p>' : '') + (c === 'signers' && a.signers === 'other' ? '<div class="form wide" style="margin-top:20px"><label>Who will sign?<input data-f="signersOther" value="' + esc(a.signersOther) + '" autocomplete="off" placeholder="For example: 2 Witnesses and the Cantor" /></label></div>' : '')
+          h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c) + (c === 'lang' ? '<p class="qfine">For an alternative language or third translation, please contact me directly.</p>' : '')
         }
         if (c === 'tell') {
           var on = pickedTags()
@@ -313,6 +316,7 @@ const data = {
           fr.onerror = function () { S.msg = 'That file could not be read. Try again.'; draw() }
           fr.readAsDataURL(f)
         }
+        var so = root.querySelector('[data-f="signersOther"]'); if (so && !so.value) so.focus()
         var ob = document.getElementById('ownback'); if (ob) ob.onclick = function () { delete S.a.ownmode; S.msg = ''; persist(); draw() }
         var rm = document.getElementById('rmfile'); if (rm) rm.onclick = function () { S.file = null; delete S.a.ownfile; persist(); draw() }
         var reset = document.getElementById('reset')
@@ -462,6 +466,10 @@ const data = {
   .qopts.stack .qopt { align-items: flex-start; text-align: left; padding: 11px 18px; }
   .qopts.stack .qopt.sel { padding: 10px 17px; }
   .qopts.stack .qopt b { margin: 0; font-size: .975rem; }
+  .qotherrow { display: flex; gap: 8px; align-items: stretch; }
+  .qotherrow .qopt { width: auto; flex: none; }
+  .qotherin { flex: 1; min-width: 0; font: 16px var(--font); padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); box-sizing: border-box; }
+  .qotherin:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   .qopts.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 760px) { .qopts.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 420px) { .qopts.six { grid-template-columns: minmax(0, 1fr); } }
