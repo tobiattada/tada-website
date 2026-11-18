@@ -104,7 +104,7 @@ const data = {
         var a = S.a, c = cur()
         if (c === 'start') return !!a.start
         if (c === 'text') return !!a.text
-        if (c === 'owntext') return !!((a.owntext || '').trim() || S.file) && infoOk()
+        if (c === 'owntext') return !!((a.owntext || '').trim() || S.file) && /^\S+@\S+\.\S+$/.test(a.email || '')
         if (c === 'info') return infoOk()
         if (c === 'review') return true
         return a[c] != null
@@ -216,14 +216,15 @@ const data = {
         if (c === 'owntext') {
           h += '<h2>Send us your text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p><div class="form wide"><label>Your text<textarea rows="9" data-f="owntext" placeholder="Paste a Google doc link or the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>' +
             '<div class="qfile"><input type="file" id="ownfile" accept=".pdf,.doc,.docx,.txt,.rtf,.odt" hidden /><label for="ownfile" class="qread">' + UPLOAD + ' ' + (S.file ? 'Choose a different file' : 'Attach a file') + '</label>' + (S.file ? '<span>' + esc(S.file.name) + ' <button type="button" class="qlink" id="rmfile">Remove</button></span>' : (a.ownfile ? '<span>Please attach ' + esc(a.ownfile) + ' again.</span>' : '')) + '</div>' +
-            '<h2 style="margin-top:44px">Tell us about you both</h2><p class="qsub">These names go on your ketubah, so spell them as you want them to appear.</p>' + infoFields()
+            '<div class="form wide" style="margin-top:22px"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" /><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div>'
         }
         if (c === 'info') h += '<h2>Tell us about you both</h2><p class="qsub">These names go on your ketubah, so spell them as you want them to appear.</p>' + infoFields()
         if (c === 'review') {
           var s = steps()
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }
           var rows = answerRows().map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
-          rows.push(['Partners', a.n1 + ' and ' + a.n2, infoStep()], ['Date', a.date || 'Not given', infoStep()], ['Venue', a.venue || 'Not given', infoStep()], ['Contact', a.email, infoStep()])
+          if (a.start === 'own') rows.push(['Contact', a.email, infoStep()])
+          else rows.push(['Partners', a.n1 + ' and ' + a.n2, infoStep()], ['Date', a.date || 'Not given', infoStep()], ['Venue', a.venue || 'Not given', infoStep()], ['Contact', a.email, infoStep()])
           h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
         }
         var last = c === 'review'

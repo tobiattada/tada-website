@@ -24,8 +24,6 @@ export const POST: APIRoute = async ({ request }) => {
   const partner1 = text(body.partner1, 120)
   const partner2 = text(body.partner2, 120)
   const email = text(body.email, 200)
-  if (!partner1 || !partner2) return json({ error: 'Enter both names.' }, 400)
-  if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: 'Enter a valid email address.' }, 400)
 
   // The answers as readable lines: [{ question, answer }]
   const answers = Array.isArray(body.answers) ? body.answers.slice(0, 30) : []
@@ -48,13 +46,18 @@ export const POST: APIRoute = async ({ request }) => {
     attachments.push({ filename, content })
   }
 
+  // Someone sending their own text only needs an email; everyone else gives both names.
+  if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: 'Enter a valid email address.' }, 400)
+  const sendingOwn = Boolean(ownText || attachments.length)
+  if (!sendingOwn && (!partner1 || !partner2)) return json({ error: 'Enter both names.' }, 400)
+
   const message = [
     'KETUBAH QUESTIONNAIRE',
     '',
     ...lines,
     '',
-    `Partners: ${partner1} and ${partner2}`,
-    `Venue and city: ${text(body.venue, 200) || 'Not given'}`,
+    partner1 || partner2 ? `Partners: ${partner1} and ${partner2}` : '',
+    partner1 || partner2 ? `Venue and city: ${text(body.venue, 200) || 'Not given'}` : '',
     '',
     text(body.notes) ? `Notes:\n${text(body.notes)}` : '',
     ownText ? `\nTheir own text:\n${ownText}` : '',
@@ -67,7 +70,7 @@ export const POST: APIRoute = async ({ request }) => {
     await sendToOrderFunction({
       action: 'quote',
       siteUrl,
-      name: `${partner1} and ${partner2}`,
+      name: partner1 && partner2 ? `${partner1} and ${partner2}` : email,
       email,
       weddingDate: text(body.weddingDate, 10),
       ketubah: text(body.text, 120),
