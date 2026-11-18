@@ -52,15 +52,15 @@ const previewStyle = (n: number) => {
   return `--pw:${previewWidth}px;--pr:${previewRatio};--pc:${cols};--grow:${grow.toFixed(2)}`
 }
 const left = {
-  heading: p?.designHeading || 'Design',
-  text: p?.designText || 'Web, Print, and More',
-  button: p?.designButton || 'View work',
+  heading: p?.designHeading ?? '',
+  text: p?.designText ?? '',
+  button: p?.designButton ?? '',
   link: p?.designLink || '/all-projects',
 }
 const right = {
-  heading: p?.artHeading || 'Art',
-  text: p?.artText || 'Ketubahs & wedding design',
-  button: p?.artButton || 'Explore',
+  heading: p?.artHeading ?? '',
+  text: p?.artText ?? '',
+  button: p?.artButton ?? '',
   link: p?.artLink || '/art',
 }
 const ink = '#303445'
@@ -77,15 +77,15 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
 
 <Base>
   <section class="hero split-hero">
-    <h1>{p?.heading ?? 'Warning!'}</h1>
+    <h1>{p?.heading ?? ''}</h1>
     <p>{p?.subheading ?? ''}</p>
   </section>
   <main class="boxes">
     <a class="box left" href={left.link} style={`${leftStyle};${previewStyle(designPreviews.length)}`}>
       <div class="copy">
-        <h2>{left.heading}</h2>
-        <p>{left.text}</p>
-        <span class="pill">{left.button}</span>
+        {left.heading && <h2>{left.heading}</h2>}
+        {left.text && <p>{left.text}</p>}
+        {left.button && <span class="pill">{left.button}</span>}
       </div>
       {designPreviews.length > 0 && <div class="previews" aria-hidden="true">
         {designPreviews.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}
@@ -93,9 +93,9 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
     </a>
     <a class="box right" href={right.link} style={`${rightStyle};${previewStyle(artFill.length)}`}>
       <div class="copy">
-        <h2>{right.heading}</h2>
-        <p>{right.text}</p>
-        <span class="pill">{right.button}</span>
+        {right.heading && <h2>{right.heading}</h2>}
+        {right.text && <p>{right.text}</p>}
+        {right.button && <span class="pill">{right.button}</span>}
       </div>
       {artFill.length > 0 && <div class="previews" aria-hidden="true">
         {artFill.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}

@@ -110,7 +110,7 @@ export interface PersonalizationOption {
 export async function getPersonalization(k: Pick<Ketubah, 'personalization'>) {
   const page = await reader.singletons.ketubahPage.read()
   const options = (k.personalization?.length ? k.personalization : page?.personalization ?? []) as readonly PersonalizationOption[]
-  return { heading: page?.personalizationHeading || 'Personalization Options', options }
+  return { heading: page?.personalizationHeading ?? '', options }
 }
 
 /** Ketubahs that are available, in the order set on the shop page. */
@@ -194,8 +194,8 @@ export async function getSite() {
 export async function getContact() {
   const [c, site] = await Promise.all([reader.singletons.contactSection.read(), getSite()])
   return {
-    heading: c?.heading || "Let's Make Some Magic!",
-    line: c?.line ?? 'Contact us at',
+    heading: c?.heading ?? '',
+    line: c?.line ?? '',
     email: c?.email || site.email,
   }
 }

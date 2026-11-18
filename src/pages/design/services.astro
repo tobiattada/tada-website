@@ -9,7 +9,7 @@ const steps = services?.process ?? []
 
 <Base title="Services" description="Branding, websites, packaging, publications and more.">
   <section class="page-hero">
-    <h1>{services?.heading || 'Services'}</h1>
+    <h1>{services?.heading ?? ''}</h1>
   </section>
   {services?.intro && <div class="prose" style="text-align:center"><p>{services.intro}</p></div>}
 

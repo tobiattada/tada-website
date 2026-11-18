@@ -10,7 +10,7 @@ const bodyHtml = await richHtml(page?.body)
 
 <Base title="About">
   <section class="page-hero">
-    <h1>{page?.title || 'About'}</h1>
+    <h1>{page?.title ?? ''}</h1>
     {page?.heading && <p>{page.heading}</p>}
   </section>
 

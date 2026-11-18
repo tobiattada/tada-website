@@ -74,7 +74,7 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
       {
         personalization.options.length > 0 && (
           <div class="personalize">
-            <h3>{personalization.heading}</h3>
+            {personalization.heading && <h3>{personalization.heading}</h3>}
             <div class="pcards">
               {personalization.options.map((o, i) => (
                 <label class="pcard">

@@ -24,11 +24,11 @@ const { project, next } = Astro.props
       {paragraphs(project.description).map((p) => <p>{p}</p>)}
     </div>
     <aside class="proj-meta">
-      {project.industries && <div><h4>{project.industriesLabel || 'Industries'}</h4>{project.industries}</div>}
+      {project.industries && <div><h4>{project.industriesLabel ?? ''}</h4>{project.industries}</div>}
       {
         project.services.length > 0 && (
           <div>
-            <h4>{project.servicesLabel || 'Services'}</h4>
+            <h4>{project.servicesLabel ?? ''}</h4>
             <ul>{project.services.map((s) => <li>{s}</li>)}</ul>
           </div>
         )

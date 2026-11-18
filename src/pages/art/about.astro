@@ -15,7 +15,7 @@ const hasBody = Boolean(bodyHtml)
     ) : (
       <>
         <section class="page-hero">
-          <h1>{page?.heading || 'About the Art'}</h1>
+          <h1>{page?.heading ?? ''}</h1>
           {page?.subheading && <p>{page.subheading}</p>}
         </section>
         {page?.image && <div class="pic"><img src={page.image} alt="" /></div>}

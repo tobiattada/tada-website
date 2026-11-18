@@ -36,10 +36,10 @@ const items = [
 const both = ketubahs.length > 0 && invitations.length > 0
 // The heading, subheading and intro follow the selected tab (invitations falls back to the main text when blank).
 const texts = [
-  { kind: 'ketubahs', heading: page?.heading || 'Weddings', subheading: page?.subheading, intro: page?.intro },
+  { kind: 'ketubahs', heading: page?.heading ?? '', subheading: page?.subheading, intro: page?.intro },
   {
     kind: 'invitations',
-    heading: page?.invitationsHeading || page?.heading || 'Weddings',
+    heading: page?.invitationsHeading ?? page?.heading ?? '',
     subheading: page?.invitationsSubheading || page?.subheading,
     intro: page?.invitationsIntro || page?.intro,
   },
@@ -51,7 +51,7 @@ const texts = [
     (both ? texts : [ketubahs.length > 0 ? texts[0] : texts[1]]).map((t) => (
       <div class="kind-text" data-kind={t.kind} hidden={both && t.kind !== 'ketubahs'}>
         <section class="page-hero">
-          <h1>{t.heading}</h1>
+          {t.heading && <h1>{t.heading}</h1>}
           {t.subheading && <p>{t.subheading}</p>}
         </section>
         {t.intro && <div class="prose" style="text-align:center;padding-bottom:30px"><p>{t.intro}</p></div>}
@@ -92,7 +92,7 @@ const texts = [
   </div>
 
   <section class="band tint" id="quote" style="margin-top:80px">
-    <h2>{page?.quoteHeading || 'Get a Custom Quote'}</h2>
+    {page?.quoteHeading && <h2>{page.quoteHeading}</h2>}
     <p style="max-width:560px;margin:16px auto 32px;color:var(--muted)">{page?.quoteText}</p>
     <QuoteForm ketubahs={ketubahs} invitations={invitations} />
   </section>
