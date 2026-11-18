@@ -222,7 +222,7 @@ const data = {
           if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
         if (c === 'owntext') {
-          h += '<h2>Send us your text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p>'
+          h += '<h2>Submit your completed text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p>'
           if (!a.ownmode) h += '<div class="qopts">' + OWN.map(function (o) { return '<button type="button" class="qopt qown" data-k="ownmode" data-v="' + o[0] + '">' + o[3] + '<b>' + o[1] + '</b><span>' + o[2] + '</span></button>' }).join('') + '</div>'
           else {
             if (a.ownmode === 'text') h += '<div class="form wide"><label>Your text<textarea rows="9" data-f="owntext" placeholder="Paste the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>'
