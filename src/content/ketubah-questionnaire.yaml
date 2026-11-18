@@ -44,40 +44,149 @@ texts:
       - aramaic-en
   - name: Conservative with Lieberman
     description: Includes the Lieberman clause.
-    fullText: Sample wording goes here. Replace it in the admin with the complete text.
+    fullText: >-
+      We testify that on the day of the week, the day of the month of in the
+      year 57 ___, corresponding to the _ day of ____ , 20 ______ , here in ,
+      the groom, ________ , said to the bride, , "Be my wife according to the
+      laws and traditions of Moses and the Jewish People. I will work on your
+      behalf and honor, sustain and support you according to the practice of
+      Jewish men, who faithfully work on behalf of their wives and honor,
+      sustain and support them. And I obligate myself to give you the sum of
+      zuzim as the money for your Ketubah, to which you are entitled (according
+      to law), and I will provide your food, clothing and necessities, and I
+      will live with you in marital relations according to universal custom."
+      And the bride,________ , agreed to these and to become his wife, to
+      participate together with him in establishing their home in love, harmony,
+      peace and companionship according to the practice of Jewish women. The
+      groom, , accepted responsibility for the full dowry that she brought from
+      her house, whether in silver, gold, jewelry, clothes or furnishings,
+      according to the sum of zuzim, and agreed to increase the amount from his
+      own assets with the sum of zuzim, for a total of zuztm. The groom,
+      ________ , said, "I take upon myself and my heirs after me the obligation
+      of this ketubah, the dowry and the additional sum, to be paid from the
+      best part of all my property, real and personal, that I now possess or may
+      hereafter acquire. From this day forward, all my property, wherever it may
+      be, even the mantle on my back, shall be mortaged and liened for the
+      payment of this ketubah, dowry, and additional sum, whether during my
+      lifetime or thereafter." ________ ,the groom, took upon himself the
+      obligations and strictures of this ketubah, this dowry and this additional
+      sum as is customary with other ketubot made for Jewish women in accordance
+      with the enactment of our Sages, may their memory be for a blessing.
+      ________ , the groom, and , the bride, further agreed that should either
+      contemplate dissolution of their marriage, or following dissolution of
+      their marriage in the civil courts, each may summon the other to the Beit
+      Din of the Rabbinical Assembly and the Jewish Theological Seminary of
+      America, or its representative, and that each will abide by its
+      instructions so that throughout life each will be able to live according
+      to the laws of the Torah. This Ketubah is not to be regarded as mere
+      rhetoric or as a perfunctory legal form. We have performed the act which
+      in Jewish Law makes the obligations of this document legally binding on
+      the part of ________ , the groom, to __________, the bride, and on the
+      part of , the bride, to , the groom, with an instrument fit for that
+      purpose in order to confirm all that is stated and specified above, which
+      shall be valid and immediately effective. 
+    hebrewText: >
+
+      ב _____ בשבת _____ לחדש _____ שנת חמשת אלפים ושבע מאות ושמונים ושבע לבריאת
+      עולם למנין שאנו מונין כאן ב_____,_____ במדינת אמריקה הצפונית איך החתן
+      _____ בר _____ המכונה אמר לה להדא _____ בת _____ המכונה הואי לי לאנתו כדת
+      משה וישראל ואנא אפלח ואוקיר ואיזון ואפרנס יתיכי ליכי כהלכות גוברין יהודאין
+      דפלחין ומוקרין וזנין ומפרנסין לנשיהון בקושטא ויהיבנא ליכי מוהר בתוליכי כסף
+      זוזי מאתן דחזי ליכי מדאורייתא. ומזוניכי וכסותיכי וסיפוקיכי ומיעל לותיכי
+      כאורח כל ארעא וצביאת מרת _____ דא והות ליה לאנתו לאשתתופי עמיה בצוותא
+      לקיימא ית ביתייהו באהבה ובאחוה בשלום וברעות כמנהגא דנשי יהודאן ודין נדוניא
+      דהנעלת ליה מבי אבוה בין בכסף בין בדהב בין בתכשיטין במאני דלבושא בשימושי
+      דירה ובשימושי דערסא הכל קבל עליו _____ חתן דנן במאה זקוקים כסף צרוף וצבי
+      _____ חתן דנן והוסיף לה מן דיליה עוד מאה זקוקים כסף צרוף אחרים כנגדן סך
+      הכל מאתים זקוקים כסף צרוף. וכך אמר _____ חתן דנן אחריות שטר כתובתא דא
+      נדוניא דין ותוספתא דא קבלית עלי ועל ירתי בתראי להתפרע מן כל שפר ארג נכסין
+      וקנינין דאית לי תחות כל שמיא דקנאי ודעתיד אנא למקנא נכסין דאית להון אחריות
+      ודלית להון אחריות כלהון יהון אחראין וערבאין לפרוע מנהון שטר כתובתא דא
+      נדוניא דין ותוספתא דא מנאי ואפילו מן גלימא דעל כתפאי בחיי ובמותי מן יומא
+      דנן ולעלם ואחריות וחומר שטר כתובתא דא נדוניא דין ותוספתא דא קבל עליו _____
+      חתן דנן כחומר כל שטרי כתובות ותוספתות דנהגין בבנות ישראל העשויין כתקון
+      חכמינו זכרונם לברכה.
+
+
+      וצביאו מר _____  בר _____ חתן דנן ומרת _____ בת _____ דא דאן יסיק אדעתא
+      דחד מינהון לנתוקי נישואיהון או אן איתנתוק נישואיהון בערכאות דמדינתא דיכול
+      דין או דא לזמנא לחבריה לבי דינא דכנישתא דרבנן ודבית מדרשא דרבנן דארעתא
+      דקיימא או מאן דאתי מן חילה וליצותו תרוייהו לפסקא דדיניה בדיל דיכלו תרוייהו
+      למיחי בדיני דאורייתא. דלא כאסמכתא ודלא כטופסי דשטרי. וקנינא מן _____ בר
+      _____  חתן דנן למרת _____ בת _____  ומן מרת _____ בת _____  למר _____ בר
+      _____ חתן דנן על כל מה דכתוב ומפורש לעיל במנא דכשר ולמקנא ביה והכל שריר
+      וקים.
+
+
+      נאום________________________ עד
+
+      נאום________________________ עד
     category: conservative
     tags:
       - includes-the-lieberman-clause
       - classic-aramaic-wording
     languages:
-      - aramaic-en
-  - name: Egalitarian covenant
+      - aramaic
+  - name: Gordon Tucker Egalitarian
     description: Mutual promises, equal voices.
-    fullText: >-
-      I am my beloved's and my beloved is mine.
+    fullText: >
+      On the _________ day of the week, the ______ day of the month ________, in
+      the year 57__, as we are accustomed to reckon it here, in _____________ in
+      the United States of America, we hereby testify that the groom _________
+      of the family ________ said to the bride _________ of family ________,
+      “You are consecrated to me as my wife, with this ring, according to the
+      laws of Moses and Israel,” and that the bride __________ said to the groom
+      _________, “You are consecrated to me as my husband with this ring,
+      according to the laws of Moses and Israel.” The groom ___________ and the
+      bride ___________ accepted all the conditions of betrothal and marriage as
+      set forth by biblical law and by the rulings of the Sages of blessed
+      memory. The groom and bride further agreed willingly to work for one
+      another, to honor, support and nurture one another, to live with one
+      another, and to build together a household of integrity as befits members
+      of the Jewish people. The bride accepted a ring from the groom, and the
+      groom accepted a ring from the bride, for the purposes of creating this
+      marriage and to symbolize their love. The groom and bride also accepted
+      full legal responsibility for the obligations herein taken on, as well as
+      for the various property entering the marriage from their respective homes
+      and families, and agreed that the obligations in this Ketubah may be
+      satisfied even from movable property. We have had both the groom and the
+      bride formally acquire these obligations to the other, with an instrument
+      fit for such purposes. Thus all is in order and in force.
+
+      Signed: _________________ (witness)
+
+      Signed: _________________ (witness)
+    hebrewText: >
+      ב___ בשבת ב__________ יום לחדש ______ שנת חמשת אלפים ושבע מאות
+      ו____________ לבריאת העולם למנין שאנו מונים כאן ב_________________ במדינת
+      ארצות הברית באמריקה. אנו עדים איך החתן _________________ למשפחת
+      ____________ אמר לכלה _________________________ למשפחת _________ הרי את
+      מקודשת לי בטבעת זו כדת משה וישראל. ואיך הכלה __________________ אמרה לחתן
+      ____________________ הרי אתה מקודש לי בטבעת זו כדת משה וישראל. החתן _____
+      והכלה _____ קבלו על עצמם כל תנאי קידושין ונישואין המוטלים עליהם מן התורה
+      ומכח בתי דין של חכמינו זכרונם לברכה. ועוד הסכימו החתן ____ והכלה ____
+      מרצונם לעבוד אחד עבור השני ולכבד ולפרנס ולזון זה את זו וזו את זה ולחיות
+      חיי משפחה ולבנות יחד בית נאמן כמקובל לבני ולבנות ישראל. הכלה _____ קבלה
+      טבעת מבחיר לבה והחתן ____ קבל טבעת מבחירת לבו לשם קידושין ולסמל אהבתם.
+      החתן ____ והכלה ____ גם קבלו על עצמם אחריות לתנאי כתובה זו ולכסף ולכלי
+      הבית הבאים עמם מבתיהם ומבתי משפחותיהם. והסכימו שתגבה כתובה זו אפילו מנכסים
+      שאין להם אחריות. וקבלנו קנין מהחתן ________________ למשפחת _______ לטובת
+      הכלה_________________________ למשפחת __________ ומהכלה
+      ______________________ לטובת החתן
+
+      _____________________________ בכלי הכשר לקנין והכל שריר וקים
 
 
-      Set me as a seal upon your heart, as a seal upon your arm, for love is
-      strong as death.
+      נאום __________________________________________________________ עד
 
-
-      (Sample wording. Replace it with the complete text in the admin.)
-    hebrewText: >-
-      אֲנִי לְדוֹדִי וְדוֹדִי לִי.
-
-
-      שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ, כַּחוֹתָם עַל זְרוֹעֶךָ, כִּי עַזָּה
-      כַמָּוֶת אַהֲבָה.
-
-
-      (דוגמה. יש להחליף בנוסח המלא בממשק הניהול.)
+      נאום ___________________________________________________ עד
     category: egalitarian
     tags:
       - equal-mutual-promises
       - plain-and-direct
     languages:
-      - aramaic
-      - aramaic-en
+      - he-en
+      - he
   - name: Two traditions
     description: Names both heritages with respect.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
@@ -108,3 +217,64 @@ texts:
       - equal-mutual-promises
     languages:
       - he-en
+  - name: Rabbinic Assembly Egalitarain
+    fullText: >-
+      We testify that on the ______________ day of the week, the ______________
+      day of the month of ______________, in the year five thousand seven
+      hundred ________________, corresponding to the ______________ day of
+      ___________, _____, here in ___________________ in the country of
+      ___________________, the groom, __________________ the son of
+      __________________ of the family of __________, said to the bride,
+      __________________ the daughter of __________________ of the family
+      __________: “Be my wife according to the laws and traditions of Moses and
+      the Jewish people. I will work on your behalf and honor, sustain, and
+      support you according to the practice of Jewish men, who faithfully work
+      on behalf of their wives and honor, sustain and support them. I obligate
+      myself to give you the sum of 200 zuzim as the money for your ketubbah, to
+      which you are entitled according to biblical law. I will provide your
+      food, clothing and necessities, and I will live with you in marital
+      relations according to universal custom.” And the bride __________ the
+      daughter of __________ said to the groom _________ the son of __________:
+      “Be my husband according to the laws and traditions of Moses and the
+      Jewish people. I will work on your behalf and honor, sustain, and support
+      you according to the practice of Jewish women, who faithfully work on
+      behalf of their husbands and honor, sustain and support them. I obligate
+      myself to give you the sum of 200 zuzim as the money for your ketubbah, to
+      which you are entitled according to rabbinic law. I will provide your
+      food, clothing and necessities, and I will live with you in marital
+      relations according to universal custom.” For a total of 400 zuzim. They
+      will control their property equally. The groom __________________, and the
+      bride ________________ said: “We take upon ourselves, and our heirs after
+      us, the obligation of this ketubbah to be paid from the best part of all
+      our property, real and personal, that we now possess or may hereafter
+      acquire. From this day forward, all our property, wherever it may be, even
+      the mantle on our backs, shall be mortgaged and liened for the payment of
+      this ketubbah, whether during our lifetime or thereafter.”
+      __________________, the groom, and ____________, the bride, took upon
+      themselves all the obligations and strictures of this ketubbah, as is
+      customary with other ketubbot made for Jewish men and women in accordance
+      with the enactment of our sages, may their memory be for a blessing.
+      __________________ the son of __________________, the groom, and
+      __________________ the daughter of __________________, the bride, agreed
+      to build a house in which love and companionship, peace and friendship
+      will abide. __________________ the son of __________________, the groom,
+      and __________________ the daughter of __________________, the bride,
+      further agreed that should either contemplate dissolution of the marriage,
+      or following the dissolution of their marriage in the civil courts, each
+      may summon the other to the Bet Din of The Rabbinical Assembly, or its
+      representative, and that each will abide by its instructions so that
+      throughout life each will be able to live according to the laws of the
+      Torah. This ketubbah is not to be regarded as mere rhetoric or as a
+      perfunctory legal form. We have performed the act which in Jewish law
+      makes the obligations of this document legally binding on the part of
+      __________________, the groom, to __________________, the bride, and on
+      the part of the bride, __________, to __________________, the groom, with
+      an 38 instrument fit for that purpose, in order to confirm all that is
+      stated and specified above, which shall be valid and immediately
+      effective.
+    hebrewText: "\nב_____בשבת ב_____ לחודש _____  שנת חמשת אלפים שבע מאות _______ לבריאת עולם למניין שאנו מונים כאן ב_________ במדינת __________ איך החתן __________בר __________ לבית__________ אמר לה להדא כלתא__________ בת__________לבית  __________הואי לי לאנתו כדת משה וישראל ואנא אפלח ואוקיר ואיזון ואפרנס יתיכי ליכי כהלכות יהודאין דפלחין ומוקירין וזנין ומפרנסין לנשיהון בקושטא ויהיבנא ליכי כסף כתובתך זוזי דחזי ליכי מדאורייתא ומזוניכי וכסותיכי וספוקיכי ומיעל לותיכי כאורח כל־ארעא. \n\nוכן איך הכלה _____________ בת ___________אמרת ליה להדין חתן __________ בר __________ הוי לי לגברא כדת משה וישראל ואנא אפלח ואוקיר ואיזון ואפרנס יתך לך כהלכות נשין יהודאן דפלחן ומוקירן וזנן ומפרנסן לגברייהי בקושטא ויהיבנא לך כסף כתובתך זוזי מאתן דחזי לך מדרבנן ומזונך וכסותך וספוקך ומיעל לותך כאורח כל־ארעא\n\nסך הכל זוזי ארבע מאות. ישלטו בנכסיהם שוה בשוה.\n\nואמרו מר_______ בר________חתן דנן ומרת ____ בת____ כלתא דא אחריות שטר כתובתא דא קבלתא עלינא ועל ירתנא בתרנא להתפרע מכל־שפר ארג נכסין וקנינין דאית לנא תחות כל־שמיא דקנינא ודעתיד אנן למקנא נכסין דאית להון אחריות ודלית להון אחריות כלהון יהון אחראין וערבאין לפרוע מנהון שטר כתובתא דא מנאי ואפילו מן גלימא דעל כתפנא בחינא ובמותנא מן יומא דנן ולעלם.\n\nואחריות וחומר שטר כתובתא דא קבלו עלן ____ בר ____ חתן דנן ו ____ בת ____ כלתא דא כחומר כל שטרי כתובות דנהגין בבית ישראל העשויין כתקון חכמינו זכרונם לברכה.\n\nואשוון מר ____ בר ____ חתן דנן ומרת ____ בת ____ כלתא דא למבנא בית בישראל ביה ישרו אהבה ואחוה שלום ורעות.\n\nוצּביאו מר ____ בר ____ חתן דנן ומרת ____ בת ____כלתא דא דאן יסיק אדעתא דחד מינהון לנתוקי נישואיהון או אן איתנתוק נישואיהם בערכאות דמדינתא דיכול דין או דא לזמנא לחבריה לבי דינא דכנישתא דרבנן או מאן דאתי מן חילה וליצותו תרוייהו לפסקא דדיניה בדיל דיכלו תרוייהו למיחי בדיני דאורייתא. דלא כאסמכתא ודלא כטופסי דשטרי.\n\nוקנינא מן ____ בר ____ חתן דנן ומרת ____ בת ____ כלתא דא ומן מרת____ בת ____ למר  ____ בר ____ חתן דנן על כל מה דכתוב ומפורש לעיל במנא דכשר למקנא ביה ומכל שריר וקים.\n\n\n\tנאום________________________ עד\nנאום________________________ עד\n\nגם אנו באנו על החתום:\n\nהחתן ____________________\nהכלה ____________________\n\nהרב(ה) מסדר(ת) הקידושין: _______________\n"
+    category: conservative
+    tags: []
+    languages:
+      - he
+      - aramaic
