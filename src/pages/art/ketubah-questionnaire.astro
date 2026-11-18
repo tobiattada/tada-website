@@ -204,6 +204,7 @@ const data = {
       function answerRows() {
         var a = S.a, rows = []
         if (a.start === 'help') {
+          rows.push({ step: 'start', question: 'How they started', answer: 'Answered the Help me choose questions' })
           rows.push({ step: 'type', question: Q.type.q, answer: label('type', a.type) })
           rows.push({ step: 'lang', question: opts('lang').q, answer: label('lang', a.lang) })
           if (groupTags().length) rows.push({ step: 'tell', question: 'Tell me more: what resonates', answer: pickedTags().map(function (g) { return TAGNAME[g] }).join('; ') || 'Nothing selected' })
@@ -256,7 +257,7 @@ const data = {
         if (c === 'review') {
           var s = steps()
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }
-          var rows = answerRows().map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
+          var rows = answerRows().filter(function (r) { return r.question !== 'How they started' }).map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
           if (a.start === 'own') rows.push(['Name', a.n1, infoStep()], ['Contact', a.email, infoStep()], ['Comments', a.notes || 'None', infoStep()])
           else {
             rows.push(['Partner one', a.n1 + (a.n1he ? ' (' + a.n1he + ')' : ''), infoStep()])
