@@ -169,6 +169,12 @@ const data = {
         }, 170)
       }
       var EYE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+      function ico(d) { return '<svg class="qico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>' }
+      var OWN = [
+        ['file', 'Upload a file', 'A PDF or Word file', ico('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-5M9.5 14.5 12 12l2.5 2.5"/>')],
+        ['link', 'Paste a link', 'A Google Doc or other link', ico('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')],
+        ['text', 'Paste the text', 'Type or paste the full wording', ico('<path d="M5 6h14M5 11h14M5 16h9"/>')],
+      ]
       var UPLOAD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>'
       function infoFields() {
         var a = S.a
@@ -217,7 +223,7 @@ const data = {
         }
         if (c === 'owntext') {
           h += '<h2>Send us your text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p>'
-          if (!a.ownmode) h += optBtns([['file', 'Upload a file', 'A PDF or Word file'], ['link', 'Paste a link', 'A Google Doc or other link'], ['text', 'Paste the text', 'Type or paste the full wording']], 'ownmode')
+          if (!a.ownmode) h += '<div class="qopts">' + OWN.map(function (o) { return '<button type="button" class="qopt qown" data-k="ownmode" data-v="' + o[0] + '">' + o[3] + '<b>' + o[1] + '</b><span>' + o[2] + '</span></button>' }).join('') + '</div>'
           else {
             if (a.ownmode === 'text') h += '<div class="form wide"><label>Your text<textarea rows="9" data-f="owntext" placeholder="Paste the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>'
             if (a.ownmode === 'link') h += '<div class="form wide"><label>Link to your text<input data-f="ownlink" inputmode="url" value="' + esc(a.ownlink) + '" placeholder="https://docs.google.com/document/..." autocomplete="off" /></label></div><p class="qsub" style="margin-top:12px">Make sure anyone with the link can view it.</p>'
@@ -429,6 +435,10 @@ const data = {
   .qhelp { font: inherit; font-size: 1.05rem; background: none; border: none; padding: 8px 12px; color: var(--text); cursor: pointer; text-decoration: none; }
   .qhelp:hover { color: var(--accent); }
   .qhelp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qopt.qown { align-items: center; text-align: center; border: 1.5px dashed var(--muted); padding: 24px 16px; gap: 2px; }
+  .qopt.qown .qico { margin-bottom: 10px; color: var(--muted); }
+  .qopt.qown:hover { border-color: var(--ink); }
+  .qopt.qown:hover .qico { color: var(--ink); }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }
