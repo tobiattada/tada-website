@@ -36,6 +36,18 @@ export const POST: APIRoute = async ({ request }) => {
     })
     .filter((l) => l.length > 2)
 
+  // Their own text, pasted and/or attached as a file (Word, text, rich text; sent as base64 and capped at about 4 MB).
+  const ownText = text(body.ownText, 20000)
+  const attachments: { filename: string; content: string }[] = []
+  const file = body.file as Record<string, unknown> | undefined
+  if (file && typeof file === 'object') {
+    const filename = text(file.name, 120).replace(/[^\w.\- ()]/g, '_')
+    const content = text(file.data, 6_000_000)
+    if (!/\.(docx?|txt|rtf|odt)$/i.test(filename)) return json({ error: 'Attach a Word, text or rich text file (no PDFs).' }, 400)
+    if (!/^[A-Za-z0-9+/=]+$/.test(content) || content.length < 4) return json({ error: 'That file could not be read. Try attaching it again.' }, 400)
+    attachments.push({ filename, content })
+  }
+
   const message = [
     'KETUBAH QUESTIONNAIRE',
     '',
@@ -45,6 +57,8 @@ export const POST: APIRoute = async ({ request }) => {
     `Venue and city: ${text(body.venue, 200) || 'Not given'}`,
     '',
     text(body.notes) ? `Notes:\n${text(body.notes)}` : '',
+    ownText ? `\nTheir own text:\n${ownText}` : '',
+    attachments.length ? `\nAttached file: ${attachments[0].filename}` : '',
   ]
     .join('\n')
     .trim()
@@ -58,6 +72,7 @@ export const POST: APIRoute = async ({ request }) => {
       weddingDate: text(body.weddingDate, 10),
       ketubah: text(body.text, 120),
       message,
+      attachments,
     })
     return json({ ok: true })
   } catch (err) {

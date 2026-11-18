@@ -173,14 +173,16 @@ export function emailIsSetUp() {
   return Boolean(env('RESEND_API_KEY') && env('ORDER_FROM_EMAIL'))
 }
 
-async function sendEmail(to: string, subject: string, html: string, replyTo?: string) {
+export type EmailAttachment = { filename: string; content: string }
+
+async function sendEmail(to: string, subject: string, html: string, replyTo?: string, attachments?: EmailAttachment[]) {
   const key = env('RESEND_API_KEY')
   const from = env('ORDER_FROM_EMAIL')
   if (!key || !from) throw new Error('Email is not set up (RESEND_API_KEY or ORDER_FROM_EMAIL missing).')
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], reply_to: replyTo || undefined, subject, html }),
+    body: JSON.stringify({ from, to: [to], reply_to: replyTo || undefined, subject, html, attachments: attachments?.length ? attachments : undefined }),
   })
   if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { message?: string })?.message || 'Resend rejected the email.')
 }
@@ -197,9 +199,9 @@ export async function emailOrder(o: OrderMailInput & Record<string, unknown>) {
   return { ok: true, emailErrors: failures }
 }
 
-export async function emailQuote(q: Record<string, string>) {
+export async function emailQuote(q: Record<string, string> & { attachments?: unknown }) {
   const { toTobi, toSender } = buildQuoteEmails(q, q.siteUrl)
-  await sendEmail(notifyEmail(), `Custom quote request — ${q.name}`, toTobi, q.email)
+  await sendEmail(notifyEmail(), `Custom quote request — ${q.name}`, toTobi, q.email, Array.isArray(q.attachments) ? (q.attachments as EmailAttachment[]) : undefined)
   await sendEmail(q.email, 'We got your quote request', toSender, notifyEmail()).catch(() => {})
   return { ok: true }
 }

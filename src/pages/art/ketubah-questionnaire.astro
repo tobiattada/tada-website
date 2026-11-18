@@ -45,7 +45,7 @@ const data = {
     (function () {
       var D = JSON.parse(document.getElementById('q-data').textContent)
       var KEY = 'tada-ketubah-questionnaire-v2'
-      var S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false }
+      var S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false, file: null }
       var root = document.getElementById('q-body')
       var barEl = document.getElementById('q-bar')
       var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -84,6 +84,7 @@ const data = {
       function fixed() { var t = trad(); return t === 'orthodox' || t === 'chabad' || t === 'sephardic' }
       function steps() {
         if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
+        if (S.a.start === 'own') return ['start', 'owntext', 'info', 'review']
         var s = ['start', 'officiant']
         if (rabbi()) s.push('tradition')
         if (!fixed()) s.push('background')
@@ -102,6 +103,7 @@ const data = {
         var a = S.a, c = cur()
         if (c === 'start') return !!a.start
         if (c === 'text') return !!a.text
+        if (c === 'owntext') return !!((a.owntext || '').trim() || S.file)
         if (c === 'info') return !!(a.n1 && a.n2 && /^\S+@\S+\.\S+$/.test(a.email || ''))
         if (c === 'review') return true
         return a[c] != null
@@ -158,6 +160,7 @@ const data = {
         }, 170)
       }
       var EYE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+      var UPLOAD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>'
       function card(t) {
         return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag c-' + esc(t.category) + '">' + esc(tagText(t)) + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
       }
@@ -174,6 +177,11 @@ const data = {
             if (!HELP[c] || c === 'start') return
             rows.push({ step: c, question: opts(c).q, answer: label(c, a[c]) })
           })
+        } else if (a.start === 'own') {
+          rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
+          var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
+          rows.push({ step: 'owntext', question: 'Their text', answer: [words ? words + ' words pasted' : '', S.file ? 'File: ' + S.file.name : ''].filter(Boolean).join(', ') })
+          return rows
         } else rows.push({ step: 'start', question: 'How they started', answer: 'Browsed the texts directly' })
         rows.push({ step: 'text', question: 'Chosen text', answer: a.text })
         return rows
@@ -182,7 +190,7 @@ const data = {
       function view() {
         var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
-        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['help', 'Help me choose a text', 'Answer a few quick questions and we will suggest the best fit.'], ['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.']], 'start')
+        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['help', 'Help me choose a text', 'Answer a few quick questions and we will suggest the best fit.'], ['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.'], ['own', 'I have my own text', 'Paste or upload the wording you want and send it to us.']], 'start')
         else if (HELP[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
@@ -195,6 +203,10 @@ const data = {
           if (browse) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
           h += '<div class="qopts">' + list.map(card).join('') + '</div><div class="qextras">' + extraCards() + '</div>'
           if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
+        }
+        if (c === 'owntext') {
+          h += '<h2>Send us your text</h2><p class="qsub">Paste the wording below, or attach a file. Word documents and Google Docs saved as Word work best (no PDFs). We will go over it with you before anything is designed.</p><div class="form"><label>Paste your text<textarea rows="8" data-f="owntext" placeholder="Type or paste the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>' +
+            '<div class="qfile"><input type="file" id="ownfile" accept=".doc,.docx,.txt,.rtf,.odt" hidden /><label for="ownfile" class="qread">' + UPLOAD + ' ' + (S.file ? 'Choose a different file' : 'Attach a file') + '</label>' + (S.file ? '<span>' + esc(S.file.name) + ' <button type="button" class="qlink" id="rmfile">Remove</button></span>' : (a.ownfile ? '<span>Please attach ' + esc(a.ownfile) + ' again.</span>' : '')) + '</div>'
         }
         if (c === 'info') {
           h += '<h2>Tell us about you both</h2><p class="qsub">These names go on your ketubah, so spell them as you want them to appear.</p><div class="form"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />' +
@@ -220,7 +232,7 @@ const data = {
         root.querySelectorAll('.qopt, .qpick').forEach(function (b) {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
-            if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false }
+            if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false; S.file = null }
             else if (k !== 'text') delete S.a.text
             S.a[k] = v; S.msg = ''; persist(); draw()
             // A choice on a question moves straight to the next screen; picking a text keeps Continue.
@@ -238,16 +250,31 @@ const data = {
         root.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); var to = +x.dataset.go; go(function () { S.i = to; persist() }, to < S.i ? 'prev' : 'next') } })
         var all = document.getElementById('all'); if (all) all.onclick = function () { S.all = true; draw() }
         var back = document.getElementById('back'); if (back) back.onclick = function () { go(function () { S.i--; S.msg = ''; S.all = false; persist() }, 'prev'); toTop() }
+        var pickFile = document.getElementById('ownfile')
+        if (pickFile) pickFile.onchange = function () {
+          var f = pickFile.files && pickFile.files[0]
+          if (!f) return
+          if (!/\.(docx?|txt|rtf|odt)$/i.test(f.name)) { S.msg = 'Attach a Word, text or rich text file (no PDFs).'; draw(); return }
+          if (f.size > 4 * 1024 * 1024) { S.msg = 'That file is over 4 MB. Please send a smaller one or paste the text.'; draw(); return }
+          var fr = new FileReader()
+          fr.onload = function () { S.file = { name: f.name, data: String(fr.result).split(',')[1] || '' }; S.a.ownfile = f.name; S.msg = ''; persist(); draw() }
+          fr.onerror = function () { S.msg = 'That file could not be read. Try again.'; draw() }
+          fr.readAsDataURL(f)
+        }
+        var rm = document.getElementById('rmfile'); if (rm) rm.onclick = function () { S.file = null; delete S.a.ownfile; persist(); draw() }
         var reset = document.getElementById('reset')
         if (reset) reset.onclick = function () {
-          go(function () { S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false }; try { localStorage.removeItem(KEY) } catch (e) {} }, 'prev')
+          go(function () { S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false, file: null }; try { localStorage.removeItem(KEY) } catch (e) {} }, 'prev')
         }
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
         var next = document.getElementById('next')
         if (next) next.onclick = function () {
           if (!canNext()) { S.msg = cur() === 'info' ? 'Add both names and a valid email to continue.' : 'Choose an option to continue.'; draw(); return }
           S.msg = ''
-          if (cur() === 'review') return send()
+          if (cur() === 'review') {
+            if (S.a.start === 'own' && S.a.ownfile && !S.file) { S.msg = 'Please attach your file again, or paste the text.'; S.i = steps().indexOf('owntext'); draw(); return }
+            return send()
+          }
           go(function () { S.i++; S.all = false; persist() }, 'next'); toTop()
         }
       }
@@ -273,7 +300,7 @@ const data = {
         try {
           var res = await fetch('/api/questionnaire', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.text, answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }),
+            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.start === 'own' ? 'Own text' : a.text, ownText: a.owntext || '', file: S.file, answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }),
           })
           var out = await res.json().catch(function () { return {} })
           ok = res.ok
@@ -367,6 +394,7 @@ const data = {
   @media (max-width: 420px) { .qopts.six { grid-template-columns: minmax(0, 1fr); } }
   .qopts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 420px) { .qopts.four { grid-template-columns: minmax(0, 1fr); } }
+  .qfile { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: .92rem; color: var(--muted); }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   @media (max-width: 520px) { .qsum > div { flex-direction: column; gap: 2px; } .qsum > div > span:last-child { text-align: left; } }
