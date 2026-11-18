@@ -481,10 +481,11 @@ const data = {
   @media (max-width: 640px) { .qparents { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .qparents > label:first-child { grid-column: 1 / -1; } .qparents .qm { grid-column: auto; } }
   .q .form { gap: 10px; }
   .q .form label { gap: 4px; }
-  .q .form input, .q .form textarea, .q .form select { padding: 9px 12px; }
-  .q .form input[type="date"], .q .form input[type="time"] { min-height: 40px; }
+  .q .form textarea { padding: 9px 12px; }
+  .q .form input, .q .form select { height: 42px; padding: 0 12px; box-sizing: border-box; line-height: 1.2; }
+  .q .form input[type="date"], .q .form input[type="time"] { min-height: 42px; }
   .qtoggle { justify-self: start; padding: 0; font-size: .9rem; }
-  .q .form select { font: 16px var(--font); padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); width: 100%; box-sizing: border-box; }
+  .q .form select { font: 16px var(--font); padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); width: 100%; box-sizing: border-box; }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }
