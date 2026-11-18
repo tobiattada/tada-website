@@ -78,6 +78,7 @@ const data = {
       function steps() {
         if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
         if (S.a.start === 'own') return ['start', 'owntext', 'info', 'review']
+        if (S.a.type === 'trad') return ['start', 'type', 'lang', 'text', 'info', 'review']
         return ['start', 'type', 'lang', 'resonate', 'text', 'info', 'review']
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
@@ -178,7 +179,7 @@ const data = {
         if (a.start === 'help') {
           rows.push({ step: 'type', question: Q.type.q, answer: label('type', a.type) })
           rows.push({ step: 'lang', question: opts('lang').q, answer: label('lang', a.lang) })
-          rows.push({ step: 'resonate', question: 'What resonates', answer: picked().map(function (k) { return (RES[a.type].filter(function (r) { return r[0] === k })[0] || [])[1] }).join('; ') || 'Nothing selected' })
+          if (a.type !== 'trad') rows.push({ step: 'resonate', question: 'What resonates', answer: picked().map(function (k) { return (RES[a.type].filter(function (r) { return r[0] === k })[0] || [])[1] }).join('; ') || 'Nothing selected' })
         } else if (a.start === 'own') {
           rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
           var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
