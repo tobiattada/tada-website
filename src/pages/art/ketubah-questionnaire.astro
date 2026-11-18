@@ -171,7 +171,7 @@ const data = {
           '<label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
       }
       function card(t) {
-        return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag c-' + esc(t.category) + '">' + esc(tagText(t)) + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
+        return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
       }
       function answerRows() {
         var a = S.a, rows = []
