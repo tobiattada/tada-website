@@ -109,7 +109,8 @@ const data = {
         if (a.ownmode === 'file') return !!S.file
         return false
       }
-      function infoOk() { var a = S.a; return !!(a.n1 && (a.start === 'own' || a.n2) && /^\S+@\S+\.\S+$/.test(a.email || '')) }
+      function emailOk() { return /^\S+@\S+\.\S+$/.test(S.a.email || '') }
+      function infoOk() { var a = S.a; return !!(a.n1 && (a.start === 'own' || a.n2)) }
       function canNext() {
         var a = S.a, c = cur()
         if (c === 'start') return !!a.start
@@ -117,7 +118,8 @@ const data = {
         if (c === 'owntext') return ownReady()
         if (c === 'signers') return !!a.signers && (a.signers !== 'other' || !!(a.signersOther || '').trim())
         if (c === 'info') return infoOk()
-        if (c === 'review' || c === 'tell') return true
+        if (c === 'review') return emailOk() && infoOk()
+        if (c === 'tell') return true
         return a[c] != null
       }
 
@@ -188,8 +190,7 @@ const data = {
         return '<div class="form"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />' +
           partnerBlock(1, 'Partner one') + partnerBlock(2, 'Partner two') +
           '<div class="row3"><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label><label>Ceremony time<input type="time" data-f="time" value="' + esc(a.time) + '" /></label><label>City and State<input data-f="venue" value="' + esc(a.venue) + '" autocomplete="off" /></label></div>' +
-          '<label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label>' +
-          '<label>Anything else we should know?<textarea rows="2" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
+          '</div>'
       }
       function parentLine(n) {
         var a = S.a, k = 'p' + n
@@ -253,21 +254,21 @@ const data = {
             h += '<p style="text-align:center;margin-top:18px"><button type="button" class="qlink" id="ownback">Choose a different way</button></p>'
           }
         }
-        if (c === 'info' && a.start === 'own') h += '<h2>Your details</h2><p class="qsub">So we know who to reply to.</p><div class="form wide"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" /><div class="row2"><label>Your name<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="name" placeholder="Full name" /></label><label>Email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div><label>Comments<textarea rows="5" data-f="notes" placeholder="Anything we should know about your text, your wedding or your ceremony">' + esc(a.notes) + '</textarea></label></div>'
+        if (c === 'info' && a.start === 'own') h += '<h2>Your details</h2><p class="qsub">So we know who to reply to.</p><div class="form wide"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" /><label>Your name<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="name" placeholder="Full name" /></label></div>'
         else if (c === 'info') h += '<h2>Fill in your Details</h2><p class="qsub">These details go directly into your ketubah. If Hebrew is written in transliteration, I will confirm spelling in final draft.</p>' + infoFields()
         if (c === 'review') {
           var s = steps()
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }
           var rows = answerRows().filter(function (r) { return r.question !== 'How they started' }).map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
-          if (a.start === 'own') rows.push(['Name', a.n1, infoStep()], ['Contact', a.email, infoStep()], ['Comments', a.notes || 'None', infoStep()])
+          if (a.start === 'own') rows.push(['Name', a.n1, infoStep()])
           else {
             rows.push(['Partner one', a.n1 + (a.n1he ? ' (' + a.n1he + ')' : ''), infoStep()])
             if (parentLine(1)) rows.push(['Partner one parents', parentLine(1), infoStep()])
             rows.push(['Partner two', a.n2 + (a.n2he ? ' (' + a.n2he + ')' : ''), infoStep()])
             if (parentLine(2)) rows.push(['Partner two parents', parentLine(2), infoStep()])
-            rows.push(['Date', a.date || 'Not given', infoStep()], ['Ceremony time', a.time || 'Not given', infoStep()], ['City and State', a.venue || 'Not given', infoStep()], ['Contact', a.email, infoStep()])
+            rows.push(['Date', a.date || 'Not given', infoStep()], ['Ceremony time', a.time || 'Not given', infoStep()], ['City and State', a.venue || 'Not given', infoStep()])
           }
-          h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
+          h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>' + '<div class="form wide" style="margin-top:22px"><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label><label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
         }
         var last = c === 'review'
         h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button><button type="button" class="qlink" id="reset">Start over</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (AUTO[c] && S.a[c] == null ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
@@ -328,7 +329,7 @@ const data = {
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
         var next = document.getElementById('next')
         if (next) next.onclick = function () {
-          if (!canNext()) { S.msg = cur() === 'info' ? 'Add both names and a valid email to continue.' : 'Choose an option to continue.'; draw(); return }
+          if (!canNext()) { S.msg = cur() === 'info' ? (S.a.start === 'own' ? 'Add your name to continue.' : 'Add both names to continue.') : cur() === 'review' ? 'Add a valid email address to send.' : 'Choose an option to continue.'; draw(); return }
           S.msg = ''
           if (cur() === 'review') {
             if (S.a.start === 'own' && S.a.ownfile && !S.file) { S.msg = 'Please attach your file again, or paste the text.'; S.i = steps().indexOf('owntext'); draw(); return }
