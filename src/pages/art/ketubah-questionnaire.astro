@@ -15,7 +15,6 @@ const data = {
       description: t.description,
       fullText: t.fullText,
       category: t.category,
-      inclusive: t.inclusive,
       languages: [...t.languages],
       tones: [...t.tones],
     })),
@@ -69,8 +68,6 @@ const data = {
         tradition: { q: 'Which tradition does your rabbi follow?', sub: '', o: [
           ['orthodox', 'Orthodox', 'The classic Aramaic text'], ['conservative', 'Conservative', 'Includes the Lieberman clause'], ['reform', 'Reform', 'Hebrew and English, usually mutual'],
           ['sephardic', 'Sephardic or Mizrahi', 'Community customs vary'], ['chabad', 'Chabad', 'Aramaic text accepted by Chabad'], ['unsure', 'I am not sure', 'You can check with your rabbi and still continue']] },
-        couple: { q: 'Who is the ketubah for?', sub: 'So the wording fits you both.', o: [
-          ['wm', 'A woman and a man', ''], ['ww', 'Two women', ''], ['mm', 'Two men', ''], ['nb', 'One or both partners are non-binary', '']] },
         background: { q: 'How would you describe your backgrounds?', sub: '', o: [
           ['jewish', 'Both Jewish', ''], ['inter', 'One of us is not Jewish', 'An interfaith couple'], ['secular', 'Jewish by culture, not religion', 'Secular or humanist'], ['spiritual', 'Spiritual, not religious', '']] },
         mutual: { q: 'Should the promises be mutual?', sub: '', o: [
@@ -80,7 +77,7 @@ const data = {
         special: { q: 'Is there anything special?', sub: '', o: [
           ['anniv', 'This is an anniversary or vow renewal', ''], ['own', 'We already have a text to send you', ''], ['none', 'Neither', '']] },
       }
-      var HELP = { start: 1, officiant: 1, tradition: 1, couple: 1, background: 1, mutual: 1, tone: 1, lang: 1, special: 1 }
+      var HELP = { start: 1, officiant: 1, tradition: 1, background: 1, mutual: 1, tone: 1, lang: 1, special: 1 }
 
       function rabbi() { return S.a.officiant === 'req' || S.a.officiant === 'rabbi' }
       function trad() { return rabbi() && S.a.tradition && S.a.tradition !== 'unsure' ? S.a.tradition : '' }
@@ -89,7 +86,7 @@ const data = {
         if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
         var s = ['start', 'officiant']
         if (rabbi()) s.push('tradition')
-        if (!fixed()) s.push('couple', 'background')
+        if (!fixed()) s.push('background')
         if (!fixed() && trad() !== 'conservative') s.push('mutual', 'tone')
         s.push('lang', 'special', 'text', 'info', 'review')
         return s
@@ -120,7 +117,6 @@ const data = {
         if (tr === 'orthodox' || tr === 'chabad' || tr === 'sephardic') keep(function (t) { return t.category === 'orthodox' })
         else if (tr === 'conservative') keep(function (t) { return t.category === 'conservative' })
         else if (tr === 'reform') keep(function (t) { return t.category === 'reform' || t.category === 'egalitarian' })
-        if (a.couple && a.couple !== 'wm' && !fixed() && tr !== 'conservative') keep(function (t) { return t.inclusive })
         if (a.lang) keep(function (t) { return !t.languages.length || t.languages.indexOf(a.lang) !== -1 })
         function score(t) {
           var n = 0, c = t.category

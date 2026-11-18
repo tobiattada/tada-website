@@ -11,7 +11,6 @@ texts:
     description: The classic Aramaic text, fully traditional.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: orthodox
-    inclusive: false
     languages:
       - aramaic
       - aramaic-en
@@ -20,7 +19,6 @@ texts:
     description: Includes the Lieberman clause.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: conservative
-    inclusive: false
     languages:
       - aramaic-en
     tones: []
@@ -31,7 +29,6 @@ texts:
 
       Sample paragraph. Replace this with the complete wording in the admin.
     category: egalitarian
-    inclusive: true
     languages:
       - he-en
       - en
@@ -41,7 +38,6 @@ texts:
     description: Names both heritages with respect.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: interfaith
-    inclusive: true
     languages:
       - he-en
       - en
@@ -51,7 +47,6 @@ texts:
     description: Poetic and personal.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: secular
-    inclusive: true
     languages:
       - he-en
       - en
@@ -61,7 +56,6 @@ texts:
     description: Plain words, sincere promises.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: reform
-    inclusive: false
     languages:
       - he-en
     tones:

@@ -725,7 +725,6 @@ export default config({
               ],
               defaultValue: 'egalitarian',
             }),
-            inclusive: fields.checkbox({ label: 'Works for same-sex and non-binary couples', defaultValue: false }),
             languages: fields.multiselect({
               label: 'Languages available',
               options: [
@@ -746,7 +745,7 @@ export default config({
           }),
           {
             label: 'Texts to choose from (drag to reorder)',
-            description: 'The questionnaire matches people to these texts using the category, languages, tone and the same-sex and non-binary setting.',
+            description: 'The questionnaire matches people to these texts using the category, languages and tone.',
             itemLabel: (p) => p.fields.name.value || 'Text',
           },
         ),
