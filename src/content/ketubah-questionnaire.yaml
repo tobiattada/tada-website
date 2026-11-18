@@ -1,4 +1,8 @@
 heading: Your Ketubah Text
+intro: >-
+  Choosing your ketubah is a wonderful opportunity to define yourselves as a
+  couple. Pick from a variety of options below, or upload your own. As you go
+  through this process, your rabbi or officiant should help you 
 thankYou: >-
   Thank you. Your answers are with Tobi, and a copy is on its way to your inbox.
   Expect a reply within a couple of days.
@@ -7,8 +11,7 @@ texts:
     description: The classic Aramaic text, fully traditional.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: orthodox
-    tags:
-      - classic-aramaic-wording
+    tags: []
     languages:
       - aramaic
       - aramaic-en
@@ -16,12 +19,10 @@ texts:
     description: Includes the Lieberman clause.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: conservative
-    tags:
-      - includes-the-lieberman-clause
-      - classic-aramaic-wording
+    tags: []
     languages:
       - aramaic-en
-  - name: Egalitarian covenant
+  - name: Egalitarian
     description: Mutual promises, equal voices.
     fullText: >-
       I am my beloved's and my beloved is mine.
@@ -42,9 +43,7 @@ texts:
 
       (דוגמה. יש להחליף בנוסח המלא בממשק הניהול.)
     category: egalitarian
-    tags:
-      - equal-mutual-promises
-      - plain-and-direct
+    tags: []
     languages:
       - aramaic
       - aramaic-en
