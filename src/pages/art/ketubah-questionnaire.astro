@@ -92,7 +92,7 @@ const data = {
 
       function steps() {
         if (S.a.start === 'browse') return ['start', 'text', 'signers', 'info', 'review']
-        if (S.a.start === 'own') return ['start', 'owntext', 'info', 'review']
+        if (S.a.start === 'own') return ['start', 'owntext', 'signers', 'info', 'review']
         return ['start', 'type', 'lang'].concat(groupTags().length ? ['tell'] : [], ['text', 'signers', 'info', 'review'])
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
@@ -212,6 +212,7 @@ const data = {
           rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
           var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
           rows.push({ step: 'owntext', question: 'Their text', answer: a.ownmode === 'text' ? words + ' words pasted' : a.ownmode === 'link' ? 'Link: ' + (a.ownlink || '') : a.ownmode === 'file' && S.file ? 'File: ' + S.file.name : '' })
+          rows.push({ step: 'signers', question: Q.signers.q, answer: a.signers === 'other' ? 'Other: ' + (a.signersOther || '') : label('signers', a.signers) })
           return rows
         } else rows.push({ step: 'start', question: 'How they started', answer: 'Browsed the texts directly' })
         rows.push({ step: 'text', question: 'Chosen text', answer: a.text })
