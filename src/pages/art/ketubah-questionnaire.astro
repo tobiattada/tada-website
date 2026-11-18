@@ -32,7 +32,6 @@ const data = {
     <div class="q"><div id="q-bar"></div><div id="q-body" aria-live="polite"></div></div>
     <dialog id="q-dialog" class="qdialog" aria-labelledby="q-dialog-title">
       <button type="button" class="qclose" aria-label="Close">&times;</button>
-      <i class="qtag" id="q-dialog-tag"></i>
       <h2 id="q-dialog-title"></h2>
       <div class="qlangs" id="q-dialog-langs" role="group" aria-label="Language"></div>
       <div class="qtext" id="q-dialog-body"></div>
@@ -300,7 +299,6 @@ const data = {
         var t = D.texts.filter(function (x) { return x.name === name })[0]
         if (!t) return
         document.getElementById('q-dialog-title').textContent = t.name
-        var tg = document.getElementById('q-dialog-tag'); tg.textContent = tagText(t); tg.className = 'qtag c-' + t.category
         popView = 'both'
         renderPopup(t)
         var pick = document.getElementById('q-dialog-pick')
