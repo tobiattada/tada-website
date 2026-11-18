@@ -162,7 +162,7 @@ const data = {
         return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag c-' + esc(t.category) + '">' + esc(tagText(t)) + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
       }
       function extraCards() {
-        return [['I will send my own text', 'Share your own wording and we will lay it out.'], ['I would like help deciding', 'Send your answers and we will choose together.']].map(function (x) {
+        return [['I will send my own text', 'Share your own wording and we will lay it out.']].map(function (x) {
           return '<div class="qcard' + (S.a.text === x[0] ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(x[0]) + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></button></div>'
         }).join('')
       }
