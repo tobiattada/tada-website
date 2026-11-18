@@ -207,7 +207,7 @@ const data = {
       function view() {
         var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
-        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.'], ['own', 'I have my own text', 'Paste or upload the wording you want and send it to us.']], 'start') + '<p class="qhelpwrap"><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></p>'
+        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through option in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<p class="qhelpwrap"><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></p>'
         else if (HELP[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
