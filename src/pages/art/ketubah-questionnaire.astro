@@ -73,7 +73,7 @@ const data = {
       var LANGS = { aramaic: ['aramaic', 'Aramaic only', ''], 'aramaic-en': ['aramaic-en', 'Aramaic with an English translation', ''], he: ['he', 'Hebrew', ''], en: ['en', 'English', ''], 'he-en': ['he-en', 'Hebrew and English', ''] }
       var Q = {
         signers: { q: 'Who will be signing your ketubah?', sub: '', o: [
-          ['w2', '2 Witnesses', ''], ['wbg', '2 Witnesses, Bride, and Groom', ''], ['wbgr', '2 Witnesses, Bride, Groom, and Rabbi', ''], ['wbgo', '2 Witnesses, Bride, Groom, and Officiant', ''], ['other', 'Other', 'Tell us who will sign']] },
+          ['w2', '2 Witnesses', ''], ['wbg', '2 Witnesses, Bride, and Groom', ''], ['wbgr', '2 Witnesses, Bride, Groom, and Rabbi', ''], ['wbgo', '2 Witnesses, Bride, Groom, and Officiant', ''], ['other', 'Other', '']] },
         type: { q: 'What kind of text are you looking for?', sub: '', o: [
           ['trad', 'Traditional', 'Rooted in rabbinic tradition, with wording your rabbi or officiant will recognize.'],
           ['modern', 'Modern', 'Contemporary wording written around your relationship and your values.'],
@@ -140,7 +140,7 @@ const data = {
       }
 
       function optBtns(list, key) {
-        return '<div class="qopts' + (list.length === 4 ? ' four' : list.length === 6 ? ' six' : '') + '">' + list.map(function (o) {
+        return '<div class="qopts' + (key === 'signers' ? ' stack' : list.length === 4 ? ' four' : list.length === 6 ? ' six' : '') + '">' + list.map(function (o) {
           return '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'
         }).join('') + '</div>'
       }
@@ -458,6 +458,10 @@ const data = {
   #q-body.qin-prev { animation: qin-prev .3s ease-out; }
   @keyframes qin-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
   @keyframes qin-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  .qopts.stack { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .qopts.stack .qopt { align-items: flex-start; text-align: left; padding: 11px 18px; }
+  .qopts.stack .qopt.sel { padding: 10px 17px; }
+  .qopts.stack .qopt b { margin: 0; font-size: 1.1rem; }
   .qopts.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 760px) { .qopts.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 420px) { .qopts.six { grid-template-columns: minmax(0, 1fr); } }
