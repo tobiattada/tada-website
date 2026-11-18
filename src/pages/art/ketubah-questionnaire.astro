@@ -2,7 +2,11 @@
 import Base from '../../layouts/Base.astro'
 import { reader } from '../../lib/content'
 
-const [q, cats] = await Promise.all([reader.singletons.ketubahQuestionnaire.read(), reader.collections.textCategories.all()])
+const [q, cats, tagList] = await Promise.all([
+  reader.singletons.ketubahQuestionnaire.read(),
+  reader.collections.textCategories.all(),
+  reader.collections.textTags.all(),
+])
 
 const data = {
   heading: q?.heading || 'Your Ketubah Text',
@@ -11,6 +15,7 @@ const data = {
   categories: cats
     .map(({ slug, entry }) => ({ slug, name: entry.name as unknown as string, group: entry.group }))
     .sort((a, b) => a.name.localeCompare(b.name)),
+  tags: tagList.map(({ slug, entry }) => ({ slug, name: entry.name as unknown as string })).sort((a, b) => a.name.localeCompare(b.name)),
   texts: (q?.texts ?? [])
     .filter((t) => t.name)
     .map((t) => ({
@@ -19,6 +24,7 @@ const data = {
       fullText: t.fullText,
       hebrewText: t.hebrewText,
       category: t.category,
+      tags: t.tags.filter((x): x is string => Boolean(x)),
       languages: [...t.languages],
     })),
 }
@@ -72,11 +78,20 @@ const data = {
           ['inclusive', 'Interfaith / Inclusive', 'Welcoming wording for interfaith couples, same-sex couples and anyone who wants inclusive language.']] },
       }
       var AUTO = { start: 1, type: 1, lang: 1 }
+      var TAGNAME = {}
+      D.tags.forEach(function (t) { TAGNAME[t.slug] = t.name })
+      // The "Tell me more" checkboxes: every tag used by a text in the chosen group.
+      function groupTags() {
+        var seen = {}, out = []
+        D.texts.forEach(function (t) { if (GROUP[t.category] === S.a.type) t.tags.forEach(function (g) { if (TAGNAME[g] && !seen[g]) { seen[g] = 1; out.push(g) } }) })
+        return out.sort(function (x, y) { return TAGNAME[x].localeCompare(TAGNAME[y]) })
+      }
+      function pickedTags() { var all = groupTags(); return (S.a.tags || []).filter(function (g) { return all.indexOf(g) !== -1 }) }
 
       function steps() {
         if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
         if (S.a.start === 'own') return ['start', 'owntext', 'info', 'review']
-        return ['start', 'type', 'lang', 'text', 'info', 'review']
+        return ['start', 'type', 'lang'].concat(groupTags().length ? ['tell'] : [], ['text', 'info', 'review'])
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
       function opts(c) {
@@ -99,7 +114,7 @@ const data = {
         if (c === 'text') return !!a.text
         if (c === 'owntext') return ownReady()
         if (c === 'info') return infoOk()
-        if (c === 'review') return true
+        if (c === 'review' || c === 'tell') return true
         return a[c] != null
       }
 
@@ -115,6 +130,9 @@ const data = {
           if (a.lang === 'he' || a.lang === 'en') return t.languages.indexOf(a.lang) !== -1 || t.languages.indexOf('he-en') !== -1
           return t.languages.indexOf(a.lang) !== -1
         })
+        var chosen = pickedTags()
+        function score(t) { return t.tags.filter(function (g) { return chosen.indexOf(g) !== -1 }).length }
+        list.sort(function (x, y) { return score(y) - score(x) })
         return { list: list, relaxed: relaxed }
       }
 
@@ -165,6 +183,7 @@ const data = {
         if (a.start === 'help') {
           rows.push({ step: 'type', question: Q.type.q, answer: label('type', a.type) })
           rows.push({ step: 'lang', question: opts('lang').q, answer: label('lang', a.lang) })
+          if (groupTags().length) rows.push({ step: 'tell', question: 'Tell me more: what resonates', answer: pickedTags().map(function (g) { return TAGNAME[g] }).join('; ') || 'Nothing selected' })
         } else if (a.start === 'own') {
           rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
           var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
@@ -182,6 +201,13 @@ const data = {
         else if (AUTO[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c) + (c === 'lang' ? '<p class="qfine">For an alternative language or third translation, please contact me directly.</p>' : '')
+        }
+        if (c === 'tell') {
+          var on = pickedTags()
+          h += '<h2>Tell me more</h2><p class="qsub">Select any options that resonate with you. We will show the closest matches first.</p><div class="qopts">' + groupTags().map(function (g) {
+            var sel = on.indexOf(g) !== -1
+            return '<button type="button" class="qopt qchk' + (sel ? ' sel' : '') + '" data-chk="' + esc(g) + '" role="checkbox" aria-checked="' + sel + '"><span class="qbox" aria-hidden="true"></span><b>' + esc(TAGNAME[g]) + '</b></button>'
+          }).join('') + '</div>'
         }
         if (c === 'text') {
           var m = matches(), browse = a.start === 'browse' || S.all, list = m.list
@@ -224,13 +250,20 @@ const data = {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false; S.file = null }
             else if (k !== 'text') delete S.a.text
-            if (k === 'type' && S.a.type !== v) delete S.a.lang
+            if (k === 'type' && S.a.type !== v) { delete S.a.lang; delete S.a.tags }
             S.a[k] = v; S.msg = ''; persist(); draw()
             // A choice on a question moves straight to the next screen; picking a text keeps Continue.
             if (AUTO[k]) {
               var from = S.i
               setTimeout(function () { if (S.i === from && !S.sent) { go(function () { S.i++; S.all = false; persist() }, 'next'); toTop() } }, 260)
             }
+          }
+        })
+        root.querySelectorAll('.qchk').forEach(function (b) {
+          b.onclick = function () {
+            var k = b.dataset.chk, on = pickedTags()
+            S.a.tags = on.indexOf(k) === -1 ? on.concat(k) : on.filter(function (x) { return x !== k })
+            delete S.a.text; persist(); draw()
           }
         })
         root.querySelectorAll('.qread').forEach(function (b) { b.onclick = function () { openText(b.dataset.read) } })
@@ -412,6 +445,10 @@ const data = {
   .qopt.qown .qico { margin-bottom: 10px; color: var(--muted); }
   .qopt.qown:hover { border-color: var(--ink); }
   .qopt.qown:hover .qico { color: var(--ink); }
+  .qopt.qchk { flex-direction: row; align-items: center; gap: 14px; }
+  .qopt.qchk b { margin: 0; font-weight: 500; font-size: 1rem; }
+  .qbox { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 6px; }
+  .qopt.qchk.sel .qbox { background: var(--ink); border-color: var(--ink); }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }

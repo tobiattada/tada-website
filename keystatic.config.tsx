@@ -126,7 +126,7 @@ export default config({
     },
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage', 'services', 'designFaq'],
-      Art: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq', 'ketubahQuestionnaire', 'textCategories'],
+      Art: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq', 'ketubahQuestionnaire', 'textCategories', 'textTags'],
       Pages: ['splitPage', 'about', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
@@ -170,6 +170,21 @@ export default config({
             { label: 'Only under Explore all', value: 'browse' },
           ],
           defaultValue: 'modern',
+        }),
+      },
+    }),
+    textTags: collection({
+      label: 'Art: Text tags',
+      slugField: 'name',
+      path: 'src/content/text-tags/*',
+      format: { data: 'yaml' },
+      columns: ['name'],
+      schema: {
+        name: fields.slug({
+          name: {
+            label: 'Tag',
+            description: 'Shown as a checkbox on the "Tell me more" screen when a text in that group has this tag. For example Equal, mutual promises or Poetic and lyrical.',
+          },
         }),
       },
     }),
@@ -738,6 +753,11 @@ export default config({
             fullText: fields.text({ label: 'Full text, English', description: 'The complete English wording. Opens in a pop-up when someone clicks Read text. Blank lines start a new paragraph.', multiline: true }),
             hebrewText: fields.text({ label: 'Full text, Hebrew (or Aramaic)', description: 'The Hebrew or Aramaic wording. Use the same number of paragraphs as the English so the two line up side by side in the pop-up.', multiline: true }),
             category: fields.relationship({ label: 'Category', description: 'Add or rename categories in Art: Text categories.', collection: 'textCategories' }),
+            tags: fields.array(fields.relationship({ label: 'Tag', collection: 'textTags' }), {
+              label: 'Tags',
+              description: 'Add as many as fit. Create and rename tags in Art: Text tags.',
+              itemLabel: (p) => p.value || 'Choose a tag',
+            }),
             languages: fields.multiselect({
               label: 'Languages available',
               options: [

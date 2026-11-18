@@ -4,13 +4,15 @@ intro: >-
   can read the options yourself. It takes about five minutes, and your answers
   are saved on this device as you go.
 thankYou: >-
-  Thank you. Your answers are with Tobi, and a copy is on its way to your
-  inbox. Expect a reply within a couple of days.
+  Thank you. Your answers are with Tobi, and a copy is on its way to your inbox.
+  Expect a reply within a couple of days.
 texts:
   - name: Ketubah d'Rabbanan
     description: The classic Aramaic text, fully traditional.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: orthodox
+    tags:
+      - classic-aramaic-wording
     languages:
       - aramaic
       - aramaic-en
@@ -18,30 +20,46 @@ texts:
     description: Includes the Lieberman clause.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: conservative
+    tags:
+      - includes-the-lieberman-clause
+      - classic-aramaic-wording
     languages:
       - aramaic-en
   - name: Egalitarian covenant
     description: Mutual promises, equal voices.
-    fullText: |-
+    fullText: >-
       I am my beloved's and my beloved is mine.
 
-      Set me as a seal upon your heart, as a seal upon your arm, for love is strong as death.
+
+      Set me as a seal upon your heart, as a seal upon your arm, for love is
+      strong as death.
+
 
       (Sample wording. Replace it with the complete text in the admin.)
-    hebrewText: |-
+    hebrewText: >-
       אֲנִי לְדוֹדִי וְדוֹדִי לִי.
 
-      שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ, כַּחוֹתָם עַל זְרוֹעֶךָ, כִּי עַזָּה כַמָּוֶת אַהֲבָה.
+
+      שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ, כַּחוֹתָם עַל זְרוֹעֶךָ, כִּי עַזָּה
+      כַמָּוֶת אַהֲבָה.
+
 
       (דוגמה. יש להחליף בנוסח המלא בממשק הניהול.)
     category: egalitarian
+    tags:
+      - equal-mutual-promises
+      - plain-and-direct
     languages:
-      - he-en
-      - en
+      - aramaic
+      - aramaic-en
   - name: Two traditions
     description: Names both heritages with respect.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: interfaith
+    tags:
+      - honors-both-of-our-backgrounds
+      - spiritual-and-reflective
+      - equal-mutual-promises
     languages:
       - he-en
       - en
@@ -49,6 +67,9 @@ texts:
     description: Poetic and personal.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: secular
+    tags:
+      - poetic-and-lyrical
+      - secular-or-humanist-values
     languages:
       - he-en
       - en
@@ -56,5 +77,8 @@ texts:
     description: Plain words, sincere promises.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: reform
+    tags:
+      - plain-and-direct
+      - equal-mutual-promises
     languages:
       - he-en
