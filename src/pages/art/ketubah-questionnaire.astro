@@ -181,8 +181,8 @@ const data = {
         var a = S.a
         return '<div class="form"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />' +
           partnerBlock(1, 'Partner one') + partnerBlock(2, 'Partner two') +
-          '<div class="row2"><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label><label>Ceremony time<input type="time" data-f="time" value="' + esc(a.time) + '" /></label></div>' +
-          '<div class="row2"><label>City and State<input data-f="venue" value="' + esc(a.venue) + '" autocomplete="off" /></label><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div>' +
+          '<div class="row3"><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label><label>Ceremony time<input type="time" data-f="time" value="' + esc(a.time) + '" /></label><label>City and State<input data-f="venue" value="' + esc(a.venue) + '" autocomplete="off" /></label></div>' +
+          '<label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label>' +
           '<label>Anything else we should know?<textarea rows="2" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
       }
       function parentLine(n) {
@@ -476,6 +476,8 @@ const data = {
   .qopt.qchk.sel .qbox { background: var(--ink); border-color: var(--ink); }
   .qpartner { border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 10px; margin: 0; display: grid; gap: 10px; text-align: left; min-width: 0; }
   .qpartner legend { font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 0 8px; }
+  .q .form .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+  @media (max-width: 640px) { .q .form .row3 { grid-template-columns: minmax(0, 1fr); } }
   .qparents { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; }
   .qparents .qm { grid-column: 2; }
   @media (max-width: 640px) { .qparents { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .qparents > label:first-child { grid-column: 1 / -1; } .qparents .qm { grid-column: auto; } }
