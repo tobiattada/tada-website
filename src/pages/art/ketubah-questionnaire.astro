@@ -28,7 +28,7 @@ const data = {
   </section>
 
   <section class="qwrap">
-    <div class="q" id="q" aria-live="polite"></div>
+    <div class="q"><div id="q-bar"></div><div id="q-body" aria-live="polite"></div></div>
     <dialog id="q-dialog" class="qdialog" aria-labelledby="q-dialog-title">
       <button type="button" class="qclose" aria-label="Close">&times;</button>
       <i class="qtag" id="q-dialog-tag"></i>
@@ -46,7 +46,9 @@ const data = {
       var D = JSON.parse(document.getElementById('q-data').textContent)
       var KEY = 'tada-ketubah-questionnaire-v2'
       var S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false }
-      var root = document.getElementById('q')
+      var root = document.getElementById('q-body')
+      var barEl = document.getElementById('q-bar')
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
       var dlg = document.getElementById('q-dialog')
 
       try {
@@ -136,13 +138,25 @@ const data = {
       }
 
       function optBtns(list, key) {
-        return '<div class="qopts">' + list.map(function (o) {
+        return '<div class="qopts' + (list.length === 4 ? ' four' : '') + '">' + list.map(function (o) {
           return '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'
         }).join('') + '</div>'
       }
-      function bar() {
-        var n = steps().length, pct = Math.round(((S.i + 1) / n) * 100)
-        return '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Progress"><div style="width:' + pct + '%"></div></div>'
+      function updateBar() {
+        if (!barEl.firstChild) barEl.innerHTML = '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><div style="width:0"></div></div>'
+        var n = steps().length, pct = Math.round(((S.i + 1) / n) * 100), el = barEl.firstChild
+        el.setAttribute('aria-valuenow', pct); el.firstChild.style.width = pct + '%'
+        barEl.hidden = S.sent
+      }
+      // Moves to another screen: the old one slides left and fades out, the new one slides in. Going back reverses it.
+      function go(change, dir) {
+        if (calm) { change(); draw(); return }
+        root.className = 'qout-' + dir
+        setTimeout(function () {
+          change(); draw()
+          root.className = 'qin-' + dir
+          setTimeout(function () { root.className = '' }, 320)
+        }, 170)
       }
       function card(t) {
         return '<div class="qcard"><button type="button" class="qopt' + (S.a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag ' + (isTrad(t) ? 'trad' : 'modern') + '">' + esc(tagText(t)) + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qlink qread" data-read="' + esc(t.name) + '">Read the full text</button>' : '') + '</div>'
@@ -166,7 +180,7 @@ const data = {
       }
 
       function view() {
-        var a = S.a, c = cur(), h = bar()
+        var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p></div>'
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['help', 'Help me choose a text', 'Answer a few quick questions and we will suggest the best fit.'], ['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.']], 'start')
         else if (HELP[c]) {
@@ -202,7 +216,7 @@ const data = {
       }
 
       function draw() {
-        root.innerHTML = view()
+        root.innerHTML = view(); updateBar()
         root.querySelectorAll('.qopt').forEach(function (b) {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
@@ -212,7 +226,7 @@ const data = {
             // A choice on a question moves straight to the next screen; picking a text keeps Continue.
             if (HELP[k]) {
               var from = S.i
-              setTimeout(function () { if (S.i === from && !S.sent) { S.i++; S.all = false; persist(); draw(); root.scrollIntoView({ block: 'start' }) } }, 260)
+              setTimeout(function () { if (S.i === from && !S.sent) { go(function () { S.i++; S.all = false; persist() }, 'next'); root.scrollIntoView({ block: 'start' }) } }, 260)
             }
           }
         })
@@ -221,16 +235,16 @@ const data = {
         root.querySelectorAll('input[data-f], textarea[data-f]').forEach(function (el) {
           el.oninput = function () { S.a[el.dataset.f] = el.value; persist(); var n = document.getElementById('next'); if (n) n.style.opacity = canNext() ? '' : '.55' }
         })
-        root.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); S.i = +x.dataset.go; persist(); draw() } })
+        root.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); var to = +x.dataset.go; go(function () { S.i = to; persist() }, to < S.i ? 'prev' : 'next') } })
         var all = document.getElementById('all'); if (all) all.onclick = function () { S.all = true; draw() }
-        var back = document.getElementById('back'); if (back) back.onclick = function () { S.i--; S.msg = ''; S.all = false; persist(); draw(); root.scrollIntoView({ block: 'start' }) }
+        var back = document.getElementById('back'); if (back) back.onclick = function () { go(function () { S.i--; S.msg = ''; S.all = false; persist() }, 'prev'); root.scrollIntoView({ block: 'start' }) }
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
         var next = document.getElementById('next')
         if (next) next.onclick = function () {
           if (!canNext()) { S.msg = cur() === 'info' ? 'Add both names and a valid email to continue.' : 'Choose an option to continue.'; draw(); return }
           S.msg = ''
           if (cur() === 'review') return send()
-          S.i++; S.all = false; persist(); draw(); root.scrollIntoView({ block: 'start' })
+          go(function () { S.i++; S.all = false; persist() }, 'next'); root.scrollIntoView({ block: 'start' })
         }
       }
 
@@ -315,6 +329,15 @@ const data = {
   .qtip b { color: var(--text); }
   .qtip ul { margin: 8px 0 0; padding-left: 20px; }
   .qtip li { margin: 3px 0; }
+  #q-body { transition: opacity .17s ease, transform .17s ease; }
+  #q-body.qout-next { opacity: 0; transform: translateX(-28px); }
+  #q-body.qout-prev { opacity: 0; transform: translateX(28px); }
+  #q-body.qin-next { animation: qin-next .3s ease-out; }
+  #q-body.qin-prev { animation: qin-prev .3s ease-out; }
+  @keyframes qin-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes qin-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  .qopts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 420px) { .qopts.four { grid-template-columns: minmax(0, 1fr); } }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   @media (max-width: 520px) { .qsum > div { flex-direction: column; gap: 2px; } .qsum > div > span:last-child { text-align: left; } }
