@@ -167,13 +167,29 @@ const data = {
         ['text', 'Paste the text', 'Type or paste the full wording', ico('<path d="M5 6h14M5 11h14M5 16h9"/>')],
       ]
       var UPLOAD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>'
+      function partnerBlock(n, title) {
+        var a = S.a, k = 'p' + n, open = !!a[k + 'on']
+        var rel = a[k + 'rel'] || 'child'
+        var parents = open ? '<div class="qparents"><label>Listed as<select data-f="' + k + 'rel"><option value="son"' + (rel === 'son' ? ' selected' : '') + '>Son of</option><option value="daughter"' + (rel === 'daughter' ? ' selected' : '') + '>Daughter of</option><option value="child"' + (rel === 'child' ? ' selected' : '') + '>Child of</option></select></label>' +
+          '<div class="row2"><label>Father or parent<input data-f="' + k + 'f" value="' + esc(a[k + 'f']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'fhe" value="' + esc(a[k + 'fhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div>' +
+          '<div class="row2"><label>Mother or parent<input data-f="' + k + 'm" value="' + esc(a[k + 'm']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'mhe" value="' + esc(a[k + 'mhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div></div>' : ''
+        return '<fieldset class="qpartner"><legend>' + title + '</legend><div class="row2"><label>Name<input data-f="n' + n + '" value="' + esc(a['n' + n]) + '" autocomplete="off" placeholder="Full name" /></label><label>Hebrew name<input data-f="n' + n + 'he" value="' + esc(a['n' + n + 'he']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div>' + parents +
+          '<button type="button" class="qlink qtoggle" data-toggle="' + k + 'on">' + (open ? '&minus; Remove parents\' names' : '+ Add parents\' names') + '</button></fieldset>'
+      }
       function infoFields() {
         var a = S.a
         return '<div class="form"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />' +
-          '<div class="row2"><label>Partner one<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="off" placeholder="Full name" /></label><label>Partner two<input data-f="n2" value="' + esc(a.n2) + '" autocomplete="off" placeholder="Full name" /></label></div>' +
-          '<div class="row2"><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label><label>Venue and city<input data-f="venue" value="' + esc(a.venue) + '" placeholder="Where it takes place" /></label></div>' +
-          '<label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label>' +
+          partnerBlock(1, 'Partner one') + partnerBlock(2, 'Partner two') +
+          '<div class="row2"><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label><label>Ceremony time<input type="time" data-f="time" value="' + esc(a.time) + '" /></label></div>' +
+          '<div class="row2"><label>City and State<input data-f="venue" value="' + esc(a.venue) + '" autocomplete="off" /></label><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div>' +
           '<label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
+      }
+      function parentLine(n) {
+        var a = S.a, k = 'p' + n
+        if (!a[k + 'on'] || !(a[k + 'f'] || a[k + 'fhe'] || a[k + 'm'] || a[k + 'mhe'])) return ''
+        var who = function (en, he) { return en && he ? en + ' (' + he + ')' : en || he || '' }
+        var rel = { son: 'Son of', daughter: 'Daughter of', child: 'Child of' }[a[k + 'rel'] || 'child']
+        return rel + ' ' + [who(a[k + 'f'], a[k + 'fhe']), who(a[k + 'm'], a[k + 'mhe'])].filter(Boolean).join(' and ')
       }
       function card(t) {
         return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + ((t.fullText || t.hebrewText) ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
@@ -228,13 +244,19 @@ const data = {
           }
         }
         if (c === 'info' && a.start === 'own') h += '<h2>Your details</h2><p class="qsub">So we know who to reply to.</p><div class="form wide"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" /><div class="row2"><label>Your name<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="name" placeholder="Full name" /></label><label>Email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div><label>Comments<textarea rows="5" data-f="notes" placeholder="Anything we should know about your text, your wedding or your ceremony">' + esc(a.notes) + '</textarea></label></div>'
-        else if (c === 'info') h += '<h2>Tell us about you both</h2><p class="qsub">These names go on your ketubah, so spell them as you want them to appear.</p>' + infoFields()
+        else if (c === 'info') h += '<h2>Fill in your Details</h2><p class="qsub">These details go on your ketubah, so spell names as you want them to appear.</p>' + infoFields()
         if (c === 'review') {
           var s = steps()
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }
           var rows = answerRows().map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
           if (a.start === 'own') rows.push(['Name', a.n1, infoStep()], ['Contact', a.email, infoStep()], ['Comments', a.notes || 'None', infoStep()])
-          else rows.push(['Partners', a.n1 + ' and ' + a.n2, infoStep()], ['Date', a.date || 'Not given', infoStep()], ['Venue', a.venue || 'Not given', infoStep()], ['Contact', a.email, infoStep()])
+          else {
+            rows.push(['Partner one', a.n1 + (a.n1he ? ' (' + a.n1he + ')' : ''), infoStep()])
+            if (parentLine(1)) rows.push(['Partner one parents', parentLine(1), infoStep()])
+            rows.push(['Partner two', a.n2 + (a.n2he ? ' (' + a.n2he + ')' : ''), infoStep()])
+            if (parentLine(2)) rows.push(['Partner two parents', parentLine(2), infoStep()])
+            rows.push(['Date', a.date || 'Not given', infoStep()], ['Ceremony time', a.time || 'Not given', infoStep()], ['City and State', a.venue || 'Not given', infoStep()], ['Contact', a.email, infoStep()])
+          }
           h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
         }
         var last = c === 'review'
@@ -268,7 +290,8 @@ const data = {
         })
         root.querySelectorAll('.qread').forEach(function (b) { b.onclick = function () { openText(b.dataset.read) } })
         root.querySelectorAll('.filters button').forEach(function (b) { b.onclick = function () { S.f = b.dataset.f; draw() } })
-        root.querySelectorAll('input[data-f], textarea[data-f]').forEach(function (el) {
+        root.querySelectorAll('[data-toggle]').forEach(function (b) { b.onclick = function () { S.a[b.dataset.toggle] = !S.a[b.dataset.toggle]; persist(); draw() } })
+        root.querySelectorAll('input[data-f], textarea[data-f], select[data-f]').forEach(function (el) {
           el.oninput = function () { S.a[el.dataset.f] = el.value; persist(); var n = document.getElementById('next'); if (n) n.style.opacity = canNext() ? '' : '.55' }
         })
         root.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); var to = +x.dataset.go; go(function () { S.i = to; persist() }, to < S.i ? 'prev' : 'next') } })
@@ -340,7 +363,7 @@ const data = {
         try {
           var res = await fetch('/api/questionnaire', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.start === 'own' ? 'Own text' : a.text, ownText: a.ownmode === 'text' ? (a.owntext || '') : '', ownLink: a.ownmode === 'link' ? (a.ownlink || '') : '', file: a.ownmode === 'file' ? S.file : null, answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }),
+            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, partner1He: a.n1he || '', partner2He: a.n2he || '', parents1: parentLine(1), parents2: parentLine(2), ceremonyTime: a.time || '', email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.start === 'own' ? 'Own text' : a.text, ownText: a.ownmode === 'text' ? (a.owntext || '') : '', ownLink: a.ownmode === 'link' ? (a.ownlink || '') : '', file: a.ownmode === 'file' ? S.file : null, answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }),
           })
           var out = await res.json().catch(function () { return {} })
           ok = res.ok
@@ -450,6 +473,11 @@ const data = {
   .qopt.qchk b { margin: 0; font-weight: 500; font-size: 1.1rem; }
   .qbox { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 6px; }
   .qopt.qchk.sel .qbox { background: var(--ink); border-color: var(--ink); }
+  .qpartner { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 14px; margin: 0; display: grid; gap: 14px; text-align: left; min-width: 0; }
+  .qpartner legend { font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 0 8px; }
+  .qparents { display: grid; gap: 14px; }
+  .qtoggle { justify-self: start; padding: 4px 0; }
+  .q .form select { font: 16px var(--font); padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); width: 100%; box-sizing: border-box; }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }

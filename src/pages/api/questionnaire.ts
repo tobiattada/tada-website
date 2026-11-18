@@ -24,6 +24,11 @@ export const POST: APIRoute = async ({ request }) => {
   const partner1 = text(body.partner1, 120)
   const partner2 = text(body.partner2, 120)
   const email = text(body.email, 200)
+  const partner1He = text(body.partner1He, 120)
+  const partner2He = text(body.partner2He, 120)
+  const parents1 = text(body.parents1, 300)
+  const parents2 = text(body.parents2, 300)
+  const ceremonyTime = text(body.ceremonyTime, 10)
 
   // The answers as readable lines: [{ question, answer }]
   const answers = Array.isArray(body.answers) ? body.answers.slice(0, 30) : []
@@ -57,8 +62,12 @@ export const POST: APIRoute = async ({ request }) => {
     '',
     ...lines,
     '',
-    partner1 && partner2 ? `Partners: ${partner1} and ${partner2}` : partner1 ? `Name: ${partner1}` : '',
-    partner1 && partner2 ? `Venue and city: ${text(body.venue, 200) || 'Not given'}` : '',
+    partner1 && partner2 ? `Partner one: ${partner1}${partner1He ? ` (${partner1He})` : ''}` : partner1 ? `Name: ${partner1}` : '',
+    parents1 ? `Partner one parents: ${parents1}` : '',
+    partner1 && partner2 ? `Partner two: ${partner2}${partner2He ? ` (${partner2He})` : ''}` : '',
+    parents2 ? `Partner two parents: ${parents2}` : '',
+    ceremonyTime ? `Ceremony time: ${ceremonyTime}` : '',
+    partner1 && partner2 ? `City and State: ${text(body.venue, 200) || 'Not given'}` : '',
     '',
     text(body.notes) ? `Notes:\n${text(body.notes)}` : '',
     ownText ? `\nTheir own text:\n${ownText}` : '',
