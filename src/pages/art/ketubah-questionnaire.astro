@@ -64,7 +64,7 @@ const data = {
       var GROUP = {}
       D.categories.forEach(function (c) { GROUP[c.slug] = c.group })
 
-      var LANGS = [['aramaic', 'Aramaic only', ''], ['aramaic-en', 'Aramaic with an English translation', ''], ['he-en', 'Hebrew and English', ''], ['he', 'Hebrew only', ''], ['other', 'Other', '']]
+      var LANGS = { aramaic: ['aramaic', 'Aramaic only', ''], 'aramaic-en': ['aramaic-en', 'Aramaic with an English translation', ''], he: ['he', 'Hebrew', ''], en: ['en', 'English', ''], 'he-en': ['he-en', 'Hebrew and English', ''] }
       var Q = {
         type: { q: 'What kind of text are you looking for?', sub: '', o: [
           ['trad', 'Traditional', 'Rooted in rabbinic tradition, with wording your rabbi or officiant will recognize.'],
@@ -80,7 +80,7 @@ const data = {
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
       function opts(c) {
-        if (c === 'lang') return { q: 'Which languages would you like on the ketubah?', sub: '', o: S.a.type === 'trad' ? LANGS.slice(0, 2) : LANGS.slice(2) }
+        if (c === 'lang') return { q: 'Which languages would you like on the ketubah?', sub: '', o: (S.a.type === 'trad' ? ['aramaic', 'aramaic-en'] : ['he', 'en', 'he-en']).map(function (k) { return LANGS[k] }) }
         return Q[c]
       }
       function label(c, v) { var o = (opts(c) || { o: [] }).o.filter(function (x) { return x[0] === v })[0]; return o ? o[1] : '' }
@@ -109,9 +109,10 @@ const data = {
         function keep(fn) { var r = list.filter(fn); if (r.length) list = r; else relaxed = true }
         keep(function (t) { return GROUP[t.category] !== 'browse' })
         if (a.type) keep(function (t) { return GROUP[t.category] === a.type })
-        if (a.lang && a.lang !== 'other') keep(function (t) {
+        if (a.lang) keep(function (t) {
           if (!t.languages.length) return true
-          if (a.lang === 'he') return t.languages.indexOf('he') !== -1 || t.languages.indexOf('he-en') !== -1
+          // Hebrew or English alone is also covered by a text that comes in both.
+          if (a.lang === 'he' || a.lang === 'en') return t.languages.indexOf(a.lang) !== -1 || t.languages.indexOf('he-en') !== -1
           return t.languages.indexOf(a.lang) !== -1
         })
         return { list: list, relaxed: relaxed }
@@ -180,7 +181,7 @@ const data = {
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
         else if (AUTO[c]) {
           var d = opts(c)
-          h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
+          h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c) + (c === 'lang' ? '<p class="qfine">For an alternative language or third translation, please contact me directly.</p>' : '')
         }
         if (c === 'text') {
           var m = matches(), browse = a.start === 'browse' || S.all, list = m.list
@@ -401,6 +402,7 @@ const data = {
   .qopts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 420px) { .qopts.four { grid-template-columns: minmax(0, 1fr); } }
   .qfile { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: .92rem; color: var(--muted); }
+  .qfine { text-align: center; color: var(--muted); font-size: .85rem; margin: 18px 0 0; }
   .qhelpwrap { text-align: center; margin: 30px 0 0; }
   .qhelpnote { margin: 0 0 4px; color: var(--muted); }
   .qhelp { font: inherit; font-size: 1.05rem; background: none; border: none; padding: 8px 12px; color: var(--text); cursor: pointer; text-decoration: none; }
