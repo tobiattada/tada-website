@@ -126,7 +126,7 @@ export default config({
     },
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage', 'services', 'designFaq'],
-      Art: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq', 'ketubahQuestionnaire'],
+      Art: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq', 'ketubahQuestionnaire', 'textCategories'],
       Pages: ['splitPage', 'about', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
@@ -145,6 +145,36 @@ export default config({
             description: 'Becomes a filter button on the Design Work page, e.g. Branding, Website, Packaging.',
           },
         }),
+      },
+    }),
+    textCategories: collection({
+      label: 'Art: Text categories',
+      slugField: 'name',
+      path: 'src/content/text-categories/*',
+      format: { data: 'yaml' },
+      columns: ['name', 'group'],
+      schema: {
+        name: fields.slug({
+          name: {
+            label: 'Category name',
+            description: 'For example Orthodox, Egalitarian or Interfaith. Pick a category on each text in Art: Ketubah questionnaire.',
+          },
+        }),
+        group: fields.select({
+          label: 'Where it belongs',
+          description: 'Traditional and Modern decide which choice leads to this category in the questionnaire. Only under Explore all keeps it out of the suggestions.',
+          options: [
+            { label: 'Traditional', value: 'trad' },
+            { label: 'Modern', value: 'modern' },
+            { label: 'Only under Explore all', value: 'browse' },
+          ],
+          defaultValue: 'modern',
+        }),
+        checkboxLabel: fields.text({
+          label: 'Wording for the "Select all options that resonate" list',
+          description: 'Shown as a checkbox on that screen. Texts in the categories people tick come first. Leave blank to leave this category out of the list.',
+        }),
+        order: fields.integer({ label: 'Order in the list', description: 'Lowest first.', defaultValue: 10 }),
       },
     }),
     projects: collection({
@@ -711,21 +741,7 @@ export default config({
             description: fields.text({ label: 'One-line description', description: 'Shown on the card.' }),
             fullText: fields.text({ label: 'Full text, English', description: 'The complete English wording. Opens in a pop-up when someone clicks Read text. Blank lines start a new paragraph.', multiline: true }),
             hebrewText: fields.text({ label: 'Full text, Hebrew (or Aramaic)', description: 'The Hebrew or Aramaic wording. Use the same number of paragraphs as the English so the two line up side by side in the pop-up.', multiline: true }),
-            category: fields.select({
-              label: 'Category',
-              description: 'Orthodox and Conservative are shown as rabbinically approved traditional texts; the others as modern.',
-              options: [
-                { label: 'Orthodox', value: 'orthodox' },
-                { label: 'Conservative', value: 'conservative' },
-                { label: 'Reform', value: 'reform' },
-                { label: 'Egalitarian', value: 'egalitarian' },
-                { label: 'Interfaith', value: 'interfaith' },
-                { label: 'Secular humanist', value: 'secular' },
-                { label: 'Spiritual', value: 'spiritual' },
-                { label: 'Anniversary', value: 'anniversary' },
-              ],
-              defaultValue: 'egalitarian',
-            }),
+            category: fields.relationship({ label: 'Category', description: 'Add or rename categories in Art: Text categories.', collection: 'textCategories' }),
             languages: fields.multiselect({
               label: 'Languages available',
               options: [
@@ -736,18 +752,10 @@ export default config({
                 { label: 'English only', value: 'en' },
               ],
             }),
-            tones: fields.multiselect({
-              label: 'Tone',
-              options: [
-                { label: 'Poetic', value: 'poetic' },
-                { label: 'Plain and direct', value: 'plain' },
-                { label: 'Spiritual', value: 'spiritual' },
-              ],
-            }),
           }),
           {
             label: 'Texts to choose from (drag to reorder)',
-            description: 'The questionnaire matches people to these texts using the category, languages and tone.',
+            description: 'The questionnaire matches people to these texts using the category and languages.',
             itemLabel: (p) => p.fields.name.value || 'Text',
           },
         ),

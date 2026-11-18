@@ -14,14 +14,12 @@ texts:
     languages:
       - aramaic
       - aramaic-en
-    tones: []
   - name: Conservative with Lieberman
     description: Includes the Lieberman clause.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: conservative
     languages:
       - aramaic-en
-    tones: []
   - name: Egalitarian covenant
     description: Mutual promises, equal voices.
     fullText: |-
@@ -40,8 +38,6 @@ texts:
     languages:
       - he-en
       - en
-    tones:
-      - plain
   - name: Two traditions
     description: Names both heritages with respect.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
@@ -49,8 +45,6 @@ texts:
     languages:
       - he-en
       - en
-    tones:
-      - spiritual
   - name: A love letter
     description: Poetic and personal.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
@@ -58,13 +52,9 @@ texts:
     languages:
       - he-en
       - en
-    tones:
-      - poetic
   - name: Our promises
     description: Plain words, sincere promises.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: reform
     languages:
       - he-en
-    tones:
-      - plain
