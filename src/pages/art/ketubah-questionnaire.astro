@@ -362,12 +362,13 @@ const data = {
   .page-hero .qintro { font-family: var(--font); letter-spacing: 0; text-transform: none; font-size: 1.1rem; line-height: 1.6; width: 80%; max-width: none; margin: 18px auto 0; }
   .qwrap { padding: 40px 20px 70px; }
   .q { max-width: 860px; margin: 0 auto; text-align: center; }
-  .q h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; }
-  .qsub { color: var(--muted); max-width: 560px; margin: 0 auto 22px; }
+  .q h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 18px; }
+  .qsub { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+  .q h2 + .qsub { margin-top: -6px; }
   .qq { font-weight: 600; margin: 28px 0 12px; }
   .qbar { height: 8px; max-width: 560px; margin: 0 auto 32px; border-radius: 999px; background: var(--line); overflow: hidden; }
   .qbar > div { height: 100%; background: var(--ink); border-radius: 999px; transition: width .35s ease; }
-  .qopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; text-align: left; }
+  .qopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; text-align: left; }
   .qopt { font: inherit; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; }
   .qopt:hover { border-color: var(--ink); }
   .qopt.sel { border: 2px solid var(--accent); padding: 15px 17px; }
