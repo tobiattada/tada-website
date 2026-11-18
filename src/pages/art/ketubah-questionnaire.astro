@@ -5,7 +5,7 @@ import { reader } from '../../lib/content'
 const q = await reader.singletons.ketubahQuestionnaire.read()
 
 const data = {
-  heading: q?.heading || 'Create Your Ketubah',
+  heading: q?.heading || 'Your Ketubah Text',
   intro: q?.intro || '',
   thankYou: q?.thankYou || 'Thank you. Your answers are with us, and we will reply within a couple of days.',
   texts: (q?.texts ?? [])
@@ -21,8 +21,8 @@ const data = {
 }
 ---
 
-<Base title="Create Your Ketubah" description="Answer a few questions to find the right ketubah text, then send your choices to us." noindex={data.texts.length === 0}>
-  <section class="page-hero">
+<Base title="Your Ketubah Text" description="Answer a few questions to find the right ketubah text, then send your choices to us." noindex={data.texts.length === 0}>
+  <section class="page-hero qhero">
     <h1>{data.heading}</h1>
     {data.intro && <p class="qintro">{data.intro}</p>}
   </section>
@@ -76,10 +76,8 @@ const data = {
           ['equal', 'Yes, equal promises from both of us', ''], ['trad', 'I am happy with the traditional structure', ''], ['none', 'No preference', '']] },
         tone: { q: 'What tone feels like you?', sub: '', o: [
           ['poetic', 'Poetic', 'Song of Songs imagery'], ['plain', 'Plain and direct', 'Clear vows in everyday words'], ['spiritual', 'Spiritual or reflective', ''], ['own', 'We want to write our own', 'We will send you our wording']] },
-        special: { q: 'Is there anything special?', sub: '', o: [
-          ['anniv', 'This is an anniversary or vow renewal', ''], ['own', 'We already have a text to send you', ''], ['none', 'Neither', '']] },
       }
-      var HELP = { start: 1, officiant: 1, tradition: 1, background: 1, mutual: 1, tone: 1, lang: 1, special: 1 }
+      var HELP = { start: 1, officiant: 1, tradition: 1, background: 1, mutual: 1, tone: 1, lang: 1 }
 
       function rabbi() { return S.a.officiant === 'req' || S.a.officiant === 'rabbi' }
       function trad() { return rabbi() && S.a.tradition && S.a.tradition !== 'unsure' ? S.a.tradition : '' }
@@ -90,7 +88,7 @@ const data = {
         if (rabbi()) s.push('tradition')
         if (!fixed()) s.push('background')
         if (!fixed() && trad() !== 'conservative') s.push('mutual', 'tone')
-        s.push('lang', 'special', 'text', 'info', 'review')
+        s.push('lang', 'text', 'info', 'review')
         return s
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
@@ -113,8 +111,7 @@ const data = {
       function matches() {
         var a = S.a, list = D.texts.slice(), relaxed = false
         function keep(fn) { var r = list.filter(fn); if (r.length) list = r; else relaxed = true }
-        if (a.special === 'anniv') keep(function (t) { return t.category === 'anniversary' })
-        else keep(function (t) { return t.category !== 'anniversary' })
+        keep(function (t) { return t.category !== 'anniversary' })
         var tr = trad()
         if (tr === 'orthodox' || tr === 'chabad' || tr === 'sephardic') keep(function (t) { return t.category === 'orthodox' })
         else if (tr === 'conservative') keep(function (t) { return t.category === 'conservative' })
@@ -289,6 +286,7 @@ const data = {
 </Base>
 
 <style is:global>
+.page-hero.qhero h1 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); }
   .page-hero .qintro { font-family: var(--font); letter-spacing: 0; text-transform: none; font-size: 1.1rem; line-height: 1.6; width: 80%; max-width: none; margin: 18px auto 0; }
   .qwrap { padding: 40px 20px 70px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; box-sizing: border-box; }
   .qwrap > .q { flex: 1; display: flex; flex-direction: column; width: 100%; }

@@ -702,7 +702,7 @@ export default config({
       previewUrl: '/art/ketubah-questionnaire',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({ label: 'Headline', defaultValue: 'Create Your Ketubah' }),
+        heading: fields.text({ label: 'Headline', defaultValue: 'Your Ketubah Text' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         thankYou: fields.text({ label: 'Message after they send it', multiline: true }),
         texts: fields.array(
