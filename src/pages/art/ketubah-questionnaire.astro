@@ -180,7 +180,7 @@ const data = {
 
       function view() {
         var a = S.a, c = cur(), h = ''
-        if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p></div>'
+        if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['help', 'Help me choose a text', 'Answer a few quick questions and we will suggest the best fit.'], ['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.']], 'start')
         else if (HELP[c]) {
           var d = opts(c)
@@ -209,7 +209,7 @@ const data = {
           h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (HELP[c] && !canNext() ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button><button type="button" class="qlink" id="reset">Start over</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (HELP[c] && !canNext() ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
@@ -237,6 +237,10 @@ const data = {
         root.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); var to = +x.dataset.go; go(function () { S.i = to; persist() }, to < S.i ? 'prev' : 'next') } })
         var all = document.getElementById('all'); if (all) all.onclick = function () { S.all = true; draw() }
         var back = document.getElementById('back'); if (back) back.onclick = function () { go(function () { S.i--; S.msg = ''; S.all = false; persist() }, 'prev'); toTop() }
+        var reset = document.getElementById('reset')
+        if (reset) reset.onclick = function () {
+          go(function () { S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false }; try { localStorage.removeItem(KEY) } catch (e) {} }, 'prev')
+        }
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
         var next = document.getElementById('next')
         if (next) next.onclick = function () {
