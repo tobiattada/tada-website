@@ -6,64 +6,63 @@ intro: >-
 thankYou: >-
   Thank you. Your answers are with Tobi, and a copy is on its way to your
   inbox. Expect a reply within a couple of days.
-traditionalQuestions:
-  - question: Which tradition does your rabbi follow?
-    options:
-      - label: Orthodox
-        description: The classic Aramaic text
-      - label: Conservative
-        description: Includes the Lieberman clause
-      - label: I am not sure
-        description: We will help you find out
-modernQuestions:
-  - question: What tone feels right?
-    options:
-      - label: Poetic
-        description: Reads like a love letter
-      - label: Plain and warm
-        description: Simple promises in everyday words
-  - question: Who is the ketubah for?
-    options:
-      - label: Two Jewish partners
-        description: Equal, mutual wording
-      - label: An interfaith couple
-        description: Both traditions honored
-      - label: A secular couple
-        description: Spiritual without a rabbi
-languages:
-  - label: Hebrew and English
-    description: Side by side
-  - label: English only
-    description: ''
-  - label: Hebrew only
-    description: ''
-  - label: Another language
-    description: Tell us in the next step
 texts:
   - name: Ketubah d'Rabbanan
-    type: trad
     description: The classic Aramaic text, fully traditional.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
+    category: orthodox
+    inclusive: false
+    languages:
+      - aramaic
+      - aramaic-en
+    tones: []
   - name: Conservative with Lieberman
-    type: trad
     description: Includes the Lieberman clause.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
+    category: conservative
+    inclusive: false
+    languages:
+      - aramaic-en
+    tones: []
   - name: Egalitarian covenant
-    type: modern
     description: Mutual promises, equal voices.
     fullText: |-
       This day, in the presence of those who love them, they make a covenant of equals.
 
       Sample paragraph. Replace this with the complete wording in the admin.
+    category: egalitarian
+    inclusive: true
+    languages:
+      - he-en
+      - en
+    tones:
+      - plain
   - name: Two traditions
-    type: modern
     description: Names both heritages with respect.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
+    category: interfaith
+    inclusive: true
+    languages:
+      - he-en
+      - en
+    tones:
+      - spiritual
   - name: A love letter
-    type: modern
     description: Poetic and personal.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
+    category: secular
+    inclusive: true
+    languages:
+      - he-en
+      - en
+    tones:
+      - poetic
   - name: Our promises
-    type: modern
     description: Plain words, sincere promises.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
+    category: reform
+    inclusive: false
+    languages:
+      - he-en
+    tones:
+      - plain

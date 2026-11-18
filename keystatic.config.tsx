@@ -32,21 +32,6 @@ const layoutFields = (what: string, cols: '1' | '2' | '3' | '4') => ({
   }),
 })
 
-const questionList = (label: string, description: string) =>
-  fields.array(
-    fields.object({
-      question: fields.text({ label: 'Question' }),
-      options: fields.array(
-        fields.object({
-          label: fields.text({ label: 'Answer' }),
-          description: fields.text({ label: 'Short note under the answer' }),
-        }),
-        { label: 'Answers', itemLabel: (p) => p.fields.label.value || 'Answer' },
-      ),
-    }),
-    { label, description, itemLabel: (p) => p.fields.question.value || 'Question' },
-  )
-
 const buttonList = (label: string, description: string) =>
   fields.array(
     fields.object({
@@ -720,36 +705,50 @@ export default config({
         heading: fields.text({ label: 'Headline', defaultValue: 'Create Your Ketubah' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         thankYou: fields.text({ label: 'Message after they send it', multiline: true }),
-        traditionalQuestions: questionList(
-          'Questions for a traditional text',
-          'Asked after someone chooses a traditional (rabbinically approved) text.',
-        ),
-        modernQuestions: questionList(
-          'Questions for a custom modern text',
-          'Asked after someone chooses a custom modern text.',
-        ),
-        languages: fields.array(
-          fields.object({
-            label: fields.text({ label: 'Language option' }),
-            description: fields.text({ label: 'Short note' }),
-          }),
-          { label: 'Language choices', description: 'Asked of everyone who chooses Help me choose.', itemLabel: (p) => p.fields.label.value || 'Option' },
-        ),
         texts: fields.array(
           fields.object({
             name: fields.text({ label: 'Name of the text' }),
-            type: fields.select({
-              label: 'Type',
-              options: [
-                { label: 'Traditional (rabbinically approved)', value: 'trad' },
-                { label: 'Custom modern', value: 'modern' },
-              ],
-              defaultValue: 'trad',
-            }),
-            description: fields.text({ label: 'One-line description' }),
+            description: fields.text({ label: 'One-line description', description: 'Shown on the card.' }),
             fullText: fields.text({ label: 'Full text', description: 'The complete wording. Opens in a pop-up when someone clicks Read the full text. Blank lines start a new paragraph.', multiline: true }),
+            category: fields.select({
+              label: 'Category',
+              description: 'Orthodox and Conservative are shown as rabbinically approved traditional texts; the others as modern.',
+              options: [
+                { label: 'Orthodox', value: 'orthodox' },
+                { label: 'Conservative', value: 'conservative' },
+                { label: 'Reform', value: 'reform' },
+                { label: 'Egalitarian', value: 'egalitarian' },
+                { label: 'Interfaith', value: 'interfaith' },
+                { label: 'Secular humanist', value: 'secular' },
+                { label: 'Spiritual', value: 'spiritual' },
+                { label: 'Anniversary', value: 'anniversary' },
+              ],
+              defaultValue: 'egalitarian',
+            }),
+            inclusive: fields.checkbox({ label: 'Works for same-sex and non-binary couples', defaultValue: false }),
+            languages: fields.multiselect({
+              label: 'Languages available',
+              options: [
+                { label: 'Aramaic only', value: 'aramaic' },
+                { label: 'Aramaic with English translation', value: 'aramaic-en' },
+                { label: 'Hebrew and English', value: 'he-en' },
+                { label: 'English only', value: 'en' },
+              ],
+            }),
+            tones: fields.multiselect({
+              label: 'Tone',
+              options: [
+                { label: 'Poetic', value: 'poetic' },
+                { label: 'Plain and direct', value: 'plain' },
+                { label: 'Spiritual', value: 'spiritual' },
+              ],
+            }),
           }),
-          { label: 'Texts to choose from (drag to reorder)', itemLabel: (p) => p.fields.name.value || 'Text' },
+          {
+            label: 'Texts to choose from (drag to reorder)',
+            description: 'The questionnaire matches people to these texts using the category, languages, tone and the same-sex and non-binary setting.',
+            itemLabel: (p) => p.fields.name.value || 'Text',
+          },
         ),
       },
     }),

@@ -4,18 +4,21 @@ import { reader } from '../../lib/content'
 
 const q = await reader.singletons.ketubahQuestionnaire.read()
 
-const clean = (list: readonly { question: string | null; options: readonly { label: string; description: string }[] }[] | undefined) =>
-  (list ?? [])
-    .filter((x) => x.question && x.options.length > 0)
-    .map((x) => ({ question: x.question as string, options: x.options.filter((o) => o.label).map((o) => ({ label: o.label, description: o.description })) }))
-
 const data = {
   heading: q?.heading || 'Create Your Ketubah',
   intro: q?.intro || '',
   thankYou: q?.thankYou || 'Thank you. Your answers are with us, and we will reply within a couple of days.',
-  questions: { trad: clean(q?.traditionalQuestions), modern: clean(q?.modernQuestions) },
-  languages: (q?.languages ?? []).filter((l) => l.label).map((l) => ({ label: l.label, description: l.description })),
-  texts: (q?.texts ?? []).filter((t) => t.name).map((t) => ({ name: t.name, type: t.type, description: t.description, fullText: t.fullText })),
+  texts: (q?.texts ?? [])
+    .filter((t) => t.name)
+    .map((t) => ({
+      name: t.name,
+      description: t.description,
+      fullText: t.fullText,
+      category: t.category,
+      inclusive: t.inclusive,
+      languages: [...t.languages],
+      tones: [...t.tones],
+    })),
 }
 ---
 
@@ -42,94 +45,146 @@ const data = {
   <script is:inline>
     (function () {
       var D = JSON.parse(document.getElementById('q-data').textContent)
-      var KEY = 'tada-ketubah-questionnaire'
-      var S = { i: 0, a: {}, f: 'all', msg: '', sent: false, busy: false }
+      var KEY = 'tada-ketubah-questionnaire-v2'
+      var S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false }
       var root = document.getElementById('q')
+      var dlg = document.getElementById('q-dialog')
 
       try {
         var saved = JSON.parse(localStorage.getItem(KEY) || 'null')
-        if (saved && saved.a) { S.a = saved.a; S.i = saved.i || 0; S.f = saved.f || 'all' }
+        if (saved && saved.a) { S.a = saved.a; S.i = saved.i || 0 }
       } catch (e) {}
-      function persist() { try { localStorage.setItem(KEY, JSON.stringify({ a: S.a, i: S.i, f: S.f })) } catch (e) {} }
-
+      function persist() { try { localStorage.setItem(KEY, JSON.stringify({ a: S.a, i: S.i })) } catch (e) {} }
       function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
-      function steps() {
-        var browse = S.a.start === 'browse'
-        var s = ['start']
-        if (!browse) {
-          s.push('type')
-          if ((D.questions[S.a.type] || []).length) s.push('follow')
-          if (D.languages.length) s.push('lang')
-        }
-        return s.concat(['text', 'info', 'review'])
+
+      var CAT = { orthodox: 'Orthodox', conservative: 'Conservative', reform: 'Reform', egalitarian: 'Egalitarian', interfaith: 'Interfaith', secular: 'Secular humanist', spiritual: 'Spiritual', anniversary: 'Anniversary' }
+      function isTrad(t) { return t.category === 'orthodox' || t.category === 'conservative' }
+      function tagText(t) { return (isTrad(t) ? 'Rabbinically approved · ' : '') + (CAT[t.category] || t.category) }
+
+      var LANGS = [['aramaic', 'Aramaic only', ''], ['aramaic-en', 'Aramaic with an English translation', ''], ['he-en', 'Hebrew and English', 'Side by side'], ['en', 'English only', '']]
+      var Q = {
+        officiant: { q: 'Who will officiate your wedding?', sub: 'This often decides which texts are possible.', o: [
+          ['req', 'A rabbi who requires a specific text', ''], ['rabbi', 'A rabbi, but we have not asked yet', 'Or they are flexible'],
+          ['other', 'A non-rabbinic officiant', 'A friend, judge, cantor or humanist celebrant'], ['none', 'We do not have one yet', '']] },
+        tradition: { q: 'Which tradition does your rabbi follow?', sub: '', o: [
+          ['orthodox', 'Orthodox', 'The classic Aramaic text'], ['conservative', 'Conservative', 'Includes the Lieberman clause'], ['reform', 'Reform', 'Hebrew and English, usually mutual'],
+          ['sephardic', 'Sephardic or Mizrahi', 'Community customs vary'], ['chabad', 'Chabad', 'Aramaic text accepted by Chabad'], ['unsure', 'I am not sure', 'You can check with your rabbi and still continue']] },
+        couple: { q: 'Who is the ketubah for?', sub: 'So the wording fits you both.', o: [
+          ['wm', 'A woman and a man', ''], ['ww', 'Two women', ''], ['mm', 'Two men', ''], ['nb', 'One or both partners are non-binary', '']] },
+        background: { q: 'How would you describe your backgrounds?', sub: '', o: [
+          ['jewish', 'Both Jewish', ''], ['inter', 'One of us is not Jewish', 'An interfaith couple'], ['secular', 'Jewish by culture, not religion', 'Secular or humanist'], ['spiritual', 'Spiritual, not religious', '']] },
+        mutual: { q: 'Should the promises be mutual?', sub: '', o: [
+          ['equal', 'Yes, equal promises from both of us', ''], ['trad', 'I am happy with the traditional structure', ''], ['none', 'No preference', '']] },
+        tone: { q: 'What tone feels like you?', sub: '', o: [
+          ['poetic', 'Poetic', 'Song of Songs imagery'], ['plain', 'Plain and direct', 'Clear vows in everyday words'], ['spiritual', 'Spiritual or reflective', ''], ['own', 'We want to write our own', 'We will send you our wording']] },
+        special: { q: 'Is there anything special?', sub: '', o: [
+          ['anniv', 'This is an anniversary or vow renewal', ''], ['own', 'We already have a text to send you', ''], ['none', 'Neither', '']] },
       }
-      function cur() { return steps()[Math.min(S.i, steps().length - 1)] }
-      function qs() { return D.questions[S.a.type] || [] }
-      function optLabel(list, i) { return list && list[i] ? list[i].label : '' }
+      var HELP = { start: 1, officiant: 1, tradition: 1, couple: 1, background: 1, mutual: 1, tone: 1, lang: 1, special: 1 }
+
+      function rabbi() { return S.a.officiant === 'req' || S.a.officiant === 'rabbi' }
+      function trad() { return rabbi() && S.a.tradition && S.a.tradition !== 'unsure' ? S.a.tradition : '' }
+      function fixed() { var t = trad(); return t === 'orthodox' || t === 'chabad' || t === 'sephardic' }
+      function steps() {
+        if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
+        var s = ['start', 'officiant']
+        if (rabbi()) s.push('tradition')
+        if (!fixed()) s.push('couple', 'background')
+        if (!fixed() && trad() !== 'conservative') s.push('mutual', 'tone')
+        s.push('lang', 'special', 'text', 'info', 'review')
+        return s
+      }
+      function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
+      function opts(c) {
+        if (c === 'lang') return { q: 'Which languages would you like on the ketubah?', sub: '', o: fixed() ? LANGS.slice(0, 2) : LANGS }
+        return Q[c]
+      }
+      function label(c, v) { var o = (opts(c) || { o: [] }).o.filter(function (x) { return x[0] === v })[0]; return o ? o[1] : '' }
 
       function canNext() {
         var a = S.a, c = cur()
         if (c === 'start') return !!a.start
-        if (c === 'type') return !!a.type
-        if (c === 'follow') return qs().every(function (_, n) { return a['q' + n] != null })
-        if (c === 'lang') return a.lang != null
         if (c === 'text') return !!a.text
         if (c === 'info') return !!(a.n1 && a.n2 && /^\S+@\S+\.\S+$/.test(a.email || ''))
-        return true
+        if (c === 'review') return true
+        return a[c] != null
       }
 
-      function opts(list, key) {
-        return '<div class="qopts">' + list.map(function (o, i) {
-          return '<button type="button" class="qopt' + (String(S.a[key]) === String(i) || S.a[key] === o.value ? ' sel' : '') + '" data-k="' + key + '" data-v="' + (o.value != null ? o.value : i) + '"><b>' + esc(o.label) + '</b>' + (o.description ? '<span>' + esc(o.description) + '</span>' : '') + '</button>'
+      // Which texts fit. Each filter is applied only if it leaves at least one text, so nobody hits a dead end.
+      function matches() {
+        var a = S.a, list = D.texts.slice(), relaxed = false
+        function keep(fn) { var r = list.filter(fn); if (r.length) list = r; else relaxed = true }
+        if (a.special === 'anniv') keep(function (t) { return t.category === 'anniversary' })
+        else keep(function (t) { return t.category !== 'anniversary' })
+        var tr = trad()
+        if (tr === 'orthodox' || tr === 'chabad' || tr === 'sephardic') keep(function (t) { return t.category === 'orthodox' })
+        else if (tr === 'conservative') keep(function (t) { return t.category === 'conservative' })
+        else if (tr === 'reform') keep(function (t) { return t.category === 'reform' || t.category === 'egalitarian' })
+        if (a.couple && a.couple !== 'wm' && !fixed() && tr !== 'conservative') keep(function (t) { return t.inclusive })
+        if (a.lang) keep(function (t) { return !t.languages.length || t.languages.indexOf(a.lang) !== -1 })
+        function score(t) {
+          var n = 0, c = t.category
+          if (!tr) {
+            if (a.background === 'inter') n += c === 'interfaith' ? 3 : c === 'egalitarian' ? 1 : 0
+            if (a.background === 'secular') n += c === 'secular' ? 3 : c === 'egalitarian' ? 1 : 0
+            if (a.background === 'spiritual') n += c === 'spiritual' ? 3 : (c === 'secular' || c === 'egalitarian') ? 1 : 0
+            if (a.background === 'jewish') n += (c === 'egalitarian' || c === 'reform') ? 2 : c === 'conservative' ? 1 : 0
+          }
+          if (a.mutual === 'equal' && !isTrad(t)) n += 1
+          if (a.mutual === 'trad' && isTrad(t)) n += 1
+          if (a.tone && t.tones.indexOf(a.tone) !== -1) n += 2
+          return n
+        }
+        list.sort(function (x, y) { return score(y) - score(x) })
+        return { list: list, relaxed: relaxed, anyFilter: S.a.start === 'help' }
+      }
+
+      function optBtns(list, key) {
+        return '<div class="qopts">' + list.map(function (o) {
+          return '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'
         }).join('') + '</div>'
       }
-      function textList() {
-        var all = D.texts
-        if (S.a.start === 'browse') return S.f === 'all' ? all : all.filter(function (t) { return t.type === S.f })
-        return all.filter(function (t) { return t.type === S.a.type })
-      }
-
       function bar() {
         var n = steps().length, pct = Math.round(((S.i + 1) / n) * 100)
         return '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Progress"><div style="width:' + pct + '%"></div></div>'
       }
+      function card(t) {
+        return '<div class="qcard"><button type="button" class="qopt' + (S.a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag ' + (isTrad(t) ? 'trad' : 'modern') + '">' + esc(tagText(t)) + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qlink qread" data-read="' + esc(t.name) + '">Read the full text</button>' : '') + '</div>'
+      }
+      function extraCards() {
+        return [['I will send my own text', 'Share your own wording and we will lay it out.'], ['I would like help deciding', 'Send your answers and we will choose together.']].map(function (x) {
+          return '<div class="qcard"><button type="button" class="qopt' + (S.a.text === x[0] ? ' sel' : '') + '" data-k="text" data-v="' + esc(x[0]) + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></button></div>'
+        }).join('')
+      }
 
-      function answers() {
-        var a = S.a, out = []
+      function answerRows() {
+        var a = S.a, rows = []
         if (a.start === 'help') {
-          out.push({ question: 'Text type', answer: a.type === 'trad' ? 'Traditional (rabbinically approved)' : 'Custom modern' })
-          qs().forEach(function (q, n) { out.push({ question: q.question, answer: optLabel(q.options, a['q' + n]) }) })
-          if (D.languages.length) out.push({ question: 'Languages', answer: optLabel(D.languages, a.lang) })
-        } else out.push({ question: 'How they started', answer: 'Browsed the texts directly' })
-        out.push({ question: 'Chosen text', answer: a.text })
-        return out
+          steps().forEach(function (c) {
+            if (!HELP[c] || c === 'start') return
+            rows.push({ step: c, question: opts(c).q, answer: label(c, a[c]) })
+          })
+        } else rows.push({ step: 'start', question: 'How they started', answer: 'Browsed the texts directly' })
+        rows.push({ step: 'text', question: 'Chosen text', answer: a.text })
+        return rows
       }
 
       function view() {
         var a = S.a, c = cur(), h = bar()
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p></div>'
-        if (c === 'start') {
-          h += '<h2>How would you like to start?</h2>' + opts([{ label: 'Help me choose a text', description: 'Answer a few quick questions and we will suggest the best fit.', value: 'help' }, { label: 'Show me the texts', description: 'Go straight to the examples and read them yourself.', value: 'browse' }], 'start')
-        }
-        if (c === 'type') {
-          h += '<h2>What kind of text are you looking for?</h2><p class="qsub">This one choice shapes everything else. You can change it later.</p>' + opts([{ label: 'Traditional text', description: 'Approved by rabbinic authority, with the wording your rabbi expects.', value: 'trad' }, { label: 'Custom modern text', description: 'Written around you, with your own voice, values and story.', value: 'modern' }], 'type')
-        }
-        if (c === 'follow') {
-          h += '<h2>' + (a.type === 'trad' ? 'A little more about your ceremony' : 'Tell us how you imagine it') + '</h2>'
-          qs().forEach(function (q, n) { h += '<p class="qq">' + esc(q.question) + '</p>' + opts(q.options, 'q' + n) })
-        }
-        if (c === 'lang') {
-          h += '<h2>Which languages would you like on the ketubah?</h2><p class="qsub">Choose what you would like printed on it.</p>' + opts(D.languages, 'lang')
+        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['help', 'Help me choose a text', 'Answer a few quick questions and we will suggest the best fit.'], ['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.']], 'start')
+        else if (HELP[c]) {
+          var d = opts(c)
+          h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
+          if (c === 'tradition') h += '<div class="qtip"><b>Questions to ask your rabbi</b><ul><li>Do you require a specific ketubah text?</li><li>Is English alongside the Hebrew or Aramaic okay?</li><li>How should our Hebrew names and the location be written?</li><li>Would you like to review the text before it is laid out?</li></ul></div>'
         }
         if (c === 'text') {
-          var help = a.start === 'help'
-          h += '<h2>' + (help ? 'Texts we suggest' : 'All ketubah texts') + '</h2><p class="qsub">' + (help ? 'Matched to your answers.' : 'Read each one, then choose the one that feels like yours.') + '</p>'
-          if (!help) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
-          var list = textList()
-          h += list.length ? '<div class="qopts">' + list.map(function (t) {
-            return '<div class="qcard"><button type="button" class="qopt' + (a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag ' + t.type + '">' + (t.type === 'trad' ? 'Rabbinically approved' : 'Custom modern') + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qlink qread" data-read="' + esc(t.name) + '">Read the full text</button>' : '') + '</div>'
-          }).join('') + '</div>' : '<p class="qsub">No texts are listed here yet.</p>'
-          if (help) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
+          var m = matches(), browse = a.start === 'browse' || S.all, list = m.list
+          if (browse) list = D.texts.filter(function (t) { return S.f === 'all' || (S.f === 'trad' ? isTrad(t) : !isTrad(t)) })
+          h += '<h2>' + (browse ? 'All ketubah texts' : 'Texts we suggest') + '</h2><p class="qsub">' + (browse ? 'Read each one, then choose the one that feels like yours.' : (m.relaxed ? 'We do not have an exact match for every answer yet, so these are the closest. Tobi will help you narrow it down.' : 'Matched to your answers.')) + '</p>'
+          if (browse) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
+          h += '<div class="qopts">' + list.map(card).join('') + extraCards() + '</div>'
+          if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
         if (c === 'info') {
           h += '<h2>Tell us about you both</h2><p class="qsub">These names go on your ketubah, so spell them as you want them to appear.</p><div class="form"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />' +
@@ -139,8 +194,9 @@ const data = {
             '<label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
         }
         if (c === 'review') {
-          var rows = answers().map(function (r) { return [r.question, r.answer, r.question === 'Chosen text' ? steps().indexOf('text') : (a.start === 'help' ? (r.question === 'Text type' ? 1 : r.question === 'Languages' ? steps().indexOf('lang') : steps().indexOf('follow')) : 0)] })
-          rows.push(['Partners', a.n1 + ' and ' + a.n2, steps().indexOf('info')], ['Date', a.date || 'Not given', steps().indexOf('info')], ['Venue', a.venue || 'Not given', steps().indexOf('info')], ['Contact', a.email, steps().indexOf('info')])
+          var s = steps()
+          var rows = answerRows().map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
+          rows.push(['Partners', a.n1 + ' and ' + a.n2, s.indexOf('info')], ['Date', a.date || 'Not given', s.indexOf('info')], ['Venue', a.venue || 'Not given', s.indexOf('info')], ['Contact', a.email, s.indexOf('info')])
           h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
         }
         var last = c === 'review'
@@ -154,36 +210,34 @@ const data = {
         root.querySelectorAll('.qopt').forEach(function (b) {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
-            if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all' }
-            if (k === 'type' && S.a.type !== v) { Object.keys(S.a).forEach(function (x) { if (/^q\d|^text$/.test(x)) delete S.a[x] }) }
+            if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false }
+            else if (k !== 'text') delete S.a.text
             S.a[k] = v; S.msg = ''; persist(); draw()
           }
         })
         root.querySelectorAll('.qread').forEach(function (b) { b.onclick = function () { openText(b.dataset.read) } })
-        root.querySelectorAll('.filters button').forEach(function (b) { b.onclick = function () { S.f = b.dataset.f; persist(); draw() } })
-        root.querySelectorAll('[data-f]').forEach(function (el) {
-          if (el.tagName === 'BUTTON') return
+        root.querySelectorAll('.filters button').forEach(function (b) { b.onclick = function () { S.f = b.dataset.f; draw() } })
+        root.querySelectorAll('input[data-f], textarea[data-f]').forEach(function (el) {
           el.oninput = function () { S.a[el.dataset.f] = el.value; persist(); var n = document.getElementById('next'); if (n) n.style.opacity = canNext() ? '' : '.55' }
         })
         root.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); S.i = +x.dataset.go; persist(); draw() } })
-        var all = document.getElementById('all'); if (all) all.onclick = function () { S.a.start = 'browse'; S.i = steps().indexOf('text'); persist(); draw() }
-        var back = document.getElementById('back'); if (back) back.onclick = function () { S.i--; S.msg = ''; persist(); draw(); root.scrollIntoView({ block: 'start' }) }
+        var all = document.getElementById('all'); if (all) all.onclick = function () { S.all = true; draw() }
+        var back = document.getElementById('back'); if (back) back.onclick = function () { S.i--; S.msg = ''; S.all = false; persist(); draw(); root.scrollIntoView({ block: 'start' }) }
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
         var next = document.getElementById('next')
         if (next) next.onclick = function () {
           if (!canNext()) { S.msg = cur() === 'info' ? 'Add both names and a valid email to continue.' : 'Choose an option to continue.'; draw(); return }
           S.msg = ''
           if (cur() === 'review') return send()
-          S.i++; persist(); draw(); root.scrollIntoView({ block: 'start' })
+          S.i++; S.all = false; persist(); draw(); root.scrollIntoView({ block: 'start' })
         }
       }
 
-      var dlg = document.getElementById('q-dialog')
       function openText(name) {
         var t = D.texts.filter(function (x) { return x.name === name })[0]
         if (!t) return
         document.getElementById('q-dialog-title').textContent = t.name
-        document.getElementById('q-dialog-tag').textContent = t.type === 'trad' ? 'Rabbinically approved' : 'Custom modern'
+        document.getElementById('q-dialog-tag').textContent = tagText(t)
         document.getElementById('q-dialog-body').innerHTML = String(t.fullText).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>' }).join('')
         var pick = document.getElementById('q-dialog-pick')
         pick.textContent = S.a.text === name ? 'Chosen' : 'Choose this text'
@@ -200,7 +254,7 @@ const data = {
         try {
           var res = await fetch('/api/questionnaire', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.text, answers: answers() }),
+            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.text, answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }),
           })
           var out = await res.json().catch(function () { return {} })
           ok = res.ok
@@ -256,6 +310,10 @@ const data = {
   .qtext p { margin: 0 0 1em; line-height: 1.7; }
   .qclose { position: absolute; top: 10px; right: 14px; font-size: 1.8rem; line-height: 1; background: none; border: none; color: var(--muted); cursor: pointer; }
   .qdlgnav { display: flex; justify-content: center; margin-top: 18px; }
+  .qtip { max-width: 560px; margin: 26px auto 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; text-align: left; font-size: .95rem; color: var(--muted); }
+  .qtip b { color: var(--text); }
+  .qtip ul { margin: 8px 0 0; padding-left: 20px; }
+  .qtip li { margin: 3px 0; }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   @media (max-width: 520px) { .qsum > div { flex-direction: column; gap: 2px; } .qsum > div > span:last-child { text-align: left; } }
