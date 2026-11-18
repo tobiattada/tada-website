@@ -245,7 +245,7 @@ const data = {
           }
         }
         if (c === 'info' && a.start === 'own') h += '<h2>Your details</h2><p class="qsub">So we know who to reply to.</p><div class="form wide"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" /><div class="row2"><label>Your name<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="name" placeholder="Full name" /></label><label>Email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div><label>Comments<textarea rows="5" data-f="notes" placeholder="Anything we should know about your text, your wedding or your ceremony">' + esc(a.notes) + '</textarea></label></div>'
-        else if (c === 'info') h += '<h2>Fill in your Details</h2><p class="qsub">These details go on your ketubah, so spell names as you want them to appear.</p>' + infoFields()
+        else if (c === 'info') h += '<h2>Fill in your Details</h2><p class="qsub">These details go directly into your ketubah. If Hebrew is written in transliteration, I will confirm spelling in final draft.</p>' + infoFields()
         if (c === 'review') {
           var s = steps()
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }
