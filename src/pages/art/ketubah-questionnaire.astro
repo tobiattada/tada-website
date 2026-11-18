@@ -100,12 +100,19 @@ const data = {
       }
       function label(c, v) { var o = (opts(c) || { o: [] }).o.filter(function (x) { return x[0] === v })[0]; return o ? o[1] : '' }
 
+      function ownReady() {
+        var a = S.a
+        if (a.ownmode === 'text') return !!(a.owntext || '').trim()
+        if (a.ownmode === 'link') return /\S{4,}/.test(a.ownlink || '')
+        if (a.ownmode === 'file') return !!S.file
+        return false
+      }
       function infoOk() { var a = S.a; return !!(a.n1 && (a.start === 'own' || a.n2) && /^\S+@\S+\.\S+$/.test(a.email || '')) }
       function canNext() {
         var a = S.a, c = cur()
         if (c === 'start') return !!a.start
         if (c === 'text') return !!a.text
-        if (c === 'owntext') return !!((a.owntext || '').trim() || S.file)
+        if (c === 'owntext') return ownReady()
         if (c === 'info') return infoOk()
         if (c === 'review') return true
         return a[c] != null
@@ -184,7 +191,7 @@ const data = {
         } else if (a.start === 'own') {
           rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
           var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
-          rows.push({ step: 'owntext', question: 'Their text', answer: [words ? words + ' words pasted' : '', S.file ? 'File: ' + S.file.name : ''].filter(Boolean).join(', ') })
+          rows.push({ step: 'owntext', question: 'Their text', answer: a.ownmode === 'text' ? words + ' words pasted' : a.ownmode === 'link' ? 'Link: ' + (a.ownlink || '') : a.ownmode === 'file' && S.file ? 'File: ' + S.file.name : '' })
           return rows
         } else rows.push({ step: 'start', question: 'How they started', answer: 'Browsed the texts directly' })
         rows.push({ step: 'text', question: 'Chosen text', answer: a.text })
@@ -209,8 +216,14 @@ const data = {
           if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
         if (c === 'owntext') {
-          h += '<h2>Send us your text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p><div class="form wide"><label>Your text<textarea rows="9" data-f="owntext" placeholder="Paste a Google doc link or the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>' +
-            '<div class="qfile"><input type="file" id="ownfile" accept=".pdf,.doc,.docx,.txt,.rtf,.odt" hidden /><label for="ownfile" class="qread">' + UPLOAD + ' ' + (S.file ? 'Choose a different file' : 'Attach a file') + '</label>' + (S.file ? '<span>' + esc(S.file.name) + ' <button type="button" class="qlink" id="rmfile">Remove</button></span>' : (a.ownfile ? '<span>Please attach ' + esc(a.ownfile) + ' again.</span>' : '')) + '</div>'
+          h += '<h2>Send us your text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p>'
+          if (!a.ownmode) h += optBtns([['file', 'Upload a file', 'A PDF or Word file'], ['link', 'Paste a link', 'A Google Doc or other link'], ['text', 'Paste the text', 'Type or paste the full wording']], 'ownmode')
+          else {
+            if (a.ownmode === 'text') h += '<div class="form wide"><label>Your text<textarea rows="9" data-f="owntext" placeholder="Paste the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>'
+            if (a.ownmode === 'link') h += '<div class="form wide"><label>Link to your text<input data-f="ownlink" inputmode="url" value="' + esc(a.ownlink) + '" placeholder="https://docs.google.com/document/..." autocomplete="off" /></label></div><p class="qsub" style="margin-top:12px">Make sure anyone with the link can view it.</p>'
+            if (a.ownmode === 'file') h += '<div class="qfile"><input type="file" id="ownfile" accept=".pdf,.doc,.docx,.txt,.rtf,.odt" hidden /><label for="ownfile" class="qread">' + UPLOAD + ' ' + (S.file ? 'Choose a different file' : 'Attach a file') + '</label>' + (S.file ? '<span>' + esc(S.file.name) + ' <button type="button" class="qlink" id="rmfile">Remove</button></span>' : (a.ownfile ? '<span>Please attach ' + esc(a.ownfile) + ' again.</span>' : '<span>PDF or Word, up to 4 MB</span>')) + '</div>'
+            h += '<p style="text-align:center;margin-top:18px"><button type="button" class="qlink" id="ownback">Choose a different way</button></p>'
+          }
         }
         if (c === 'info' && a.start === 'own') h += '<h2>Your details</h2><p class="qsub">So we know who to reply to.</p><div class="form wide"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" /><div class="row2"><label>Your name<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="name" placeholder="Full name" /></label><label>Email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div><label>Comments<textarea rows="5" data-f="notes" placeholder="Anything we should know about your text, your wedding or your ceremony">' + esc(a.notes) + '</textarea></label></div>'
         else if (c === 'info') h += '<h2>Tell us about you both</h2><p class="qsub">These names go on your ketubah, so spell them as you want them to appear.</p>' + infoFields()
@@ -262,6 +275,7 @@ const data = {
           fr.onerror = function () { S.msg = 'That file could not be read. Try again.'; draw() }
           fr.readAsDataURL(f)
         }
+        var ob = document.getElementById('ownback'); if (ob) ob.onclick = function () { delete S.a.ownmode; S.msg = ''; persist(); draw() }
         var rm = document.getElementById('rmfile'); if (rm) rm.onclick = function () { S.file = null; delete S.a.ownfile; persist(); draw() }
         var reset = document.getElementById('reset')
         if (reset) reset.onclick = function () {
@@ -316,7 +330,7 @@ const data = {
         try {
           var res = await fetch('/api/questionnaire', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.start === 'own' ? 'Own text' : a.text, ownText: a.owntext || '', file: S.file, answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }),
+            body: JSON.stringify({ website: '', partner1: a.n1, partner2: a.n2, email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.start === 'own' ? 'Own text' : a.text, ownText: a.ownmode === 'text' ? (a.owntext || '') : '', ownLink: a.ownmode === 'link' ? (a.ownlink || '') : '', file: a.ownmode === 'file' ? S.file : null, answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }),
           })
           var out = await res.json().catch(function () { return {} })
           ok = res.ok

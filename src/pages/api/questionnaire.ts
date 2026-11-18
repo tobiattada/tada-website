@@ -36,6 +36,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   // Their own text, pasted and/or attached as a file (PDF, Word, text, rich text; sent as base64 and capped at about 4 MB).
   const ownText = text(body.ownText, 20000)
+  const ownLink = text(body.ownLink, 1000)
   const attachments: { filename: string; content: string }[] = []
   const file = body.file as Record<string, unknown> | undefined
   if (file && typeof file === 'object') {
@@ -48,7 +49,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   // Someone sending their own text only needs an email; everyone else gives both names.
   if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: 'Enter a valid email address.' }, 400)
-  const sendingOwn = Boolean(ownText || attachments.length)
+  const sendingOwn = Boolean(ownText || ownLink || attachments.length)
   if (!sendingOwn && (!partner1 || !partner2)) return json({ error: 'Enter both names.' }, 400)
 
   const message = [
@@ -61,6 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
     '',
     text(body.notes) ? `Notes:\n${text(body.notes)}` : '',
     ownText ? `\nTheir own text:\n${ownText}` : '',
+    ownLink ? `\nLink to their text: ${ownLink}` : '',
     attachments.length ? `\nAttached file: ${attachments[0].filename}` : '',
   ]
     .join('\n')
