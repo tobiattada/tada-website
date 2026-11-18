@@ -9,8 +9,8 @@ const data = {
   intro: q?.intro || '',
   thankYou: q?.thankYou || 'Thank you. Your answers are with us, and we will reply within a couple of days.',
   categories: cats
-    .map(({ slug, entry }) => ({ slug, name: entry.name as unknown as string, group: entry.group, checkbox: entry.checkboxLabel, order: entry.order ?? 10 }))
-    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)),
+    .map(({ slug, entry }) => ({ slug, name: entry.name as unknown as string, group: entry.group }))
+    .sort((a, b) => a.name.localeCompare(b.name)),
   texts: (q?.texts ?? [])
     .filter((t) => t.name)
     .map((t) => ({
@@ -63,23 +63,20 @@ const data = {
 
       var GROUP = {}
       D.categories.forEach(function (c) { GROUP[c.slug] = c.group })
-      function isTrad(t) { return GROUP[t.category] === 'trad' }
 
       var LANGS = [['aramaic', 'Aramaic only', ''], ['aramaic-en', 'Aramaic with an English translation', ''], ['he-en', 'Hebrew and English', ''], ['he', 'Hebrew only', ''], ['other', 'Other', '']]
       var Q = {
         type: { q: 'What kind of text are you looking for?', sub: '', o: [
           ['trad', 'Traditional', 'Rooted in rabbinic tradition, with wording your rabbi or officiant will recognize.'],
-          ['modern', 'Modern', 'Contemporary wording written around your relationship: egalitarian, interfaith, secular or spiritual.']] },
+          ['modern', 'Modern', 'Contemporary wording written around your relationship and your values.'],
+          ['inclusive', 'Interfaith / Inclusive', 'Welcoming wording for interfaith couples, same-sex couples and anyone who wants inclusive language.']] },
       }
-      // The "select all that resonate" options come from the categories that have wording set for them.
-      var RES = { trad: [], modern: [] }
-      D.categories.forEach(function (c) { if (c.checkbox && RES[c.group]) RES[c.group].push([c.slug, c.checkbox]) })
       var AUTO = { start: 1, type: 1, lang: 1 }
 
       function steps() {
         if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
         if (S.a.start === 'own') return ['start', 'owntext', 'info', 'review']
-        return ['start', 'type', 'lang'].concat(RES[S.a.type] && RES[S.a.type].length ? ['resonate'] : [], ['text', 'info', 'review'])
+        return ['start', 'type', 'lang', 'text', 'info', 'review']
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
       function opts(c) {
@@ -87,7 +84,6 @@ const data = {
         return Q[c]
       }
       function label(c, v) { var o = (opts(c) || { o: [] }).o.filter(function (x) { return x[0] === v })[0]; return o ? o[1] : '' }
-      function picked() { return (S.a.resonate || []).filter(function (k) { return (RES[S.a.type] || []).some(function (r) { return r[0] === k }) }) }
 
       function ownReady() {
         var a = S.a
@@ -103,7 +99,7 @@ const data = {
         if (c === 'text') return !!a.text
         if (c === 'owntext') return ownReady()
         if (c === 'info') return infoOk()
-        if (c === 'review' || c === 'resonate') return true
+        if (c === 'review') return true
         return a[c] != null
       }
 
@@ -112,16 +108,12 @@ const data = {
         var a = S.a, list = D.texts.slice(), relaxed = false
         function keep(fn) { var r = list.filter(fn); if (r.length) list = r; else relaxed = true }
         keep(function (t) { return GROUP[t.category] !== 'browse' })
-        if (a.type === 'trad') keep(function (t) { return isTrad(t) })
-        if (a.type === 'modern') keep(function (t) { return GROUP[t.category] === 'modern' })
+        if (a.type) keep(function (t) { return GROUP[t.category] === a.type })
         if (a.lang && a.lang !== 'other') keep(function (t) {
           if (!t.languages.length) return true
           if (a.lang === 'he') return t.languages.indexOf('he') !== -1 || t.languages.indexOf('he-en') !== -1
           return t.languages.indexOf(a.lang) !== -1
         })
-        var chosen = picked()
-        function score(t) { return chosen.indexOf(t.category) !== -1 ? 2 : 0 }
-        list.sort(function (x, y) { return score(y) - score(x) })
         return { list: list, relaxed: relaxed }
       }
 
@@ -172,7 +164,6 @@ const data = {
         if (a.start === 'help') {
           rows.push({ step: 'type', question: Q.type.q, answer: label('type', a.type) })
           rows.push({ step: 'lang', question: opts('lang').q, answer: label('lang', a.lang) })
-          if (RES[a.type] && RES[a.type].length) rows.push({ step: 'resonate', question: 'What resonates', answer: picked().map(function (k) { return (RES[a.type].filter(function (r) { return r[0] === k })[0] || [])[1] }).join('; ') || 'Nothing selected' })
         } else if (a.start === 'own') {
           rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
           var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
@@ -191,18 +182,11 @@ const data = {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
         }
-        if (c === 'resonate') {
-          var on = picked()
-          h += '<h2>Select all options that resonate</h2><p class="qsub">Choose as many as you like, or none. We use them to put the best matches first.</p><div class="qopts">' + RES[a.type].map(function (r) {
-            var sel = on.indexOf(r[0]) !== -1
-            return '<button type="button" class="qopt qchk' + (sel ? ' sel' : '') + '" data-chk="' + r[0] + '" role="checkbox" aria-checked="' + sel + '"><span class="qbox" aria-hidden="true">' + '' + '</span><b>' + esc(r[1]) + '</b></button>'
-          }).join('') + '</div>'
-        }
         if (c === 'text') {
           var m = matches(), browse = a.start === 'browse' || S.all, list = m.list
-          if (browse) list = D.texts.filter(function (t) { return S.f === 'all' || (S.f === 'trad' ? isTrad(t) : !isTrad(t)) })
+          if (browse) list = D.texts.filter(function (t) { return S.f === 'all' || GROUP[t.category] === S.f })
           h += '<h2>' + (browse ? 'All ketubah texts' : 'Texts we suggest') + '</h2><p class="qsub">' + (browse ? 'Read each one, then choose the one that feels like yours.' : (m.relaxed ? 'We do not have an exact match for every answer yet, so these are the closest. Tobi will help you narrow it down.' : 'Matched to your answers.')) + '</p>'
-          if (browse) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
+          if (browse) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern'], ['inclusive', 'Interfaith / Inclusive']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
           h += '<div class="qopts">' + list.map(card).join('') + '</div>'
           if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
@@ -239,20 +223,13 @@ const data = {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false; S.file = null }
             else if (k !== 'text') delete S.a.text
-            if (k === 'type' && S.a.type !== v) { delete S.a.lang; delete S.a.resonate }
+            if (k === 'type' && S.a.type !== v) delete S.a.lang
             S.a[k] = v; S.msg = ''; persist(); draw()
             // A choice on a question moves straight to the next screen; picking a text keeps Continue.
             if (AUTO[k]) {
               var from = S.i
               setTimeout(function () { if (S.i === from && !S.sent) { go(function () { S.i++; S.all = false; persist() }, 'next'); toTop() } }, 260)
             }
-          }
-        })
-        root.querySelectorAll('.qchk').forEach(function (b) {
-          b.onclick = function () {
-            var k = b.dataset.chk, on = picked()
-            S.a.resonate = on.indexOf(k) === -1 ? on.concat(k) : on.filter(function (x) { return x !== k })
-            delete S.a.text; persist(); draw()
           }
         })
         root.querySelectorAll('.qread').forEach(function (b) { b.onclick = function () { openText(b.dataset.read) } })
@@ -433,10 +410,6 @@ const data = {
   .qopt.qown .qico { margin-bottom: 10px; color: var(--muted); }
   .qopt.qown:hover { border-color: var(--ink); }
   .qopt.qown:hover .qico { color: var(--ink); }
-  .qopt.qchk { flex-direction: row; align-items: center; gap: 14px; }
-  .qopt.qchk b { margin: 0; font-weight: 500; font-size: 1rem; }
-  .qbox { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; line-height: 1; color: var(--on-ink); }
-  .qopt.qchk.sel .qbox { background: var(--ink); border-color: var(--ink); }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }

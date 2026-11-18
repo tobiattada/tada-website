@@ -162,19 +162,15 @@ export default config({
         }),
         group: fields.select({
           label: 'Where it belongs',
-          description: 'Traditional and Modern decide which choice leads to this category in the questionnaire. Only under Explore all keeps it out of the suggestions.',
+          description: 'Which first choice in the questionnaire leads to this category. Only under Explore all keeps it out of the suggestions.',
           options: [
             { label: 'Traditional', value: 'trad' },
             { label: 'Modern', value: 'modern' },
+            { label: 'Interfaith / Inclusive', value: 'inclusive' },
             { label: 'Only under Explore all', value: 'browse' },
           ],
           defaultValue: 'modern',
         }),
-        checkboxLabel: fields.text({
-          label: 'Wording for the "Select all options that resonate" list',
-          description: 'Shown as a checkbox on that screen. Texts in the categories people tick come first. Leave blank to leave this category out of the list.',
-        }),
-        order: fields.integer({ label: 'Order in the list', description: 'Lowest first.', defaultValue: 10 }),
       },
     }),
     projects: collection({
