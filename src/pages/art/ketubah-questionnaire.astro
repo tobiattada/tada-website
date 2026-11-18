@@ -276,7 +276,7 @@ const data = {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false; S.file = null }
-            else if (k !== 'text') delete S.a.text
+            else if (k !== 'text' && k !== 'signers') delete S.a.text
             if (k === 'type' && S.a.type !== v) { delete S.a.lang; delete S.a.tags }
             S.a[k] = v; S.msg = ''; persist(); draw()
             // A choice on a question moves straight to the next screen; picking a text keeps Continue.
