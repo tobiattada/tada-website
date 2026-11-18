@@ -65,40 +65,28 @@ const data = {
 
       var LANGS = [['aramaic', 'Aramaic only', ''], ['aramaic-en', 'Aramaic with an English translation', ''], ['he-en', 'Hebrew and English', 'Side by side'], ['en', 'English only', '']]
       var Q = {
-        officiant: { q: 'Who will officiate your wedding?', sub: 'This often decides which texts are possible.', o: [
-          ['req', 'A rabbi who requires a specific text', ''], ['rabbi', 'A rabbi, but we have not asked yet', 'Or they are flexible'],
-          ['other', 'A non-rabbinic officiant', 'A friend, judge, cantor or humanist celebrant'], ['none', 'We do not have one yet', '']] },
-        tradition: { q: 'Which tradition does your rabbi follow?', sub: '', o: [
-          ['orthodox', 'Orthodox', 'The classic Aramaic text'], ['conservative', 'Conservative', 'Includes the Lieberman clause'], ['reform', 'Reform', 'Hebrew and English, usually mutual'],
-          ['sephardic', 'Sephardic or Mizrahi', 'Community customs vary'], ['chabad', 'Chabad', 'Aramaic text accepted by Chabad'], ['unsure', 'I am not sure', 'You can check with your rabbi and still continue']] },
-        background: { q: 'How would you describe your backgrounds?', sub: '', o: [
-          ['jewish', 'Both Jewish', ''], ['inter', 'One of us is not Jewish', 'An interfaith couple'], ['secular', 'Jewish by culture, not religion', 'Secular or humanist'], ['spiritual', 'Spiritual, not religious', '']] },
-        mutual: { q: 'Should the promises be mutual?', sub: '', o: [
-          ['equal', 'Yes, equal promises from both of us', ''], ['trad', 'I am happy with the traditional structure', ''], ['none', 'No preference', '']] },
-        tone: { q: 'What tone feels like you?', sub: '', o: [
-          ['poetic', 'Poetic', 'Song of Songs imagery'], ['plain', 'Plain and direct', 'Clear vows in everyday words'], ['spiritual', 'Spiritual or reflective', ''], ['own', 'We want to write our own', 'We will send you our wording']] },
+        type: { q: 'What kind of text are you looking for?', sub: '', o: [
+          ['trad', 'Traditional', 'Rooted in rabbinic tradition, with wording your rabbi or officiant will recognize.'],
+          ['modern', 'Modern', 'Contemporary wording written around your relationship: egalitarian, interfaith, secular or spiritual.']] },
       }
-      var HELP = { start: 1, officiant: 1, tradition: 1, background: 1, mutual: 1, tone: 1, lang: 1 }
+      var RES = {
+        trad: [['orthodox', 'The classic Aramaic text, as it is traditionally read'], ['conservative', 'Includes the Lieberman clause'], ['english', 'An English translation alongside the Aramaic']],
+        modern: [['equal', 'Equal, mutual promises'], ['inter', 'Honors both of our backgrounds'], ['secular', 'Secular or humanist values'], ['spiritual', 'Spiritual and reflective'], ['poetic', 'Poetic, lyrical language'], ['plain', 'Plain, direct vows']],
+      }
+      var AUTO = { start: 1, type: 1, lang: 1 }
 
-      function rabbi() { return S.a.officiant === 'req' || S.a.officiant === 'rabbi' }
-      function trad() { return rabbi() && S.a.tradition && S.a.tradition !== 'unsure' ? S.a.tradition : '' }
-      function fixed() { var t = trad(); return t === 'orthodox' || t === 'chabad' || t === 'sephardic' }
       function steps() {
         if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
         if (S.a.start === 'own') return ['start', 'owntext', 'info', 'review']
-        var s = ['start', 'officiant']
-        if (rabbi()) s.push('tradition')
-        if (!fixed()) s.push('background')
-        if (!fixed() && trad() !== 'conservative') s.push('mutual', 'tone')
-        s.push('lang', 'text', 'info', 'review')
-        return s
+        return ['start', 'type', 'lang', 'resonate', 'text', 'info', 'review']
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
       function opts(c) {
-        if (c === 'lang') return { q: 'Which languages would you like on the ketubah?', sub: '', o: fixed() ? LANGS.slice(0, 2) : LANGS }
+        if (c === 'lang') return { q: 'Which languages would you like on the ketubah?', sub: '', o: S.a.type === 'trad' ? LANGS.slice(0, 2) : LANGS.slice(2) }
         return Q[c]
       }
       function label(c, v) { var o = (opts(c) || { o: [] }).o.filter(function (x) { return x[0] === v })[0]; return o ? o[1] : '' }
+      function picked() { return (S.a.resonate || []).filter(function (k) { return (RES[S.a.type] || []).some(function (r) { return r[0] === k }) }) }
 
       function ownReady() {
         var a = S.a
@@ -114,7 +102,7 @@ const data = {
         if (c === 'text') return !!a.text
         if (c === 'owntext') return ownReady()
         if (c === 'info') return infoOk()
-        if (c === 'review') return true
+        if (c === 'review' || c === 'resonate') return true
         return a[c] != null
       }
 
@@ -123,26 +111,24 @@ const data = {
         var a = S.a, list = D.texts.slice(), relaxed = false
         function keep(fn) { var r = list.filter(fn); if (r.length) list = r; else relaxed = true }
         keep(function (t) { return t.category !== 'anniversary' })
-        var tr = trad()
-        if (tr === 'orthodox' || tr === 'chabad' || tr === 'sephardic') keep(function (t) { return t.category === 'orthodox' })
-        else if (tr === 'conservative') keep(function (t) { return t.category === 'conservative' })
-        else if (tr === 'reform') keep(function (t) { return t.category === 'reform' || t.category === 'egalitarian' })
+        if (a.type === 'trad') keep(function (t) { return isTrad(t) })
+        if (a.type === 'modern') keep(function (t) { return !isTrad(t) })
         if (a.lang) keep(function (t) { return !t.languages.length || t.languages.indexOf(a.lang) !== -1 })
-        function score(t) {
-          var n = 0, c = t.category
-          if (!tr) {
-            if (a.background === 'inter') n += c === 'interfaith' ? 3 : c === 'egalitarian' ? 1 : 0
-            if (a.background === 'secular') n += c === 'secular' ? 3 : c === 'egalitarian' ? 1 : 0
-            if (a.background === 'spiritual') n += c === 'spiritual' ? 3 : (c === 'secular' || c === 'egalitarian') ? 1 : 0
-            if (a.background === 'jewish') n += (c === 'egalitarian' || c === 'reform') ? 2 : c === 'conservative' ? 1 : 0
-          }
-          if (a.mutual === 'equal' && !isTrad(t)) n += 1
-          if (a.mutual === 'trad' && isTrad(t)) n += 1
-          if (a.tone && t.tones.indexOf(a.tone) !== -1) n += 2
-          return n
+        var HIT = {
+          orthodox: function (t) { return t.category === 'orthodox' },
+          conservative: function (t) { return t.category === 'conservative' },
+          english: function (t) { return t.languages.indexOf('aramaic-en') !== -1 },
+          equal: function (t) { return t.category === 'egalitarian' || t.category === 'reform' },
+          inter: function (t) { return t.category === 'interfaith' },
+          secular: function (t) { return t.category === 'secular' },
+          spiritual: function (t) { return t.category === 'spiritual' || t.tones.indexOf('spiritual') !== -1 },
+          poetic: function (t) { return t.tones.indexOf('poetic') !== -1 },
+          plain: function (t) { return t.tones.indexOf('plain') !== -1 },
         }
+        var chosen = picked()
+        function score(t) { return chosen.reduce(function (n, k) { return n + (HIT[k] && HIT[k](t) ? 2 : 0) }, 0) }
         list.sort(function (x, y) { return score(y) - score(x) })
-        return { list: list, relaxed: relaxed, anyFilter: S.a.start === 'help' }
+        return { list: list, relaxed: relaxed }
       }
 
       function optBtns(list, key) {
@@ -190,10 +176,9 @@ const data = {
       function answerRows() {
         var a = S.a, rows = []
         if (a.start === 'help') {
-          steps().forEach(function (c) {
-            if (!HELP[c] || c === 'start') return
-            rows.push({ step: c, question: opts(c).q, answer: label(c, a[c]) })
-          })
+          rows.push({ step: 'type', question: Q.type.q, answer: label('type', a.type) })
+          rows.push({ step: 'lang', question: opts('lang').q, answer: label('lang', a.lang) })
+          rows.push({ step: 'resonate', question: 'What resonates', answer: picked().map(function (k) { return (RES[a.type].filter(function (r) { return r[0] === k })[0] || [])[1] }).join('; ') || 'Nothing selected' })
         } else if (a.start === 'own') {
           rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
           var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
@@ -208,10 +193,16 @@ const data = {
         var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
-        else if (HELP[c]) {
+        else if (AUTO[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
-          if (c === 'tradition') h += '<div class="qtip"><b>Questions to ask your rabbi</b><ul><li>Do you require a specific ketubah text?</li><li>Is English alongside the Hebrew or Aramaic okay?</li><li>How should our Hebrew names and the location be written?</li><li>Would you like to review the text before it is laid out?</li></ul></div>'
+        }
+        if (c === 'resonate') {
+          var on = picked()
+          h += '<h2>Select all options that resonate</h2><p class="qsub">Choose as many as you like, or none. We use them to put the best matches first.</p><div class="qopts">' + RES[a.type].map(function (r) {
+            var sel = on.indexOf(r[0]) !== -1
+            return '<button type="button" class="qopt qchk' + (sel ? ' sel' : '') + '" data-chk="' + r[0] + '" role="checkbox" aria-checked="' + sel + '"><span class="qbox" aria-hidden="true">' + (sel ? '&#10003;' : '') + '</span><b>' + esc(r[1]) + '</b></button>'
+          }).join('') + '</div>'
         }
         if (c === 'text') {
           var m = matches(), browse = a.start === 'browse' || S.all, list = m.list
@@ -242,7 +233,7 @@ const data = {
           h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button><button type="button" class="qlink" id="reset">Start over</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (HELP[c] && !canNext() ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button><button type="button" class="qlink" id="reset">Start over</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (AUTO[c] && !canNext() ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
@@ -254,12 +245,20 @@ const data = {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false; S.file = null }
             else if (k !== 'text') delete S.a.text
+            if (k === 'type' && S.a.type !== v) { delete S.a.lang; delete S.a.resonate }
             S.a[k] = v; S.msg = ''; persist(); draw()
             // A choice on a question moves straight to the next screen; picking a text keeps Continue.
-            if (HELP[k]) {
+            if (AUTO[k]) {
               var from = S.i
               setTimeout(function () { if (S.i === from && !S.sent) { go(function () { S.i++; S.all = false; persist() }, 'next'); toTop() } }, 260)
             }
+          }
+        })
+        root.querySelectorAll('.qchk').forEach(function (b) {
+          b.onclick = function () {
+            var k = b.dataset.chk, on = picked()
+            S.a.resonate = on.indexOf(k) === -1 ? on.concat(k) : on.filter(function (x) { return x !== k })
+            delete S.a.text; persist(); draw()
           }
         })
         root.querySelectorAll('.qread').forEach(function (b) { b.onclick = function () { openText(b.dataset.read) } })
@@ -440,6 +439,10 @@ const data = {
   .qopt.qown .qico { margin-bottom: 10px; color: var(--muted); }
   .qopt.qown:hover { border-color: var(--ink); }
   .qopt.qown:hover .qico { color: var(--ink); }
+  .qopt.qchk { flex-direction: row; align-items: center; gap: 14px; }
+  .qopt.qchk b { margin: 0; font-weight: 500; font-size: 1rem; }
+  .qbox { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; line-height: 1; color: var(--on-ink); }
+  .qopt.qchk.sel .qbox { background: var(--ink); border-color: var(--ink); }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }
