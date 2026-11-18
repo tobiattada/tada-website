@@ -157,12 +157,13 @@ const data = {
           setTimeout(function () { root.className = '' }, 320)
         }, 170)
       }
+      var EYE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
       function card(t) {
-        return '<div class="qcard"><button type="button" class="qopt' + (S.a.text === t.name ? ' sel' : '') + '" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag ' + (isTrad(t) ? 'trad' : 'modern') + '">' + esc(tagText(t)) + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qlink qread" data-read="' + esc(t.name) + '">Read the full text</button>' : '') + '</div>'
+        return '<div class="qcard' + (S.a.text === t.name ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(t.name) + '"><i class="qtag c-' + esc(t.category) + '">' + esc(tagText(t)) + '</i><b>' + esc(t.name) + '</b>' + (t.description ? '<span>' + esc(t.description) + '</span>' : '') + '</button>' + (t.fullText ? '<button type="button" class="qread" data-read="' + esc(t.name) + '">' + EYE + ' Read text</button>' : '') + '</div>'
       }
       function extraCards() {
         return [['I will send my own text', 'Share your own wording and we will lay it out.'], ['I would like help deciding', 'Send your answers and we will choose together.']].map(function (x) {
-          return '<div class="qcard"><button type="button" class="qopt' + (S.a.text === x[0] ? ' sel' : '') + '" data-k="text" data-v="' + esc(x[0]) + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></button></div>'
+          return '<div class="qcard' + (S.a.text === x[0] ? ' sel' : '') + '"><button type="button" class="qpick" data-k="text" data-v="' + esc(x[0]) + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></button></div>'
         }).join('')
       }
 
@@ -216,7 +217,7 @@ const data = {
 
       function draw() {
         root.innerHTML = view(); updateBar()
-        root.querySelectorAll('.qopt').forEach(function (b) {
+        root.querySelectorAll('.qopt, .qpick').forEach(function (b) {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false }
@@ -255,7 +256,7 @@ const data = {
         var t = D.texts.filter(function (x) { return x.name === name })[0]
         if (!t) return
         document.getElementById('q-dialog-title').textContent = t.name
-        document.getElementById('q-dialog-tag').textContent = tagText(t)
+        var tg = document.getElementById('q-dialog-tag'); tg.textContent = tagText(t); tg.className = 'qtag c-' + t.category
         document.getElementById('q-dialog-body').innerHTML = String(t.fullText).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>' }).join('')
         var pick = document.getElementById('q-dialog-pick')
         pick.textContent = S.a.text === name ? 'Chosen' : 'Choose this text'
@@ -310,7 +311,15 @@ const data = {
   .qopt b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
   .qopt span { display: block; color: var(--muted); font-size: .92rem; }
   .qopt em { display: block; margin-top: 10px; font-size: .9rem; color: var(--muted); line-height: 1.5; }
-  .qtag { display: inline-block; font-style: normal; font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 8px; }
+  .qtag { display: inline-block; font-style: normal; font-family: var(--font); font-size: .74rem; letter-spacing: 0; text-transform: none; padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; background: #ebe6dc; color: #4a4439; }
+  .qtag.c-orthodox { background: #dfe6f5; color: #26396b; }
+  .qtag.c-conservative { background: #d9ecec; color: #14575a; }
+  .qtag.c-reform { background: #e2efd8; color: #3a5a1f; }
+  .qtag.c-egalitarian { background: #f7e6c7; color: #6b4a0f; }
+  .qtag.c-interfaith { background: #f6dcd6; color: #7a2f22; }
+  .qtag.c-secular { background: #eadcf2; color: #53307a; }
+  .qtag.c-spiritual { background: #f4dbe7; color: #7a2a53; }
+  .qtag.c-anniversary { background: #e6e3dc; color: #4a4439; }
   .qnav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
   .qnav > span { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .qlink { font: inherit; background: none; border: none; color: var(--muted); text-decoration: none; cursor: pointer; padding: 6px; }
@@ -323,9 +332,15 @@ const data = {
   .qsum > div > span:last-child { text-align: right; }
   .qsum a { font-size: .8rem; margin-left: 8px; color: inherit; text-decoration: none; opacity: .75; }
   .qsum a:hover { opacity: 1; }
-  .qcard { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-  .qcard .qopt { width: 100%; flex: 1; }
-  .qread { font-size: .9rem; padding: 2px 6px; }
+  .qcard { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .qcard:hover { border-color: var(--ink); }
+  .qcard.sel { border: 2px solid var(--accent); padding: 15px 17px; }
+  .qpick { font: inherit; text-align: left; background: none; border: none; padding: 0; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; flex: 1; width: 100%; }
+  .qpick b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .qpick span { display: block; color: var(--muted); font-size: .92rem; }
+  .qpick:focus-visible, .qread:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .qread { font: inherit; font-size: .85rem; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; }
+  .qread:hover { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
   .qdialog { border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--text); padding: 30px 30px 24px; width: min(680px, calc(100vw - 32px)); max-height: 85vh; overflow: auto; text-align: left; }
   .qdialog::backdrop { background: rgba(30, 33, 45, .55); }
   .qdialog h2 { margin: 4px 0 14px; }
