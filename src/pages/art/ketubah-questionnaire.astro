@@ -193,7 +193,7 @@ const data = {
       function view() {
         var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
-        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['help', 'Help me choose a text', 'Answer a few quick questions and we will suggest the best fit.'], ['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.'], ['own', 'I have my own text', 'Paste or upload the wording you want and send it to us.']], 'start')
+        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Show me the texts', 'Go straight to the examples and read them yourself.'], ['own', 'I have my own text', 'Paste or upload the wording you want and send it to us.']], 'start') + '<p class="qhelpwrap"><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text</button></p>'
         else if (HELP[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
@@ -229,7 +229,7 @@ const data = {
 
       function draw() {
         root.innerHTML = view(); updateBar()
-        root.querySelectorAll('.qopt, .qpick').forEach(function (b) {
+        root.querySelectorAll('.qopt, .qpick, .qhelp').forEach(function (b) {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false; S.file = null }
@@ -388,6 +388,10 @@ const data = {
   .qopts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 420px) { .qopts.four { grid-template-columns: minmax(0, 1fr); } }
   .qfile { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: .92rem; color: var(--muted); }
+  .qhelpwrap { text-align: center; margin: 26px 0 0; }
+  .qhelp { font: inherit; font-size: 1.05rem; background: none; border: none; padding: 8px 12px; color: var(--text); cursor: pointer; text-decoration: none; }
+  .qhelp:hover { color: var(--accent); }
+  .qhelp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }
