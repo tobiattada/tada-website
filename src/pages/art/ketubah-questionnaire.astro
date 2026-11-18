@@ -205,8 +205,8 @@ const data = {
           if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
         if (c === 'owntext') {
-          h += '<h2>Send us your text</h2><p class="qsub">Paste the wording below, or attach a file. Word documents and Google Docs saved as Word work best (no PDFs). We will go over it with you before anything is designed.</p><div class="form"><label>Paste your text<textarea rows="8" data-f="owntext" placeholder="Type or paste the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>' +
-            '<div class="qfile"><input type="file" id="ownfile" accept=".doc,.docx,.txt,.rtf,.odt" hidden /><label for="ownfile" class="qread">' + UPLOAD + ' ' + (S.file ? 'Choose a different file' : 'Attach a file') + '</label>' + (S.file ? '<span>' + esc(S.file.name) + ' <button type="button" class="qlink" id="rmfile">Remove</button></span>' : (a.ownfile ? '<span>Please attach ' + esc(a.ownfile) + ' again.</span>' : '')) + '</div>'
+          h += '<h2>Send us your text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p><div class="form wide"><label>Your text<textarea rows="9" data-f="owntext" placeholder="Paste a Google doc link or the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>' +
+            '<div class="qfile"><input type="file" id="ownfile" accept=".pdf,.doc,.docx,.txt,.rtf,.odt" hidden /><label for="ownfile" class="qread">' + UPLOAD + ' ' + (S.file ? 'Choose a different file' : 'Attach a file') + '</label>' + (S.file ? '<span>' + esc(S.file.name) + ' <button type="button" class="qlink" id="rmfile">Remove</button></span>' : (a.ownfile ? '<span>Please attach ' + esc(a.ownfile) + ' again.</span>' : '')) + '</div>'
         }
         if (c === 'info') {
           h += '<h2>Tell us about you both</h2><p class="qsub">These names go on your ketubah, so spell them as you want them to appear.</p><div class="form"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />' +
@@ -254,7 +254,7 @@ const data = {
         if (pickFile) pickFile.onchange = function () {
           var f = pickFile.files && pickFile.files[0]
           if (!f) return
-          if (!/\.(docx?|txt|rtf|odt)$/i.test(f.name)) { S.msg = 'Attach a Word, text or rich text file (no PDFs).'; draw(); return }
+          if (!/\.(pdf|docx?|txt|rtf|odt)$/i.test(f.name)) { S.msg = 'Attach a PDF or Word file.'; draw(); return }
           if (f.size > 4 * 1024 * 1024) { S.msg = 'That file is over 4 MB. Please send a smaller one or paste the text.'; draw(); return }
           var fr = new FileReader()
           fr.onload = function () { S.file = { name: f.name, data: String(fr.result).split(',')[1] || '' }; S.a.ownfile = f.name; S.msg = ''; persist(); draw() }
@@ -397,5 +397,6 @@ const data = {
   .qfile { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: .92rem; color: var(--muted); }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
+  .q .form.wide { max-width: none; }
   @media (max-width: 520px) { .qsum > div { flex-direction: column; gap: 2px; } .qsum > div > span:last-child { text-align: left; } }
 </style>
