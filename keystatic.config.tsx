@@ -732,6 +732,7 @@ export default config({
                 { label: 'Aramaic only', value: 'aramaic' },
                 { label: 'Aramaic with English translation', value: 'aramaic-en' },
                 { label: 'Hebrew and English', value: 'he-en' },
+                { label: 'Hebrew only', value: 'he' },
                 { label: 'English only', value: 'en' },
               ],
             }),

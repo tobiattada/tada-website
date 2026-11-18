@@ -63,7 +63,7 @@ const data = {
       function isTrad(t) { return t.category === 'orthodox' || t.category === 'conservative' }
       function tagText(t) { return (isTrad(t) ? 'Rabbinically approved · ' : '') + (CAT[t.category] || t.category) }
 
-      var LANGS = [['aramaic', 'Aramaic only', ''], ['aramaic-en', 'Aramaic with an English translation', ''], ['he-en', 'Hebrew and English', 'Side by side'], ['en', 'English only', '']]
+      var LANGS = [['aramaic', 'Aramaic only', ''], ['aramaic-en', 'Aramaic with an English translation', ''], ['he-en', 'Hebrew and English', ''], ['he', 'Hebrew only', ''], ['other', 'Other', '']]
       var Q = {
         type: { q: 'What kind of text are you looking for?', sub: '', o: [
           ['trad', 'Traditional', 'Rooted in rabbinic tradition, with wording your rabbi or officiant will recognize.'],
@@ -114,7 +114,11 @@ const data = {
         keep(function (t) { return t.category !== 'anniversary' })
         if (a.type === 'trad') keep(function (t) { return isTrad(t) })
         if (a.type === 'modern') keep(function (t) { return !isTrad(t) })
-        if (a.lang) keep(function (t) { return !t.languages.length || t.languages.indexOf(a.lang) !== -1 })
+        if (a.lang && a.lang !== 'other') keep(function (t) {
+          if (!t.languages.length) return true
+          if (a.lang === 'he') return t.languages.indexOf('he') !== -1 || t.languages.indexOf('he-en') !== -1
+          return t.languages.indexOf(a.lang) !== -1
+        })
         var HIT = {
           orthodox: function (t) { return t.category === 'orthodox' },
           conservative: function (t) { return t.category === 'conservative' },
