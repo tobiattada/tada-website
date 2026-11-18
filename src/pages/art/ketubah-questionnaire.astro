@@ -170,9 +170,10 @@ const data = {
       function partnerBlock(n, title) {
         var a = S.a, k = 'p' + n, open = !!a[k + 'on']
         var rel = a[k + 'rel'] || 'child'
-        var parents = open ? '<div class="qparents"><label>Listed as<select data-f="' + k + 'rel"><option value="son"' + (rel === 'son' ? ' selected' : '') + '>Son of</option><option value="daughter"' + (rel === 'daughter' ? ' selected' : '') + '>Daughter of</option><option value="child"' + (rel === 'child' ? ' selected' : '') + '>Child of</option></select></label>' +
-          '<div class="row2"><label>Father or parent<input data-f="' + k + 'f" value="' + esc(a[k + 'f']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'fhe" value="' + esc(a[k + 'fhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div>' +
-          '<div class="row2"><label>Mother or parent<input data-f="' + k + 'm" value="' + esc(a[k + 'm']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'mhe" value="' + esc(a[k + 'mhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div></div>' : ''
+        var parents = open ? '<div class="qparents">' +
+          '<label>Listed as<select data-f="' + k + 'rel"><option value="son"' + (rel === 'son' ? ' selected' : '') + '>Son of</option><option value="daughter"' + (rel === 'daughter' ? ' selected' : '') + '>Daughter of</option><option value="child"' + (rel === 'child' ? ' selected' : '') + '>Child of</option></select></label>' +
+          '<label>Father or parent<input data-f="' + k + 'f" value="' + esc(a[k + 'f']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'fhe" value="' + esc(a[k + 'fhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label>' +
+          '<label class="qm">Mother or parent<input data-f="' + k + 'm" value="' + esc(a[k + 'm']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'mhe" value="' + esc(a[k + 'mhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div>' : ''
         return '<fieldset class="qpartner"><legend>' + title + '</legend><div class="row2"><label>Name<input data-f="n' + n + '" value="' + esc(a['n' + n]) + '" autocomplete="off" placeholder="Full name" /></label><label>Hebrew name<input data-f="n' + n + 'he" value="' + esc(a['n' + n + 'he']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div>' + parents +
           '<button type="button" class="qlink qtoggle" data-toggle="' + k + 'on">' + (open ? '&minus; Remove parents\' names' : '+ Add parents\' names') + '</button></fieldset>'
       }
@@ -182,7 +183,7 @@ const data = {
           partnerBlock(1, 'Partner one') + partnerBlock(2, 'Partner two') +
           '<div class="row2"><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label><label>Ceremony time<input type="time" data-f="time" value="' + esc(a.time) + '" /></label></div>' +
           '<div class="row2"><label>City and State<input data-f="venue" value="' + esc(a.venue) + '" autocomplete="off" /></label><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label></div>' +
-          '<label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
+          '<label>Anything else we should know?<textarea rows="2" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label></div>'
       }
       function parentLine(n) {
         var a = S.a, k = 'p' + n
@@ -473,10 +474,16 @@ const data = {
   .qopt.qchk b { margin: 0; font-weight: 500; font-size: 1.1rem; }
   .qbox { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 6px; }
   .qopt.qchk.sel .qbox { background: var(--ink); border-color: var(--ink); }
-  .qpartner { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 14px; margin: 0; display: grid; gap: 14px; text-align: left; min-width: 0; }
+  .qpartner { border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 10px; margin: 0; display: grid; gap: 10px; text-align: left; min-width: 0; }
   .qpartner legend { font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 0 8px; }
-  .qparents { display: grid; gap: 14px; }
-  .qtoggle { justify-self: start; padding: 4px 0; }
+  .qparents { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; }
+  .qparents .qm { grid-column: 2; }
+  @media (max-width: 640px) { .qparents { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .qparents > label:first-child { grid-column: 1 / -1; } .qparents .qm { grid-column: auto; } }
+  .q .form { gap: 10px; }
+  .q .form label { gap: 4px; }
+  .q .form input, .q .form textarea, .q .form select { padding: 9px 12px; }
+  .q .form input[type="date"], .q .form input[type="time"] { min-height: 40px; }
+  .qtoggle { justify-self: start; padding: 0; font-size: .9rem; }
   .q .form select { font: 16px var(--font); padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); width: 100%; box-sizing: border-box; }
   .qdone { padding: 30px 10px; }
   .q .form { max-width: 620px; }
