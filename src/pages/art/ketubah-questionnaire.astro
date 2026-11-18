@@ -206,7 +206,7 @@ const data = {
           var on = picked()
           h += '<h2>Select all options that resonate</h2><p class="qsub">Choose as many as you like, or none. We use them to put the best matches first.</p><div class="qopts">' + RES[a.type].map(function (r) {
             var sel = on.indexOf(r[0]) !== -1
-            return '<button type="button" class="qopt qchk' + (sel ? ' sel' : '') + '" data-chk="' + r[0] + '" role="checkbox" aria-checked="' + sel + '"><span class="qbox" aria-hidden="true">' + (sel ? '&#10003;' : '') + '</span><b>' + esc(r[1]) + '</b></button>'
+            return '<button type="button" class="qopt qchk' + (sel ? ' sel' : '') + '" data-chk="' + r[0] + '" role="checkbox" aria-checked="' + sel + '"><span class="qbox" aria-hidden="true">' + '' + '</span><b>' + esc(r[1]) + '</b></button>'
           }).join('') + '</div>'
         }
         if (c === 'text') {
