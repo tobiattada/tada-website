@@ -227,7 +227,7 @@ const data = {
   .qbar { height: 8px; max-width: 560px; margin: 0 auto 32px; border-radius: 999px; background: var(--line); overflow: hidden; }
   .qbar > div { height: 100%; background: var(--ink); border-radius: 999px; transition: width .35s ease; }
   .qopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; text-align: left; }
-  .qopt { font: inherit; text-align: left; display: block; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; }
+  .qopt { font: inherit; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; }
   .qopt:hover { border-color: var(--ink); }
   .qopt.sel { border: 2px solid var(--accent); padding: 15px 17px; }
   .qopt:focus-visible, .qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
