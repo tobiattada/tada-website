@@ -193,7 +193,7 @@ const data = {
           if (browse) list = D.texts.filter(function (t) { return S.f === 'all' || (S.f === 'trad' ? isTrad(t) : !isTrad(t)) })
           h += '<h2>' + (browse ? 'All ketubah texts' : 'Texts we suggest') + '</h2><p class="qsub">' + (browse ? 'Read each one, then choose the one that feels like yours.' : (m.relaxed ? 'We do not have an exact match for every answer yet, so these are the closest. Tobi will help you narrow it down.' : 'Matched to your answers.')) + '</p>'
           if (browse) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
-          h += '<div class="qopts">' + list.map(card).join('') + extraCards() + '</div>'
+          h += '<div class="qopts">' + list.map(card).join('') + '</div><div class="qextras">' + extraCards() + '</div>'
           if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
         if (c === 'info') {
@@ -338,6 +338,10 @@ const data = {
   .qpick { font: inherit; text-align: left; background: none; border: none; padding: 0; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; flex: 1; width: 100%; }
   .qpick b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
   .qpick span { display: block; color: var(--muted); font-size: .92rem; }
+  .qextras { display: grid; gap: 12px; margin-top: 12px; text-align: left; }
+  .qextras .qcard { width: 100%; box-sizing: border-box; }
+  .qextras .qpick { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .qextras .qpick b { margin: 0; }
   .qpick:focus-visible, .qread:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .qread { font: inherit; font-size: .85rem; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; }
   .qread:hover { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
