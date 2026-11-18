@@ -6,7 +6,6 @@ const q = await reader.singletons.ketubahQuestionnaire.read()
 
 const data = {
   heading: q?.heading || 'Your Ketubah Text',
-  intro: q?.intro || '',
   thankYou: q?.thankYou || 'Thank you. Your answers are with us, and we will reply within a couple of days.',
   texts: (q?.texts ?? [])
     .filter((t) => t.name)
@@ -24,7 +23,6 @@ const data = {
 <Base title="Your Ketubah Text" description="Answer a few questions to find the right ketubah text, then send your choices to us." noindex={data.texts.length === 0}>
   <section class="page-hero qhero">
     <h1>{data.heading}</h1>
-    {data.intro && <p class="qintro">{data.intro}</p>}
   </section>
 
   <section class="qwrap">
@@ -325,7 +323,6 @@ const data = {
 
 <style is:global>
 .page-hero.qhero h1 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); }
-  .page-hero .qintro { font-family: var(--font); letter-spacing: 0; text-transform: none; font-size: 1.1rem; line-height: 1.6; width: 80%; max-width: none; margin: 18px auto 0; }
   .qwrap { padding: 40px 20px 70px; }
   .q { max-width: 860px; margin: 0 auto; text-align: center; }
   .q h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; }
