@@ -72,12 +72,14 @@ const data = {
 
       var LANGS = { aramaic: ['aramaic', 'Aramaic only', ''], 'aramaic-en': ['aramaic-en', 'Aramaic with an English translation', ''], he: ['he', 'Hebrew', ''], en: ['en', 'English', ''], 'he-en': ['he-en', 'Hebrew and English', ''] }
       var Q = {
+        signers: { q: 'Who will be signing your ketubah?', sub: '', o: [
+          ['w2', '2 Witnesses', ''], ['wbg', '2 Witnesses, Bride, and Groom', ''], ['wbgr', '2 Witnesses, Bride, Groom, and Rabbi', ''], ['wbgo', '2 Witnesses, Bride, Groom, and Officiant', ''], ['other', 'Other', 'Tell us who will sign']] },
         type: { q: 'What kind of text are you looking for?', sub: '', o: [
           ['trad', 'Traditional', 'Rooted in rabbinic tradition, with wording your rabbi or officiant will recognize.'],
           ['modern', 'Modern', 'Contemporary wording written around your relationship and your values.'],
           ['inclusive', 'Interfaith / Inclusive', 'Welcoming wording for interfaith couples, same-sex couples and anyone who wants inclusive language.']] },
       }
-      var AUTO = { start: 1, type: 1, lang: 1 }
+      var AUTO = { start: 1, type: 1, lang: 1, signers: 1 }
       var TAGNAME = {}
       D.tags.forEach(function (t) { TAGNAME[t.slug] = t.name })
       // The "Tell me more" checkboxes: every tag used by a text in the chosen group.
@@ -89,9 +91,9 @@ const data = {
       function pickedTags() { var all = groupTags(); return (S.a.tags || []).filter(function (g) { return all.indexOf(g) !== -1 }) }
 
       function steps() {
-        if (S.a.start === 'browse') return ['start', 'text', 'info', 'review']
+        if (S.a.start === 'browse') return ['start', 'text', 'signers', 'info', 'review']
         if (S.a.start === 'own') return ['start', 'owntext', 'info', 'review']
-        return ['start', 'type', 'lang'].concat(groupTags().length ? ['tell'] : [], ['text', 'info', 'review'])
+        return ['start', 'type', 'lang'].concat(groupTags().length ? ['tell'] : [], ['text', 'signers', 'info', 'review'])
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
       function opts(c) {
@@ -113,6 +115,7 @@ const data = {
         if (c === 'start') return !!a.start
         if (c === 'text') return !!a.text
         if (c === 'owntext') return ownReady()
+        if (c === 'signers') return !!a.signers && (a.signers !== 'other' || !!(a.signersOther || '').trim())
         if (c === 'info') return infoOk()
         if (c === 'review' || c === 'tell') return true
         return a[c] != null
@@ -208,6 +211,7 @@ const data = {
           return rows
         } else rows.push({ step: 'start', question: 'How they started', answer: 'Browsed the texts directly' })
         rows.push({ step: 'text', question: 'Chosen text', answer: a.text })
+        rows.push({ step: 'signers', question: Q.signers.q, answer: a.signers === 'other' ? 'Other: ' + (a.signersOther || '') : label('signers', a.signers) })
         return rows
       }
 
@@ -217,7 +221,7 @@ const data = {
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
         else if (AUTO[c]) {
           var d = opts(c)
-          h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c) + (c === 'lang' ? '<p class="qfine">For an alternative language or third translation, please contact me directly.</p>' : '')
+          h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c) + (c === 'lang' ? '<p class="qfine">For an alternative language or third translation, please contact me directly.</p>' : '') + (c === 'signers' && a.signers === 'other' ? '<div class="form wide" style="margin-top:20px"><label>Who will sign?<input data-f="signersOther" value="' + esc(a.signersOther) + '" autocomplete="off" placeholder="For example: 2 Witnesses and the Cantor" /></label></div>' : '')
         }
         if (c === 'tell') {
           var on = pickedTags()
@@ -261,7 +265,7 @@ const data = {
           h += '<h2>Does everything look right?</h2><p class="qsub">Check your answers, then send them to us.</p><div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' <a href="#" data-go="' + r[2] + '">Edit</a></span></div>' }).join('') + '</div>'
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button><button type="button" class="qlink" id="reset">Start over</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (AUTO[c] && !canNext() ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button><button type="button" class="qlink" id="reset">Start over</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (AUTO[c] && S.a[c] == null ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
@@ -276,7 +280,7 @@ const data = {
             if (k === 'type' && S.a.type !== v) { delete S.a.lang; delete S.a.tags }
             S.a[k] = v; S.msg = ''; persist(); draw()
             // A choice on a question moves straight to the next screen; picking a text keeps Continue.
-            if (AUTO[k]) {
+            if (AUTO[k] && !(k === 'signers' && v === 'other')) {
               var from = S.i
               setTimeout(function () { if (S.i === from && !S.sent) { go(function () { S.i++; S.all = false; persist() }, 'next'); toTop() } }, 260)
             }
