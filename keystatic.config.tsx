@@ -483,7 +483,7 @@ export default config({
         artLink: fields.text({
           label: 'Right box: link',
           description: 'A page on this site such as /art, or a full web address.',
-          defaultValue: '/art',
+          defaultValue: '/art/ketubahs',
         }),
         artColor: colorField({ label: 'Right box: colour', defaultValue: 'charcoal' }),
         artPreviewCount: fields.select({
@@ -556,20 +556,19 @@ export default config({
     }),
 
     weddingsPage: singleton({
-      label: 'Art Landing Page',
+      label: 'Ketubahs & Invitations pages',
       path: 'src/content/weddingspage',
-      previewUrl: '/art',
+      previewUrl: '/art/ketubahs',
       format: { data: 'yaml' },
       schema: {
-        heading: fields.text({ label: 'Heading (shown with Ketubahs)', defaultValue: 'Weddings' }),
-        subheading: fields.text({ label: 'Subheading (shown with Ketubahs)', defaultValue: 'Custom designed for your wedding day' }),
-        intro: fields.text({ label: 'Intro paragraph (shown with Ketubahs, optional)', multiline: true }),
+        heading: fields.text({ label: 'Ketubahs page: heading', defaultValue: 'Weddings' }),
+        subheading: fields.text({ label: 'Ketubahs page: subheading', defaultValue: 'Custom designed for your wedding day' }),
+        intro: fields.text({ label: 'Ketubahs page: intro paragraph (optional)', multiline: true }),
         invitationsHeading: fields.text({
-          label: 'Heading when Invitations is selected',
-          description: 'Leave blank to use the Ketubahs heading.',
+          label: 'Invitations page: heading',
         }),
-        invitationsSubheading: fields.text({ label: 'Subheading when Invitations is selected', description: 'Leave blank to use the Ketubahs subheading.' }),
-        invitationsIntro: fields.text({ label: 'Intro paragraph when Invitations is selected', description: 'Leave blank to use the Ketubahs intro.', multiline: true }),
+        invitationsSubheading: fields.text({ label: 'Invitations page: subheading' }),
+        invitationsIntro: fields.text({ label: 'Invitations page: intro paragraph (optional)', multiline: true }),
         background: colorField({
           label: 'Page background colour',
           description: 'Keep it dark, because the text on this page is light.',
@@ -587,7 +586,7 @@ export default config({
     invitationsPage: singleton({
       label: 'Invitations order',
       path: 'src/content/invitationspage',
-      previewUrl: '/art#invitations',
+      previewUrl: '/art/invitations',
       format: { data: 'yaml' },
       schema: {
         order: ketubahOrderField({
@@ -601,7 +600,7 @@ export default config({
     ketubahPage: singleton({
       label: 'Ketubah settings',
       path: 'src/content/ketubahpage',
-      previewUrl: '/art',
+      previewUrl: '/art/ketubahs',
       format: { contentField: 'disclaimer' },
       schema: {
         standardSizes: fields.array(
