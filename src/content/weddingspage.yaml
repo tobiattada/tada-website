@@ -9,6 +9,7 @@ invitationsSubheading: Custom invitation suites for your wedding day
 invitationsIntro: >-
   Pick from these selections, or use them as inspiration for custom invitations
   that capture your wedding day. 
+background: '#242634'
 columns: '2'
 shape: 1/1
 ketubahButtons:
