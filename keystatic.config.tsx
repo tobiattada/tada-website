@@ -572,8 +572,8 @@ export default config({
         invitationsIntro: fields.text({ label: 'Intro paragraph when Invitations is selected', description: 'Leave blank to use the Ketubahs intro.', multiline: true }),
         background: colorField({
           label: 'Page background colour',
-          description: 'Keep it dark, because the text on this page is light.',
-          defaultValue: '#181a23',
+          description: 'Keep it light, because the text on these pages is dark.',
+          defaultValue: '#f6f1ea',
         }),
         columns: layoutFields('Weddings tiles', '2').columns,
         shape: layoutFields('Weddings tiles', '2').shape,

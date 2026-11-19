@@ -8,7 +8,7 @@ const steps = page?.steps ?? []
 const hasFaq = (await getPageStatus())['/art/faq'] !== false
 ---
 
-<Base dark background={wp?.background || undefined} title="Process" noindex={steps.length === 0}>
+<Base background={wp?.background || undefined} title="Process" noindex={steps.length === 0}>
   {
     steps.length === 0 ? (
       <ComingSoon title="Process" line="How it works" />

@@ -46,7 +46,7 @@ const texts = [
 ]
 ---
 
-<Base dark background={page?.background || undefined} title="Weddings" description="Custom ketubahs and wedding invitations, designed for your day.">
+<Base background={page?.background || undefined} title="Weddings" description="Custom ketubahs and wedding invitations, designed for your day.">
   {
     (both ? texts : [ketubahs.length > 0 ? texts[0] : texts[1]]).map((t) => (
       <div class="kind-text" data-kind={t.kind} hidden={both && t.kind !== 'ketubahs'}>

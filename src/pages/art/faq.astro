@@ -8,7 +8,7 @@ const [page, wp] = await Promise.all([reader.singletons.weddingsFaq.read(), read
 const items = page?.items ?? []
 ---
 
-<Base dark background={wp?.background || undefined} title="Wedding FAQ" noindex={items.length === 0}>
+<Base background={wp?.background || undefined} title="Wedding FAQ" noindex={items.length === 0}>
   {
     items.length === 0 ? (
       <ComingSoon title="FAQ" line="Ketubahs and invitations" />
