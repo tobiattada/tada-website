@@ -14,7 +14,7 @@ columns: '2'
 shape: 1/1
 ketubahButtons:
   - label: Find your ketubah text
-    link: /art/ketubah-questionnaire
+    link: /art/ketubah-text-selection
 invitationsButtons: []
 quoteHeading: Get a Custom Quote
 quoteText: >-

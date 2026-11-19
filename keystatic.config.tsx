@@ -740,7 +740,7 @@ export default config({
     ketubahQuestionnaire: singleton({
       label: 'Art: Ketubah questionnaire',
       path: 'src/content/ketubah-questionnaire',
-      previewUrl: '/art/ketubah-questionnaire',
+      previewUrl: '/art/ketubah-text-selection',
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Headline', defaultValue: 'Your Ketubah Text' }),
