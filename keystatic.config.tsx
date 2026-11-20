@@ -3,17 +3,22 @@ import { colorField, colorPickerField } from './src/lib/colorField'
 import { cropImage, photoList } from './src/lib/cropImageField'
 import { layoutRows } from './src/lib/layoutField'
 import { ketubahOrderField } from './src/lib/ketubahOrderField'
+import { radioField } from './src/lib/radioField'
 import { optionListField } from './src/lib/optionListField'
 
 // The tags from Art: Text tags, as a tick list. Read when the site builds, so a brand-new tag appears here after the next update.
 const tagFiles = import.meta.glob('./src/content/text-tags/*.yaml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
-const textTagOptions = Object.entries(tagFiles)
-  .map(([path, raw]) => ({
-    value: path.replace(/^.*\//, '').replace(/\.yaml$/, ''),
-    label: (/^name:\s*(.*)$/m.exec(raw)?.[1] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2'),
-  }))
-  .filter((o) => o.label)
-  .sort((a, b) => a.label.localeCompare(b.label))
+const optionsFrom = (files: Record<string, string>) =>
+  Object.entries(files)
+    .map(([path, raw]) => ({
+      value: path.replace(/^.*\//, '').replace(/\.yaml$/, ''),
+      label: (/^name:\s*(.*)$/m.exec(raw)?.[1] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2'),
+    }))
+    .filter((o) => o.label)
+    .sort((a, b) => a.label.localeCompare(b.label))
+const textTagOptions = optionsFrom(tagFiles)
+const categoryFiles = import.meta.glob('./src/content/text-categories/*.yaml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+const textCategoryOptions = optionsFrom(categoryFiles)
 
 const layoutFields = (what: string, cols: '1' | '2' | '3' | '4') => ({
   columns: fields.select({
@@ -761,7 +766,7 @@ export default config({
             description: fields.text({ label: 'One-line description', description: 'Shown on the card.' }),
             fullText: fields.text({ label: 'Full text, English', description: 'The complete English wording. Opens in a pop-up when someone clicks Read text. Blank lines start a new paragraph.', multiline: true }),
             hebrewText: fields.text({ label: 'Full text, Hebrew (or Aramaic)', description: 'The Hebrew or Aramaic wording. Use the same number of paragraphs as the English so the two line up side by side in the pop-up.', multiline: true }),
-            category: fields.relationship({ label: 'Category', description: 'Add or rename categories in Art: Text categories.', collection: 'textCategories' }),
+            category: radioField({ label: 'Category', description: 'Pick one. Add or rename categories in Art: Text categories (a brand-new category shows up here after the next site update).', options: textCategoryOptions }),
             tags: fields.multiselect({
               label: 'Tags',
               description: 'Tick every tag that fits, untick to remove. Create and rename tags in Art: Text tags (a brand-new tag shows up here after the next site update).',
