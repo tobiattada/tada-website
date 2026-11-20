@@ -42,8 +42,10 @@ texts:
     languages:
       - aramaic
       - aramaic-en
-  - name: Conservative with Lieberman
-    description: Includes the Lieberman clause.
+  - name: Conservative with Lieberman Clause
+    description: >-
+      Traditional Conservative text with the Lieberman Clause and exact english
+      translation.
     fullText: >-
       We testify that on the day of the week, the day of the month of in the
       year 57 ___, corresponding to the _ day of ____ , 20 ______ , here in ,
@@ -61,12 +63,12 @@ texts:
       groom, , accepted responsibility for the full dowry that she brought from
       her house, whether in silver, gold, jewelry, clothes or furnishings,
       according to the sum of zuzim, and agreed to increase the amount from his
-      own assets with the sum of zuzim, for a total of zuztm. The groom,
+      own assets with the sum of zuzim, for a total of zuzim. The groom,
       ________ , said, "I take upon myself and my heirs after me the obligation
       of this ketubah, the dowry and the additional sum, to be paid from the
       best part of all my property, real and personal, that I now possess or may
       hereafter acquire. From this day forward, all my property, wherever it may
-      be, even the mantle on my back, shall be mortaged and liened for the
+      be, even the mantle on my back, shall be mortgaged and liened for the
       payment of this ketubah, dowry, and additional sum, whether during my
       lifetime or thereafter." ________ ,the groom, took upon himself the
       obligations and strictures of this ketubah, this dowry and this additional
@@ -78,7 +80,7 @@ texts:
       Din of the Rabbinical Assembly and the Jewish Theological Seminary of
       America, or its representative, and that each will abide by its
       instructions so that throughout life each will be able to live according
-      to the laws of the Torah. This Ketubah is not to be regarded as mere
+      to the laws of the Torah. This ketubah is not to be regarded as mere
       rhetoric or as a perfunctory legal form. We have performed the act which
       in Jewish Law makes the obligations of this document legally binding on
       the part of ________ , the groom, to __________, the bride, and on the
