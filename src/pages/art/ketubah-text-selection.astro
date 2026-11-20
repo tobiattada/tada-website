@@ -239,10 +239,10 @@ const data = {
         if (c === 'text') {
           var m = matches(), browse = a.start === 'browse' || S.all, list = m.list
           if (browse) list = D.texts.filter(function (t) { return S.f === 'all' || GROUP[t.category] === S.f })
-          h += '<h2>' + (browse ? 'All ketubah texts' : 'Texts we suggest') + '</h2><p class="qsub">' + (browse ? 'Read each one, then choose the one that feels like yours.' : (m.relaxed ? 'We do not have an exact match for every answer yet, so these are the closest. Tobi will help you narrow it down.' : 'Matched to your answers.')) + '</p>'
+          else list = list.slice(0, 1)
+          h += '<h2>' + (browse ? 'All ketubah texts' : 'Our suggestion') + '</h2><p class="qsub">' + (browse ? 'Read each one, then choose the one that feels like yours.' : (m.relaxed ? 'We do not have an exact match for every answer yet, so this is the closest. Tobi will help you fine-tune it.' : 'The text that best fits your answers.')) + '</p>'
           if (browse) h += '<div class="filters" role="group" aria-label="Filter texts">' + [['all', 'All'], ['trad', 'Traditional'], ['modern', 'Modern'], ['inclusive', 'Interfaith / Inclusive']].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (S.f === x[0]) + '">' + x[1] + '</button>' }).join('') + '</div>'
           h += '<div class="qopts">' + list.map(card).join('') + '</div>'
-          if (!browse) h += '<p style="text-align:center;margin-top:16px"><button type="button" class="qlink" id="all">Show all texts</button></p>'
         }
         if (c === 'owntext') {
           h += '<h2>Submit your completed text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p>'
