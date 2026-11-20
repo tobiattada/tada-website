@@ -341,11 +341,11 @@ const data = {
 
       function paras(x) { return String(x || '').split(/\n\s*\n/).map(function (p) { return p.trim() }).filter(Boolean) }
       function p2h(p) { return esc(p).replace(/\n/g, '<br>') }
-      var popView = 'both'
+      var popView = 'en'
       function renderPopup(t) {
         var en = paras(t.fullText), he = paras(t.hebrewText), both = en.length && he.length
         var view = both ? popView : (he.length ? 'he' : 'en')
-        document.getElementById('q-dialog-langs').innerHTML = both ? [['both', 'Hebrew and English'], ['en', 'English'], ['he', 'Hebrew']].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (view === x[0]) + '">' + x[1] + '</button>' }).join('') : ''
+        document.getElementById('q-dialog-langs').innerHTML = both ? [['en', 'English'], ['he', 'Hebrew'], ['both', 'Hebrew and English']].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (view === x[0]) + '">' + x[1] + '</button>' }).join('') : ''
         var body = ''
         if (view === 'both') {
           for (var i = 0; i < Math.max(en.length, he.length); i++) body += '<div class="qbi"><div class="qen">' + (en[i] ? '<p>' + p2h(en[i]) + '</p>' : '') + '</div><div class="qhe" lang="he" dir="rtl">' + (he[i] ? '<p>' + p2h(he[i]) + '</p>' : '') + '</div></div>'
@@ -358,7 +358,7 @@ const data = {
         var t = D.texts.filter(function (x) { return x.name === name })[0]
         if (!t) return
         document.getElementById('q-dialog-title').textContent = t.name
-        popView = 'both'
+        popView = 'en'
         renderPopup(t)
         var pick = document.getElementById('q-dialog-pick')
         pick.textContent = S.a.text === name ? 'Chosen' : 'Choose this text'
