@@ -246,7 +246,7 @@ texts:
     languages:
       - he-en
       - he
-  - name: Two traditions
+  - name: Two Traditions
     description: Names both heritages with respect.
     fullText: Sample wording goes here. Replace it in the admin with the complete text.
     category: interfaith
@@ -257,25 +257,117 @@ texts:
     languages:
       - he-en
       - en
-  - name: A love letter
+  - name: Life's Journey
     description: Poetic and personal.
-    fullText: Sample wording goes here. Replace it in the admin with the complete text.
-    category: secular
-    tags:
-      - poetic-and-lyrical
-      - secular-or-humanist-values
+    fullText: >-
+      On the ___________ day of the week, the ___________ day of the month of
+      ___________ in the year ___________ corresponding to the ___________ day
+      of ___________, in the year ___________, here in ___________, we witness
+      that the groom, ___________, son of___________, and the bride,
+      ___________, daughter of ___________t, entered into the covenant of
+      marriage. 
+
+      Life is a journey which we shall now together embark upon, with
+      inspiration, courage, and love that we vow to give to one another. Our
+      hearts beat together, with a core of friendship and compassion. This
+      enables us to be sensitive to each other’s needs, to be mindful of each
+      other’s respective qualities, and strengths, and even our differences. We
+      thus vow to support one another, to nurture each other spiritually,
+      intellectually and emotionally. We vow to be intimate, and to communicate
+      honestly. We shall strive to create a home that emanates love, peace,
+      tolerance and charity and one that builds on our rich Jewish heritage. We
+      promise to be joyous from our blessings and to be courageous amidst
+      strife. We shall be determined to succeed and support our respective goals
+      because as one, we see the world differently, we see it for the better.
+      All this is valid and binding. 
+    hebrewText: >-
+      ביום ___________, ___________ יום לחודש ___________ בשנת חמשת אלפים שבע
+      מאות שמונים ושש, כאן ב___________, אנו מעידים שהחתן ___________,
+      והכלה___________, נכנסו תחת ברית הנישואין. 
+
+      החיים הינם מסע שאליו אנו נצא כעת יחדיו, עם השראה, אומץ לב ואהבה שאנו
+      מבטיחים לתת זה לזו.  הלב שלנו  פועם יחד ,עם ליבה של חברות וחמלה המאפשרות
+      לנו להיות רגישים לצרכים זה של זו, להיות קשובים לתכונות ולחוזקות זה של זו,
+      ואף להבדלים שבינינו. אנו לפיכך מבטיחים לתמוך זה בזו ולטפח זה את זו מבחינה
+      רוחנית, אינטלקטואלית ורגשית. אנו מבטיחים להיות אינטימיים, ולתקשר בצורה
+      כנה. אנו נשאף להקים בית המקרין אהבה, שלום, סובלנות וצדקה, בית שמפתח את
+      המורשת היהודית העשירה שלנו. אנו מבטיחים לשמוח מברכותינו ולהיות אמיצים בקרב
+      מאבקים. אנו נהיה נחושים להצליח ולתמוך ביעדים של כל אחד מאיתנו כיוון שכאחד,
+      אנו רואים את העולם אחרת, אנו רואים אותו לטובה. כל זה תקף ומחייב. 
+    category: reform
+    tags: []
     languages:
       - he-en
       - en
-  - name: Our promises
+      - he
+  - name: Best Friends
     description: Plain words, sincere promises.
-    fullText: Sample wording goes here. Replace it in the admin with the complete text.
+    fullText: >-
+      On this day of celebration and joy, the ___________ day of the month of
+      ___________ in the year 2026, in the presence of family and friends, we,
+      ___________, son of ___________, and___________, daughter of___________,
+      enter freely and lovingly into a covenant of marriage. In this covenant,
+      we accept upon ourselves the responsibilities of marriage freely and
+      wholeheartedly, affirming our devotion not as an obligation imposed, but
+      as a promise joyfully chosen.
+
+      We choose one another as partners and best friends. We promise to be open
+      and accepting, to honor one another’s individuality, and to meet each
+      other with kindness, patience, and respect. We commit to supporting one
+      another through life’s challenges and to sharing fully in its joys,
+      accomplishments, and hopes. 
+
+      We vow to grow together, encouraging one another’s dreams and honoring one
+      another’s needs. We promise to be honest and faithful, loving and
+      forgiving, finding strength in our differences, and comfort in our bond.
+      Together, we commit to build a home marked by gratitude for the
+      traditions, communities, and values that shape us. 
+
+      May we cherish one another according to the vows we make today. May our
+      lives together be marked by trust, deep friendship, and enduring love. May
+      we find holiness in one another and in the life we create together.
+
+      Our sacred covenant is valid and binding. 
+    hebrewText: >-
+      בְיוֹם חגיגה וְשִׂמְחָה זוֹ, ב___________ לחודש ___________ בשנת חמשת
+      אלפים שבע מאות שמונים ושש, המקביל ליום השנים עשר של חודש ___________ בשנת
+      אלפיים עשרים ושש, בנוכחות בְנֵי הַמִּשְׁפָּחָה וַחֲבֵרִים, אָנוּ חיים
+      ___________ בן ___________, וּ___________ בת ___________, נִכְנָסִים
+      בְּרַצוֹן וּבְאַהֲבָה בבְרִית  הנִישּׂוּאִין. בִּבְרִית זוֹ, אָנוּ
+      מְקַבְּלִים עַל עַצְמֵנוּ בְּחֹפֶשׁ גָּמוּר וּבְלִבָּנוּ הַשָּׁלֵם אֶת
+      הַאַחְרָיוּת שֶׁל הַנִּישּׂוּאִין, וּמְעִידִים אֶת הִשְׁתַּדְּלוּתֵנוּ לֹא
+      כַחוֹבָה שֶׁנִּכְפַּת עָלֵינוּ, כִּי אִם כִּנְדָר שֶׁבָּחַרְנוּ
+      בְּשִׂמְחָה.
+
+      אָנוּ בּוֹחְרִים אֶת זֶה בַּזֶּה כַּשֻּׁתָּפִים וַחֲבֵרִים הַטּוֹבִים
+      בְּיוֹתֵר. אָנוּ מבטיחים לִהְיוֹת פְּתוּחִים וּמְקַבְּלִים, לִכְבּוֹד אֶת
+      הַיְחִידוּת שֶׁל אֶחָד הַשְּׁנִי, וּלְהִפָּגֵשׁ בְּרַחֲמִים, בְּסַבְלָנוּת
+      וּבְכָבוֹד. אָנוּ מתחייבים לִסְמוֹךְ אֶת אֶחָד הַשְּׁנִי בִּמְאוּמוֹת
+      הַחַיִּים וּלְהִשְׁתַּתֵּף בַּמְּלוֹאָם בְּשִׂמְחוֹת, בְּהַשְׂכָּלוֹת
+      וּבְתִקְוָה.
+
+      אָנוּ נִשְׁמַר לִגְדוֹל יַחְדָּו, מְעוֹדְדִים אֶת חֲלוֹמוֹת זֶה בַּזֶּה
+      וּמְכַבְּדִים אֶת הַצְּרָכִים שֶׁלוֹ. אָנוּ מִשְׁתַּמְּרִים לִהְיוֹת
+      יְשָׁרִים וַנֶּאֱמָנִים, אוֹהֲבִים וּמוֹחֲלִים, מוֹצְאִים עוֹז
+      בְּהִשְׁתַּנּוּת שֶׁלָּנוּ וּמַנוּחָה בקשירותינוּ. יַחְדָּו, אָנוּ
+      מתחייבים לִבְנוֹת בַּיִת הַמְּסוּמַּן בְּהוֹדָיָה עַל הַמָּסוֹרוֹת,
+      הקהילות וְהָעֲרָכִים שֶׁמְעַצְּבִים אוֹתָנוּ.
+
+      יְהִי רָצוֹן שֶׁנִּחְמֹל אֶת זֶה בַּזֶּה כְּפִי הַנִּדָּרִים
+      שֶׁנִּדַּרְנוּ הַיּוֹם. יְהִי רָצוֹן שֶׁחַיֵּינוּ יַחְדָּו יִהְיוּ
+      מְסוּמָּנִים בְּאֱמוּנָה, בִּידִידוּת עֲמוּקָה וְאַהֲבָה עוֹלְמִית. יְהִי
+      רָצוֹן שֶׁנִּמְצָא קְדֻושָּׁה זֶה בַּזֶּה וּבַחַיִּים שֶׁנִּבְנֶה
+      יַחְדָּו.
+
+      בריתנו הקדושה שרירה וקיימת
     category: reform
     tags:
       - plain-and-direct
       - equal-mutual-promises
     languages:
       - he-en
+      - he
+      - en
   - name: Gender Neutral
     fullText: >
       On the [ number ] day of the week, the [ number ] day of the month of [
@@ -333,3 +425,38 @@ texts:
     languages:
       - he-en
       - he
+  - name: Sharing Daily Life
+    fullText: >-
+      On the __________ day of the week, the __________ day of the month of
+      __________ in the year __________ corresponding to the __________ day of
+      __________ in the year __________, in __________, __________, son of
+      __________ and __________, daughter of__________, affirmed their union of
+      marriage and made these promises to each other. As we share daily life, we
+      promise to love, honor, respect and cherish each other; to celebrate
+      life's joys together and comfort each other through life's sorrows. We
+      promise to help each other discover and follow our true path in life; to
+      try to appreciate differences as a source of richness; and above all to do
+      everything within our power to permit each of us to become the person we
+      are yet to be. We promise to appreciate our ancestors, families and living
+      beings; to treasure, enjoy and continue the traditions we have inherited;
+      to create a home filled with love and peace, balance and freedom,
+      generosity and compassion, healing tears and laughter. May our hearts be
+      united in love and our lives be intertwined forever in tenderness and
+      devotion and may we find a home everywhere on earth where we are
+      together.  
+    hebrewText: >-
+      ביום שבת, __________ יום לחודש ב__________ שנת חמשת אלפים שבע מאות ושמונים
+      ושש לבריאת העולם במנין שאנו מונים כאן ב__________ שבמדינת אמריקה הצפונית,
+      בקרב קרובים וידידים, נכנסו יחד בברית הנישואין __________ ו__________
+      והבטיחו זה לזו: במהלך חיינו המשותפים אנו מבטיחים לאהוב, לכבד ולהוקיר אחד
+      את השנייה. לחגוג יחד בעתות שמחה ולהיעזר זה בזו בעתות צער. אנו מבטיחים
+      לתמוך ולעודד אחד את השנייה ללכת בעקבות משאות ליבנו. אנו נשתדל להעריך את
+      ההבדלים בינינו ולראות בהם כמקור של עושר. אנו מתחייבים לעשות כל שביכולתנו
+      כדי לאפשר האחד לשנייה להגיע לידי מיצוי הפוטנציאל הטמון בנו. אנו מבטיחים
+      להוקיר את הדורות שקדמו לנו, לכבד את משפחותינו וכל אדם. לנצור ולהמשיך את
+      המסורת אותה ירשנו. להקים בית מלא באהבה ושלום, איזון וחירות, נדיבות ורחמים.
+      מי ייתן ולבבותינו יהיו מאוחדים באהבה, חיינו קשורים לעד וביתנו יהיה בכל
+      מקום בו אנו יחד
+    category: secular
+    tags: []
+    languages: []
