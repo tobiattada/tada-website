@@ -37,11 +37,9 @@ texts:
 
       נאום________________________ עד
     category: orthodox
-    tags:
-      - classic-aramaic-wording
+    tags: []
     languages:
       - aramaic
-      - aramaic-en
   - name: Conservative with Lieberman Clause
     description: >-
       Traditional Conservative text with the Lieberman Clause and exact english
@@ -122,9 +120,7 @@ texts:
 
       נאום________________________ עד
     category: conservative
-    tags:
-      - includes-the-lieberman-clause
-      - classic-aramaic-wording
+    tags: []
     languages:
       - aramaic
   - name: RA Conservative Egalitarian
