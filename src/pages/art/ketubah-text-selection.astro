@@ -43,7 +43,7 @@ const data = {
       <h2 id="q-dialog-title"></h2>
       <div class="qlangs" id="q-dialog-langs" role="group" aria-label="Language"></div>
       <div class="qtext" id="q-dialog-body"></div>
-      <div class="qdlgnav"><button type="button" class="btn solid" id="q-dialog-pick">Select this text</button></div>
+      <div class="qdlgnav"><button type="button" class="btn" id="q-dialog-pick">Select this text</button></div>
     </dialog>
     <noscript><p>This questionnaire needs JavaScript. Please email us instead.</p></noscript>
   </section>
@@ -362,6 +362,7 @@ const data = {
         renderPopup(t)
         var pick = document.getElementById('q-dialog-pick')
         pick.textContent = S.a.text === name ? 'Currently selected' : 'Select this text'
+        pick.classList.toggle('solid', S.a.text === name)
         pick.onclick = function () { S.a.text = name; S.msg = ''; persist(); dlg.close(); draw() }
         dlg.showModal()
       }
