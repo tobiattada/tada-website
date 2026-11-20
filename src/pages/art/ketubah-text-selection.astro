@@ -43,7 +43,7 @@ const data = {
       <h2 id="q-dialog-title"></h2>
       <div class="qlangs" id="q-dialog-langs" role="group" aria-label="Language"></div>
       <div class="qtext" id="q-dialog-body"></div>
-      <div class="qdlgnav"><button type="button" class="btn solid" id="q-dialog-pick">Choose this text</button></div>
+      <div class="qdlgnav"><button type="button" class="btn solid" id="q-dialog-pick">Select this text</button></div>
     </dialog>
     <noscript><p>This questionnaire needs JavaScript. Please email us instead.</p></noscript>
   </section>
@@ -361,7 +361,7 @@ const data = {
         popView = 'en'
         renderPopup(t)
         var pick = document.getElementById('q-dialog-pick')
-        pick.textContent = S.a.text === name ? 'Chosen' : 'Choose this text'
+        pick.textContent = S.a.text === name ? 'Currently selected' : 'Select this text'
         pick.onclick = function () { S.a.text = name; S.msg = ''; persist(); dlg.close(); draw() }
         dlg.showModal()
       }
@@ -454,6 +454,7 @@ const data = {
   .qtext p { margin: 0 0 1em; line-height: 1.7; }
   .qclose { position: absolute; top: 10px; right: 14px; font-size: 1.8rem; line-height: 1; background: none; border: none; color: var(--muted); cursor: pointer; }
   .qdlgnav { display: flex; justify-content: center; margin-top: 18px; }
+  .qdlgnav .btn { font-size: .68rem; letter-spacing: .14em; padding: 8px 16px; }
   .qtip { max-width: 560px; margin: 18px auto 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; text-align: left; font-size: .95rem; color: var(--muted); }
   .qtip b { color: var(--text); }
   .qtip ul { margin: 8px 0 0; padding-left: 20px; }
