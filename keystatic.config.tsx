@@ -3,6 +3,7 @@ import { colorField, colorPickerField } from './src/lib/colorField'
 import { cropImage, photoList } from './src/lib/cropImageField'
 import { layoutRows } from './src/lib/layoutField'
 import { ketubahOrderField } from './src/lib/ketubahOrderField'
+import { orderListField } from './src/lib/orderListField'
 import { radioField } from './src/lib/radioField'
 import { optionListField } from './src/lib/optionListField'
 
@@ -141,7 +142,7 @@ export default config({
     },
     navigation: {
       'Design Work': ['projects', 'categories', 'homepage', 'services', 'designFaq'],
-      Art: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq', 'ketubahQuestionnaire', 'textCategories', 'textTags'],
+      Art: ['weddingsPage', 'ketubahs', 'ketubahPage', 'invitations', 'invitationsPage', 'weddingsAbout', 'weddingsProcess', 'weddingsFaq', 'ketubahQuestionnaire', 'textCategories', 'textCategoryOrder', 'textTags'],
       Pages: ['splitPage', 'about', 'contactSection'],
       Settings: ['site', 'siteColors', 'palette'],
     },
@@ -595,6 +596,19 @@ export default config({
         invitationsButtons: buttonList('Buttons under the Invitations list', 'Shown below the invitations on this page.'),
         quoteHeading: fields.text({ label: 'Custom quote heading', defaultValue: 'Get a Custom Quote' }),
         quoteText: fields.text({ label: 'Custom quote text', multiline: true }),
+      },
+    }),
+
+    textCategoryOrder: singleton({
+      label: 'Art: Category order',
+      path: 'src/content/text-category-order',
+      format: { data: 'yaml' },
+      schema: {
+        order: orderListField({
+          label: 'Order of the categories',
+          description: 'The order of the filter buttons on the All ketubah texts page. Use the arrows to move a category up or down. A brand-new category appears here after the next site update.',
+          options: textCategoryOptions,
+        }),
       },
     }),
 

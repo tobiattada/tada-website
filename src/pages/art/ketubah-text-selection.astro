@@ -2,11 +2,15 @@
 import Base from '../../layouts/Base.astro'
 import { reader } from '../../lib/content'
 
-const [q, cats, tagList] = await Promise.all([
+const [q, cats, tagList, catOrder] = await Promise.all([
   reader.singletons.ketubahQuestionnaire.read(),
   reader.collections.textCategories.all(),
   reader.collections.textTags.all(),
+  reader.singletons.textCategoryOrder.read(),
 ])
+// Your saved order first; any category not placed yet follows, A to Z.
+const savedOrder = (catOrder?.order ?? []) as readonly string[]
+const rank = (slug: string) => (savedOrder.includes(slug) ? savedOrder.indexOf(slug) : savedOrder.length)
 
 const data = {
   heading: q?.heading ?? '',
@@ -14,7 +18,7 @@ const data = {
   thankYou: q?.thankYou ?? '',
   categories: cats
     .map(({ slug, entry }) => ({ slug, name: entry.name as unknown as string, group: entry.group }))
-    .sort((a, b) => a.name.localeCompare(b.name)),
+    .sort((a, b) => rank(a.slug) - rank(b.slug) || a.name.localeCompare(b.name)),
   tags: tagList.map(({ slug, entry }) => ({ slug, name: entry.name as unknown as string })).sort((a, b) => a.name.localeCompare(b.name)),
   texts: (q?.texts ?? [])
     .filter((t) => t.name)
