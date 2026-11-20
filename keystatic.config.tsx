@@ -5,6 +5,16 @@ import { layoutRows } from './src/lib/layoutField'
 import { ketubahOrderField } from './src/lib/ketubahOrderField'
 import { optionListField } from './src/lib/optionListField'
 
+// The tags from Art: Text tags, as a tick list. Read when the site builds, so a brand-new tag appears here after the next update.
+const tagFiles = import.meta.glob('./src/content/text-tags/*.yaml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+const textTagOptions = Object.entries(tagFiles)
+  .map(([path, raw]) => ({
+    value: path.replace(/^.*\//, '').replace(/\.yaml$/, ''),
+    label: (/^name:\s*(.*)$/m.exec(raw)?.[1] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2'),
+  }))
+  .filter((o) => o.label)
+  .sort((a, b) => a.label.localeCompare(b.label))
+
 const layoutFields = (what: string, cols: '1' | '2' | '3' | '4') => ({
   columns: fields.select({
     label: `${what}: columns`,
@@ -752,10 +762,10 @@ export default config({
             fullText: fields.text({ label: 'Full text, English', description: 'The complete English wording. Opens in a pop-up when someone clicks Read text. Blank lines start a new paragraph.', multiline: true }),
             hebrewText: fields.text({ label: 'Full text, Hebrew (or Aramaic)', description: 'The Hebrew or Aramaic wording. Use the same number of paragraphs as the English so the two line up side by side in the pop-up.', multiline: true }),
             category: fields.relationship({ label: 'Category', description: 'Add or rename categories in Art: Text categories.', collection: 'textCategories' }),
-            tags: fields.array(fields.relationship({ label: 'Tag', collection: 'textTags' }), {
+            tags: fields.multiselect({
               label: 'Tags',
-              description: 'Add as many as fit. Create and rename tags in Art: Text tags.',
-              itemLabel: (p) => p.value || 'Choose a tag',
+              description: 'Tick every tag that fits, untick to remove. Create and rename tags in Art: Text tags (a brand-new tag shows up here after the next site update).',
+              options: textTagOptions,
             }),
             languages: fields.multiselect({
               label: 'Languages available',
