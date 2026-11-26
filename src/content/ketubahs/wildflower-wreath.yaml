@@ -2,13 +2,13 @@ title: Wildflower Wreath
 available: true
 sizes:
   - label: 16 x 16 in
-    price: 300
+    price: 255
   - label: 18 x 18 in
-    price: 325
+    price: 285
   - label: 20 x 20 in
-    price: 415
+    price: 315
   - label: 22 x 22 in
-    price: 520
+    price: 340
 languageOptions: []
 personalization: []
 tileColor: '#f0c9c4'
