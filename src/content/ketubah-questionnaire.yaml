@@ -313,17 +313,6 @@ texts:
     languages:
       - he-en
       - he
-  - name: Two Traditions
-    description: Names both heritages with respect.
-    fullText: Sample wording goes here. Replace it in the admin with the complete text.
-    category: interfaith
-    tags:
-      - honors-both-of-our-backgrounds
-      - spiritual-and-reflective
-      - equal-mutual-promises
-    languages:
-      - he-en
-      - en
   - name: Life's Journey
     description: Poetic and personal.
     fullText: >-
@@ -332,9 +321,7 @@ texts:
       of ___________, in the year ___________, here in ___________, we witness
       that the groom, ___________, son of___________, and the bride,
       ___________, daughter of ___________t, entered into the covenant of
-      marriage. 
-
-      Life is a journey which we shall now together embark upon, with
+      marriage. Life is a journey which we shall now together embark upon, with
       inspiration, courage, and love that we vow to give to one another. Our
       hearts beat together, with a core of friendship and compassion. This
       enables us to be sensitive to each other’s needs, to be mindful of each
@@ -435,7 +422,7 @@ texts:
       - he-en
       - he
       - en
-  - name: Gender Neutral
+  - name: Mutual Promises
     fullText: >
       On the [ number ] day of the week, the [ number ] day of the month of [
       Month ] in the year five thousand seven hundred [ number ], corresponding
