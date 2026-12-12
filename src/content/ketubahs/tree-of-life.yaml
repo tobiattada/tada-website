@@ -1,0 +1,22 @@
+title: Tree of Life
+available: true
+price: 290
+sizes:
+  - label: 16x20
+    price: 290
+languageOptions:
+  - label: Hebrew/Aramaic only
+  - label: Hebrew and English
+    price: 35
+personalization: []
+tileColor: '#8a9a7b'
+cover: /images/ketubahs/tree-of-life/cover.jpg
+photos:
+  - /images/ketubahs/tree-of-life/photos/0.jpg
+  - /images/ketubahs/tree-of-life/photos/1.jpg
+  - /images/ketubahs/tree-of-life/photos/2.jpg
+  - /images/ketubahs/tree-of-life/photos/3.jpg
+  - /images/ketubahs/tree-of-life/photos/4.jpg
+  - /images/ketubahs/tree-of-life/photos/5.jpg
+leadTime: Ships in 3–4 weeks
+buttons: []
