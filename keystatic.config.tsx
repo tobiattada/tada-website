@@ -692,6 +692,17 @@ export default config({
         textLaterTitle: fields.text({ label: 'Choice 3 (decide after ordering): title', defaultValue: 'Choose after purchase', validation: { isRequired: true } }),
         textLaterDescription: fields.text({ label: 'Choice 3: description', multiline: true }),
         textNeeded: fields.text({ label: 'Message if they continue without choosing', defaultValue: "Choose how you'd like to handle your text.", validation: { isRequired: true } }),
+        accordions: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Title', description: 'The line people click, e.g. Shipping and returns.' }),
+            body: fields.markdoc.inline({ label: 'Text shown when opened' }),
+          }),
+          {
+            label: 'Drop-down sections (shown on every ketubah)',
+            description: 'Each one is a title that opens to show its text. They appear under the disclaimer. Drag to reorder.',
+            itemLabel: (p) => p.fields.title.value || 'Section',
+          },
+        ),
         disclaimer: fields.markdoc({
           label: 'Disclaimer (shown on every ketubah)',
           description: 'Appears under the Buy now button on every ketubah page. Use the toolbar for bold, italics, links and lists. Leave empty to hide it.',

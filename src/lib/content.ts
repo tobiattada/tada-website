@@ -216,9 +216,10 @@ export const paragraphs = (text: string | undefined | null) =>
   (text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
 
 /** Turns a rich text (Markdoc) field from the admin into HTML; '' when it is empty. */
-export async function richHtml(body: (() => Promise<{ node: unknown }>) | undefined | null): Promise<string> {
+export async function richHtml(body: (() => Promise<{ node: unknown }>) | { node: unknown } | undefined | null): Promise<string> {
   if (!body) return ''
-  const { node } = await body()
+  // Text inside a list arrives ready; a page's main text is loaded when asked for.
+  const { node } = typeof body === 'function' ? await body() : body
   const tree = Markdoc.transform(node as Parameters<typeof Markdoc.transform>[0])
   return Markdoc.renderers.html(tree).trim()
 }
