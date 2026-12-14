@@ -325,7 +325,7 @@ const data = {
           h += '<h2>' + (C ? 'Review your order' : 'Review your text selection') + '</h2>' + order + list + '<div class="form wide" style="margin-top:22px">' + fields + '</div>' + (C ? '<p class="qfine">You will enter your shipping address and card on Stripe\'s secure payment page.</p>' : '')
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="btn" id="back">&larr; Back</button>' : '') + '</span><span>' + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Proceed to payment <span aria-hidden="true">&rarr;</span>') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>' + '</span></div>' + (S.i > 0 ? '<p class="qsaverow"><button type="button" class="qlink qsave" id="save">Save for later</button></p>' : '')
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="btn" id="back">&larr; Back</button>' : '') + '</span><span>' + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Proceed to payment <span aria-hidden="true">&rarr;</span>') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue <span aria-hidden="true">&rarr;</span>') + '</button>' + '</span></div>' + (S.i > 0 ? '<p class="qsaverow"><button type="button" class="qlink qsave" id="save">Save for later</button></p>' : '')
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
