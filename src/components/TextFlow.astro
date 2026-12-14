@@ -117,7 +117,8 @@ const data = {
           ['modern', 'Modern', 'Contemporary wording written around your relationship and your values.'],
           ['inclusive', 'Interfaith / Inclusive', 'Welcoming wording for interfaith couples, same-sex couples and anyone who wants inclusive language.']] },
       }
-      var AUTO = { start: 1, type: 1, lang: 1, signers: 1 }
+      // The one-question screens drawn from the list of choices.
+      var QUESTION = { start: 1, type: 1, lang: 1, signers: 1 }
       var TAGNAME = {}
       D.tags.forEach(function (t) { TAGNAME[t.slug] = t.name })
       // The "Tell me more" checkboxes: every tag used by a text in the chosen group.
@@ -273,7 +274,7 @@ const data = {
         var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
-        else if (AUTO[c]) {
+        else if (QUESTION[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
         }
@@ -324,7 +325,7 @@ const data = {
           h += '<h2>' + (C ? 'Review your order' : 'Review your text selection') + '</h2>' + order + list + '<div class="form wide" style="margin-top:22px">' + fields + '</div>' + (C ? '<p class="qfine">You will enter your shipping address and card on Stripe\'s secure payment page. Your card details never touch this site.</p>' : '')
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button>' + (C && C.choice === 'select' ? '' : '<button type="button" class="qlink" id="reset">Start over</button>') : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (AUTO[c] && S.a[c] == null ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Continue to secure payment') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button>' + (C && C.choice === 'select' ? '' : '<button type="button" class="qlink" id="reset">Start over</button>') : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Continue to secure payment') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>' + '</span></div>'
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
@@ -338,8 +339,8 @@ const data = {
             else if (k !== 'text' && k !== 'signers') delete S.a.text
             if (k === 'type' && S.a.type !== v) { delete S.a.lang; delete S.a.tags }
             S.a[k] = v; S.msg = ''; persist(); draw()
-            // A choice on a question moves straight to the next screen; picking a text keeps Continue.
-            if (AUTO[k] && !(k === 'signers' && v === 'other')) {
+            // Choosing only selects; Continue moves on. The "Help me choose" link is the exception, as it is a link.
+            if (b.classList.contains('qhelp')) {
               var from = S.i
               setTimeout(function () { if (S.i === from && !S.sent) { go(function () { S.i++; S.all = false; persist() }, 'next'); toTop() } }, 260)
             }
