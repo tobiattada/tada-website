@@ -200,16 +200,17 @@ const data = {
       function toTop() { if (barEl.getBoundingClientRect().top < 0) barEl.scrollIntoView({ block: 'start' }) }
       function updateBar() {
         if (!barEl.firstChild) barEl.innerHTML = '<div class="qprog"><div class="qbar" role="progressbar" aria-label="Progress"></div><span class="qcount" aria-hidden="true"></span></div>'
-        var n = steps().length, el = barEl.firstChild.firstChild
+        // The opening "how would you like to start" screen is not a step: the count begins once they are in a flow.
+        var skip = steps()[0] === 'start' ? 1 : 0, n = steps().length - skip, at = S.i - skip, el = barEl.firstChild.firstChild
         // One segment per step. They are kept between screens so a newly reached one can fade in.
         while (el.children.length < n) el.appendChild(document.createElement('div'))
         while (el.children.length > n) el.removeChild(el.lastChild)
-        Array.prototype.forEach.call(el.children, function (seg, i) { seg.classList.toggle('done', i <= S.i) })
-        el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', n); el.setAttribute('aria-valuenow', S.i + 1)
-        el.setAttribute('aria-valuetext', 'Step ' + (S.i + 1) + ' of ' + n)
-        barEl.firstChild.lastChild.textContent = (S.i + 1) + '/' + n
+        Array.prototype.forEach.call(el.children, function (seg, i) { seg.classList.toggle('done', i <= at) })
+        el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', n); el.setAttribute('aria-valuenow', at + 1)
+        el.setAttribute('aria-valuetext', 'Step ' + (at + 1) + ' of ' + n)
+        barEl.firstChild.lastChild.textContent = (at + 1) + '/' + n
         // The review screen is the end of the line, so no progress bar there.
-        barEl.hidden = S.sent || cur() === 'review'
+        barEl.hidden = S.sent || cur() === 'review' || cur() === 'start'
       }
       // Moves to another screen: the old one slides left and fades out, the new one slides in. Going back reverses it.
       function go(change, dir) {
