@@ -101,6 +101,7 @@ export function buildOrderEmails(o: OrderMailInput) {
     ['Size', d.size],
     ['Text language', d.language],
     ['Personalization', d.personalization],
+    ['Your text', d.text_name || d.text_choice],
     ['Wedding date', prettyDate(d.wedding_date)],
     ['Total paid', o.total !== undefined ? usd(o.total) : '', true],
   ])
@@ -114,6 +115,7 @@ export function buildOrderEmails(o: OrderMailInput) {
         heading('Thank you for your order') +
           `<p style="margin:0 0 20px;font:15px/1.65 ${SANS};text-align:center;color:${MUTED}">Your order has been received and I'm excited to get started on your ketubah. I'll be in touch soon to go over any details of your text and design.</p>` +
           `<table role="presentation" width="100%" style="border-collapse:collapse;border-top:1px solid ${LINE}">${summary}</table>` +
+          (d.finish_link ? `<p style="margin:18px 0 0;font:15px/1.65 ${SANS};text-align:center;color:${MUTED}">When you're ready, choose or send your ketubah text with your private link:</p>${button(d.finish_link, 'Choose your text')}` : '') +
           `<div style="margin:18px 0 0">${label('Shipping to')}<div style="font:14px/1.6 ${SANS};color:${INK}">${br(addressText(shipTo))}</div></div>`,
       ) +
       (itemUrl ? button(itemUrl, 'See your ketubah') : '<div style="height:22px"></div>'),
@@ -193,7 +195,8 @@ export async function emailOrder(o: OrderMailInput & Record<string, unknown>) {
   const d = (o.details ?? {}) as Record<string, string>
   const { toBuyer, toTobi, couple } = buildOrderEmails(o)
   const failures: string[] = []
-  await sendEmail(notifyEmail(), `New ketubah order — ${d.ketubah_title} (${couple})`, toTobi, o.email).catch((e) => failures.push(e.message))
+  const attachments = Array.isArray(o.attachments) ? (o.attachments as EmailAttachment[]) : undefined
+  await sendEmail(notifyEmail(), `New ketubah order — ${d.ketubah_title} (${couple})`, toTobi, o.email, attachments).catch((e) => failures.push(e.message))
   if (o.email) await sendEmail(o.email, `Your ketubah order — ${d.ketubah_title}`, toBuyer, notifyEmail()).catch((e) => failures.push(e.message))
   // The payment is already safe in Stripe, so email trouble is reported but does not make Stripe retry.
   return { ok: true, emailErrors: failures }

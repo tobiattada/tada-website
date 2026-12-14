@@ -3,6 +3,8 @@
   "compatibility_date": "2026-01-01",
   "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
   "assets": { "binding": "ASSETS" },
+  // Answers given at checkout, saved until the payment comes through. Cloudflare creates it on deploy.
+  "kv_namespaces": [{ "binding": "INTAKE" }],
   // Keep the settings typed into the Cloudflare dashboard when this file deploys (otherwise they are wiped).
   "keep_vars": true,
   "observability": { "enabled": true }

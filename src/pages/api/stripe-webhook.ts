@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { env } from '../../lib/env'
+import { CHOICE_LABEL, loadIntake, saveIntake } from '../../lib/intake'
 import { OrdersNotConfigured, sendToOrderFunction } from '../../lib/orders'
 import { loadSnapshot } from '../../lib/snapshot'
 import { verifyStripeSignature } from '../../lib/stripe'
@@ -53,8 +54,33 @@ export const POST: APIRoute = async ({ request }) => {
   const bought = snapshot?.ketubahs.find((k) => k.slug === s.metadata?.ketubah)
   const itemImage = bought?.cover || bought?.photos?.find(Boolean) || null
 
+  // The answers saved at checkout.
+  const details: Record<string, string> = { ...(s.metadata ?? {}) }
+  let attachments: { filename: string; content: string }[] = []
+  let intake = null
+  try {
+    intake = await loadIntake(details.intake_id)
+  } catch (err) {
+    console.error('Could not read the saved answers:', err)
+  }
+  if (details.intake_id && !intake) {
+    // Storage can lag a little behind, so ask Stripe to try again for the first quarter hour.
+    if (Date.now() / 1000 - (s.created ?? 0) < 900) return ok({ error: 'Saved answers not ready yet.' }, 500)
+    details.text_notes = 'The answers from checkout could not be found. Please ask the couple for them.'
+  }
+  if (intake) {
+    details.text_notes = [CHOICE_LABEL[intake.choice], intake.textName && `Text: ${intake.textName}`, intake.summary].filter(Boolean).join('\n')
+    if (intake.file) {
+      details.text_link = `${siteUrl}/api/intake-file?id=${details.intake_id}`
+      attachments = [intake.file]
+    } else if (intake.ownLink) details.text_link = intake.ownLink
+    if (intake.choice === 'later') details.finish_link = `${siteUrl}/art/finish-text?order=${details.intake_id}`
+  }
+
   let result: Record<string, unknown> = {}
   try {
+    // Marking it paid keeps it for good and opens the "finish your text" link.
+    if (intake && !intake.paid) await saveIntake(details.intake_id, { ...intake, paid: true })
     result = await sendToOrderFunction({
       siteUrl,
       itemImage,
@@ -67,7 +93,8 @@ export const POST: APIRoute = async ({ request }) => {
       total: (s.amount_total ?? 0) / 100,
       shippingFee: (s.total_details?.amount_shipping ?? 0) / 100,
       tax: (s.total_details?.amount_tax ?? 0) / 100,
-      details: s.metadata ?? {},
+      details,
+      attachments,
     })
   } catch (err) {
     // Nothing to send the order to yet: the payment is safe in Stripe, so answer normally instead of making Stripe retry.

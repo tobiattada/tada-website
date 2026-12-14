@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { env } from '../../lib/env'
+import { BadInput, CHOICE_LABEL, readUpload, saveIntake, summarize, type Intake, type TextChoice } from '../../lib/intake'
 import { quoteOrder } from '../../lib/pricing'
 import { StripeNotConfigured, stripePost } from '../../lib/stripe'
 
@@ -28,6 +29,21 @@ export const POST: APIRoute = async ({ request }) => {
   if (!partner1 || !partner2) return json({ error: 'Enter both names.' }, 400)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(weddingDate)) return json({ error: 'Enter your wedding date.' }, 400)
 
+  const choice = text(body.choice, 10) as TextChoice
+  if (!(choice in CHOICE_LABEL)) return json({ error: "Choose how you'd like to handle your text." }, 400)
+  const textName = choice === 'select' ? text(body.text, 120) : ''
+  const ownText = choice === 'own' ? text(body.ownText, 20000) : ''
+  const ownLink = choice === 'own' ? text(body.ownLink, 400) : ''
+  let file: Intake['file'] = null
+  try {
+    if (choice === 'own') file = readUpload(body.file)
+  } catch (err) {
+    if (err instanceof BadInput) return json({ error: err.message }, 400)
+    throw err
+  }
+  if (choice === 'select' && !textName) return json({ error: 'Choose a text to continue.' }, 400)
+  if (choice === 'own' && !ownText && !ownLink && !file) return json({ error: 'Add your text to continue.' }, 400)
+
   const q = await quoteOrder(text(body.ketubah, 80), body.size, body.lang, body.opt)
   if (!q) return json({ error: 'That ketubah is no longer available.' }, 400)
 
@@ -37,6 +53,31 @@ export const POST: APIRoute = async ({ request }) => {
     q.language ? `Text language: ${q.language.label}` : '',
     q.option ? `Personalization: ${q.option.title}` : '',
   ].filter(Boolean)
+
+  const intakeId = crypto.randomUUID()
+  try {
+    await saveIntake(intakeId, {
+      choice,
+      ketubah: q.ketubah.slug,
+      ketubahTitle: q.ketubah.title,
+      language: q.language?.label ?? '',
+      email,
+      partner1,
+      partner2,
+      weddingDate,
+      textName,
+      summary: summarize({ ...body, ownText, answers: body.answers }),
+      ownLink,
+      file,
+      paid: false,
+      created: new Date().toISOString(),
+    })
+  } catch (err) {
+    console.error('Could not save the order details:', err)
+    return json({ error: "We couldn't save your details. Please try again in a moment." }, 502)
+  }
+
+  const back = new URLSearchParams({ k: q.ketubah.slug, size: String(q.sizeIndex), lang: String(q.langIndex), opt: String(q.optIndex), text: choice })
 
   try {
     const session = await stripePost('/v1/checkout/sessions', {
@@ -74,13 +115,14 @@ export const POST: APIRoute = async ({ request }) => {
         partner1,
         partner2,
         wedding_date: weddingDate,
-        text_notes: text(body.textNotes),
-        text_link: text(body.textLink, 300),
+        intake_id: intakeId,
+        text_choice: CHOICE_LABEL[choice],
+        text_name: textName,
         item_total: String(q.itemTotal),
         shipping_fee: String(q.shippingFee),
       },
-      success_url: `${site}/thank-you?paid=1`,
-      cancel_url: `${site}/ketubahs/${q.ketubah.slug}`,
+      success_url: `${site}/thank-you?paid=1${choice === 'later' ? `&finish=${intakeId}` : ''}`,
+      cancel_url: `${site}/checkout?${back}`,
     })
     return json({ url: session.url })
   } catch (err) {

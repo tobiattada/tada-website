@@ -8,6 +8,17 @@ import Base from '../layouts/Base.astro'
     <p style="max-width:520px;margin:18px auto 0;color:var(--muted)">
       Your payment went through. A confirmation is on its way to your inbox, and we'll be in touch soon about your ketubah.
     </p>
-    <a class="btn" href="/art/ketubahs">Back to the shop</a>
+    <div id="finish" hidden>
+      <p style="max-width:520px;margin:0 auto 18px;color:var(--muted)">When you're ready, choose or send your text here. Save this link.</p>
+      <a class="btn solid" id="finish-link" href="/art/finish-text">Choose your text</a>
+    </div>
+    <p style="margin-top:24px"><a class="btn" href="/art/ketubahs">Back to the shop</a></p>
   </section>
+  <script>
+    const id = new URLSearchParams(location.search).get('finish')
+    if (id && /^[0-9a-f-]{36}$/.test(id)) {
+      ;(document.getElementById('finish-link') as HTMLAnchorElement).href = `/art/finish-text?order=${id}`
+      document.getElementById('finish')!.hidden = false
+    }
+  </script>
 </Base>

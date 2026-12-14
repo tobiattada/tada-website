@@ -95,6 +95,29 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
         )
       }
 
+      <div class="personalize" id="textchoice">
+        <h3>Your ketubah text</h3>
+        <div class="pcards">
+          {
+            [
+              ['select', 'Choose from our texts', 'Read through the options and pick the one that fits your ceremony.'],
+              ['own', 'Submit my own text', 'Upload, paste or link the wording you want used.'],
+              ['later', 'Choose after purchase', 'Order now and send your text choice later.'],
+            ].map(([value, title, description]) => (
+              <label class="pcard">
+                <input type="radio" name="text" value={value} />
+                <span class="dot" aria-hidden="true" />
+                <span class="pbody">
+                  <span class="ptitle">{title}</span>
+                  <span class="pdesc">{description}</span>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </div>
+
+      <p id="textneeded" role="alert" hidden style="color:#8a2a2a;text-align:center">Choose how you'd like to handle your text.</p>
       <div class="actions">
         <a class="btn" id="buy" href={`/checkout?k=${k.slug}`}>Continue to checkout</a>
       </div>
@@ -130,10 +153,17 @@ const data = JSON.stringify({ slug: k.slug, sizes: k.sizes })
         0,
       )
       if (info.sizes[size]) price.textContent = usd(info.sizes[size].price + extra)
-      const q = new URLSearchParams({ k: info.slug, size: String(size), lang: picked('lang'), opt: picked('opt') })
+      const q = new URLSearchParams({ k: info.slug, size: String(size), lang: picked('lang'), opt: picked('opt'), text: picked('text') })
+      if (picked('text')) document.getElementById('textneeded')!.hidden = true
       buy.href = `/checkout?${q}`
     }
     root.querySelectorAll('input[type=radio]').forEach((i) => i.addEventListener('change', sync))
     sync()
+    buy.addEventListener('click', (e) => {
+      if (picked('text')) return
+      e.preventDefault()
+      document.getElementById('textneeded')!.hidden = false
+      document.getElementById('textchoice')!.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    })
   </script>
 </Base>

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { env } from '../../lib/env'
+import { loadIntake } from '../../lib/intake'
 import { OrdersNotConfigured, sendToOrderFunction } from '../../lib/orders'
 
 export const prerender = false
@@ -57,8 +58,11 @@ export const POST: APIRoute = async ({ request }) => {
   const sendingOwn = Boolean(ownText || ownLink || attachments.length)
   if (!sendingOwn && (!partner1 || !partner2)) return json({ error: 'Enter both names.' }, 400)
 
+  // Sent from the private link after ordering: say which order it belongs to.
+  const order = body.orderRef ? await loadIntake(text(body.orderRef, 40)).catch(() => null) : null
+
   const message = [
-    'KETUBAH QUESTIONNAIRE',
+    order?.paid ? `KETUBAH TEXT FOR A PAID ORDER: ${order.ketubahTitle}, ${order.partner1} & ${order.partner2} (${order.email})` : 'KETUBAH QUESTIONNAIRE',
     '',
     ...lines,
     '',

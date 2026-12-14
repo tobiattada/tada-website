@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import TextFlow from '../components/TextFlow.astro'
 import { usd } from '../lib/format'
 import { quoteOrder } from '../lib/pricing'
 
@@ -8,101 +9,34 @@ export const prerender = false
 const q = Astro.url.searchParams
 const order = await quoteOrder(q.get('k'), q.get('size'), q.get('lang'), q.get('opt'))
 if (!order) return Astro.redirect('/art/ketubahs')
+const choice = q.get('text')
+if (choice !== 'select' && choice !== 'own' && choice !== 'later') return Astro.redirect(`/ketubahs/${order.ketubah.slug}#textchoice`)
 
-const total = order.itemTotal + order.shippingFee
+const rows: [string, string][] = [
+  [order.ketubah.title, usd(order.itemTotal)],
+  ...(order.size ? [['Size', order.size.label] as [string, string]] : []),
+  ...(order.language ? [['Text language', order.language.label] as [string, string]] : []),
+  ...(order.option ? [['Personalization', order.option.title] as [string, string]] : []),
+  ['Shipping', order.shippingFee > 0 ? usd(order.shippingFee) : 'Free'],
+  ['Total', usd(order.itemTotal + order.shippingFee)],
+]
 ---
 
-<Base title="Checkout">
-  <section class="page-hero">
+<Base title="Checkout" noindex>
+  <section class="page-hero qhero">
     <h1>Your order</h1>
-  </section>
-  <div class="prose" style="max-width:600px">
+    <p class="qintro">{order.ketubah.title} · {usd(order.itemTotal + order.shippingFee)}</p>
     <a class="back mono" href={`/ketubahs/${order.ketubah.slug}`} style="display:inline-block">← Back to {order.ketubah.title}</a>
-    <div class="summary">
-      <div class="row"><span>{order.ketubah.title}</span><span>{usd(order.itemTotal)}</span></div>
-      {order.size && <div class="row" style="color:var(--muted)"><span>Size</span><span>{order.size.label}</span></div>}
-      {order.language && <div class="row" style="color:var(--muted)"><span>Text language</span><span>{order.language.label}</span></div>}
-      {
-        order.option && (
-          <div class="row" style="color:var(--muted)">
-            <span>Personalization</span>
-            <span style="text-align:right;max-width:65%">{order.option.title}</span>
-          </div>
-        )
-      }
-      <div class="row" style="color:var(--muted)">
-        <span>Shipping</span>
-        <span>{order.shippingFee > 0 ? usd(order.shippingFee) : 'Free'}</span>
-      </div>
-      <div class="row total"><span>Total</span><span>{usd(total)}</span></div>
-    </div>
-
-    <form
-      class="form"
-      id="order-form"
-      data-k={order.ketubah.slug}
-      data-size={order.sizeIndex}
-      data-lang={order.langIndex}
-      data-opt={order.optIndex}
-    >
-      <div class="row2">
-        <label>Partner 1<input name="partner1" required autocomplete="off" /></label>
-        <label>Partner 2<input name="partner2" required autocomplete="off" /></label>
-      </div>
-      <div class="row2">
-        <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
-        <label>Wedding date<input name="weddingDate" type="date" required /></label>
-      </div>
-      <label>
-        Text and details for your ketubah
-        <textarea name="textNotes" rows="4" placeholder="Which text you'd like (Orthodox, Conservative, interfaith…), the wedding location, or anything we should know."></textarea>
-      </label>
-      <label>
-        Link to your own text (only if you chose to submit it)
-        <input name="textLink" type="url" placeholder="https://docs.google.com/…" />
-      </label>
-      <button class="btn solid" type="submit" id="pay" style="justify-self:center">Continue to secure payment</button>
-      <p style="margin:0;color:var(--muted);font-size:.88rem;text-align:center">
-        You'll enter your shipping address and card on Stripe's secure payment page. Your card details never touch this site.
-      </p>
-      <div class="msg" id="err" hidden style="background:#fdecec;color:#8a2a2a"></div>
-    </form>
-  </div>
-  <div style="height:70px"></div>
-
-  <script>
-    const form = document.getElementById('order-form') as HTMLFormElement
-    const pay = document.getElementById('pay') as HTMLButtonElement
-    const err = document.getElementById('err')!
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault()
-      err.hidden = true
-      pay.disabled = true
-      pay.textContent = 'One moment…'
-      try {
-        const res = await fetch('/api/checkout', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ketubah: form.dataset.k,
-            size: form.dataset.size,
-            lang: form.dataset.lang,
-            opt: form.dataset.opt,
-            ...Object.fromEntries(new FormData(form)),
-          }),
-        })
-        const data = await res.json()
-        if (res.ok && data.url) {
-          location.href = data.url
-          return
-        }
-        throw new Error(data.error || 'Something went wrong. Please try again.')
-      } catch (e) {
-        err.hidden = false
-        err.textContent = e instanceof Error ? e.message : 'Something went wrong. Please try again.'
-        pay.disabled = false
-        pay.textContent = 'Continue to secure payment'
-      }
-    })
-  </script>
+  </section>
+  <TextFlow
+    checkout={{
+      slug: order.ketubah.slug,
+      size: order.sizeIndex,
+      lang: order.langIndex,
+      opt: order.optIndex,
+      english: /english/i.test(order.language?.label ?? ''),
+      choice,
+      rows,
+    }}
+  />
 </Base>

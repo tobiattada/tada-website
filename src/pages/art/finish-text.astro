@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro'
+import TextFlow from '../../components/TextFlow.astro'
+import { loadIntake } from '../../lib/intake'
+
+// The private link for couples who chose to pick their text after ordering.
+export const prerender = false
+
+const ref = Astro.url.searchParams.get('order')
+const intake = await loadIntake(ref)
+Astro.response.headers.set('Cache-Control', 'private, no-store')
+---
+
+<Base title="Your Ketubah Text" noindex>
+  <section class="page-hero qhero">
+    <h1>Your ketubah text</h1>
+    {intake?.paid && <p class="qintro">For your {intake.ketubahTitle} order. Choose a text or send your own.</p>}
+  </section>
+  {
+    intake?.paid ? (
+      <TextFlow
+        finish={{ ref: ref!, english: /english/i.test(intake.language), n1: intake.partner1, n2: intake.partner2, date: intake.weddingDate, email: intake.email }}
+      />
+    ) : (
+      <div class="prose" style="max-width:560px;text-align:center;padding-bottom:80px">
+        <p>We couldn't find that order yet. If you have only just paid, wait a minute and reload this page. Otherwise, reply to your order email and we'll help.</p>
+      </div>
+    )
+  }
+</Base>
