@@ -190,7 +190,7 @@ const data = {
 
       function optBtns(list, key) {
         return '<div class="qopts' + (key === 'signers' ? ' stack' : list.length === 4 ? ' four' : list.length === 6 ? ' six' : '') + '">' + list.map(function (o) {
-          var btn = '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'
+          var btn = '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + (key === 'start' ? '<i class="qgo" aria-hidden="true">&rarr;</i>' : '') + '</button>'
           // Choosing Other shrinks its box to the left and opens a text field right beside it.
           if (key === 'signers' && o[0] === 'other' && S.a.signers === 'other') return '<div class="qotherrow">' + btn + '<input class="qotherin" data-f="signersOther" value="' + esc(S.a.signersOther) + '" autocomplete="off" placeholder="For example: 2 Witnesses and the Cantor" aria-label="Who will sign?" /></div>'
           return btn
@@ -332,7 +332,7 @@ const data = {
           h += '<h2>' + (C ? 'Review your order' : 'Review your text selection') + '</h2>' + order + list + '<div class="form wide" style="margin-top:22px">' + fields + '</div>' + (C ? '<p class="qfine">You will enter your shipping address and card on Stripe\'s secure payment page.</p>' : '')
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="btn" id="back">&larr; Back</button>' : '') + '</span><span>' + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Proceed to payment <span aria-hidden="true">&rarr;</span>') : S.busy ? 'Sending…' : 'Send to Tobi') : (steps()[S.i + 1] === 'review' ? (C ? 'Review order' : 'Review') : 'Continue') + ' <span aria-hidden="true">&rarr;</span>') + '</button>' + '</span></div>' + (S.i > 0 ? '<p class="qsaverow"><button type="button" class="qlink qsave" id="save">Save for later</button></p>' : '')
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="btn" id="back">&larr; Back</button>' : '') + '</span><span>' + (c === 'start' ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Proceed to payment <span aria-hidden="true">&rarr;</span>') : S.busy ? 'Sending…' : 'Send to Tobi') : (steps()[S.i + 1] === 'review' ? (C ? 'Review order' : 'Review') : 'Continue') + ' <span aria-hidden="true">&rarr;</span>') + '</button>') + '</span></div>' + (S.i > 0 ? '<p class="qsaverow"><button type="button" class="qlink qsave" id="save">Save for later</button></p>' : '')
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
@@ -346,8 +346,8 @@ const data = {
             else if (k !== 'text' && k !== 'signers') delete S.a.text
             if (k === 'type' && S.a.type !== v) { delete S.a.lang; delete S.a.tags }
             S.a[k] = v; S.msg = ''; persist(); draw()
-            // Choosing only selects; Continue moves on. The "Help me choose" link is the exception, as it is a link.
-            if (b.classList.contains('qhelp')) {
+            // Choosing only selects; Continue moves on. The opening screen is the exception: its cards and link move straight on.
+            if (k === 'start') {
               var from = S.i
               setTimeout(function () { if (S.i === from && !S.sent) { go(function () { S.i++; S.all = false; persist() }, 'next'); toTop() } }, 260)
             }
@@ -489,6 +489,7 @@ const data = {
   .qopt { font: inherit; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; }
   .qopt:hover { border-color: var(--ink); }
   .qopt.sel { border: 2px solid var(--accent); padding: 15px 17px; }
+  .qopt .qgo { align-self: flex-end; margin-top: auto; padding-top: 12px; font-style: normal; font-size: 1.3rem; line-height: 1; }
   .qopt:focus-visible, .qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .qopt b { display: block; font-size: 1.125rem; margin-bottom: 6px; }
   .qopt span { display: block; color: var(--muted); font-size: .92rem; }
