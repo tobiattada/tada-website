@@ -266,6 +266,7 @@ body.dark { --bg: #181a23; --card: #232634; --line: #363a4d; --ink: #f3ede4; --t
 body.dark .site-header .logo img { filter: brightness(0) invert(.94); }
 body.dark .band.tint { background: #303445; }
 body.dark .gallery .arrow { color: #303445; }
+body.dark .prod .badge { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); color: var(--text); border-color: color-mix(in srgb, var(--accent) 60%, var(--bg)); }
 /* A little more air between the ketubah / invitation tiles */
 .grid:has(.shop-card) { gap: 48px 32px; }
 @media (max-width: 640px) { .grid:has(.shop-card) { gap: 36px; } }
