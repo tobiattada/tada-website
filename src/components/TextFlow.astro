@@ -322,6 +322,8 @@ const data = {
           var list = '<div class="qsum">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + (r[2] < 0 ? '' : ' <a href="#" data-go="' + r[2] + '">Edit</a>') + '</span></div>' }).join('') + '</div>'
           var order = C ? '<div class="qsum qorder">' + C.rows.map(function (r, i) { return '<div' + (i === C.rows.length - 1 ? ' class="qtotal"' : '') + '><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>' }).join('') + '</div>' : ''
           var fields = (a.start === 'later' ? '' : '<label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label>') + '<label>Anything else we should know?<textarea rows="3" data-f="notes" placeholder="Colors, family names, special wishes">' + esc(a.notes) + '</textarea></label>'
+          // Buying: the order stays in view and the text details fold away under it.
+          if (C && a.start !== 'later') list = '<details class="qmore"' + (S.more ? ' open' : '') + '><summary>Review text details</summary>' + list + '</details>'
           h += '<h2>' + (C ? 'Review your order' : 'Review your text selection') + '</h2>' + order + list + '<div class="form wide" style="margin-top:22px">' + fields + '</div>' + (C ? '<p class="qfine">You will enter your shipping address and card on Stripe\'s secure payment page. Your card details never touch this site.</p>' : '')
         }
         var last = c === 'review'
@@ -360,6 +362,7 @@ const data = {
           el.oninput = function () { S.a[el.dataset.f] = el.value; persist(); var n = document.getElementById('next'); if (n) n.style.opacity = canNext() ? '' : '.55' }
         })
         root.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); var to = +x.dataset.go; go(function () { S.i = to; persist() }, to < S.i ? 'prev' : 'next') } })
+        var more = root.querySelector('.qmore'); if (more) more.ontoggle = function () { S.more = more.open }
         var all = document.getElementById('all'); if (all) all.onclick = function () { S.all = true; draw() }
         var back = document.getElementById('back'); if (back) back.onclick = function () { go(function () { S.i--; S.msg = ''; S.all = false; persist() }, 'prev'); toTop() }
         var pickFile = document.getElementById('ownfile')
@@ -585,6 +588,12 @@ const data = {
   .q .form select { font: 16px var(--font); padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); width: 100%; box-sizing: border-box; }
   .qdone { padding: 30px 10px; }
   .qorder { margin-bottom: 14px; }
+  .qmore summary { list-style: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .qmore summary::-webkit-details-marker { display: none; }
+  .qmore summary::after { content: ''; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s ease; }
+  .qmore[open] summary::after { transform: rotate(-135deg); }
+  .qmore summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qmore[open] summary { margin-bottom: 10px; }
   .qsum > div.qtotal { font-weight: 700; }
   .q .form { max-width: 620px; }
   .q .form.wide { max-width: none; width: 100%; }
