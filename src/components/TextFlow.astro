@@ -325,7 +325,7 @@ const data = {
           h += '<h2>' + (C ? 'Review your order' : 'Review your text selection') + '</h2>' + order + list + '<div class="form wide" style="margin-top:22px">' + fields + '</div>' + (C ? '<p class="qfine">You will enter your shipping address and card on Stripe\'s secure payment page.</p>' : '')
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink qsave" id="save">Save for later</button> ' : '') + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Proceed to payment <span aria-hidden="true">&rarr;</span>') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>' + '</span></div>'
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="btn" id="back">&larr; Back</button>' : '') + '</span><span>' + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Proceed to payment <span aria-hidden="true">&rarr;</span>') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>' + '</span></div>' + (S.i > 0 ? '<p class="qsaverow"><button type="button" class="qlink qsave" id="save">Save for later</button></p>' : '')
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
@@ -496,6 +496,7 @@ const data = {
   .qnav > span { display: inline-flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
   .qlink { font: inherit; background: none; border: none; color: var(--muted); text-decoration: none; cursor: pointer; padding: 6px; }
   .qlink:hover { color: var(--ink); }
+  .qsaverow { text-align: center; margin: 14px 0 0; }
   .qlink.qsave { text-decoration: underline; text-underline-offset: 3px; }
   .qmsg { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
   .qsum { font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px; text-align: left; }
