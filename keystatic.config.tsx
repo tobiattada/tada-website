@@ -778,6 +778,7 @@ export default config({
       previewUrl: '/art/process',
       format: { data: 'yaml' },
       schema: {
+        show: fields.checkbox({ label: 'Show this page', description: 'Untick to take the page out of the menu and send anyone who visits it to the ketubahs.', defaultValue: true }),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'Process' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),

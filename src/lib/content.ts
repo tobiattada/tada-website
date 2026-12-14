@@ -237,7 +237,7 @@ export async function getPageStatus(): Promise<Record<string, boolean>> {
   return {
     '/design/faq': (dFaq?.items?.length ?? 0) > 0,
     '/art/about': Boolean(await richHtml(wAbout?.body)),
-    '/art/process': (wProcess?.steps?.length ?? 0) > 0,
+    '/art/process': (wProcess?.show ?? true) && (wProcess?.steps?.length ?? 0) > 0,
     '/art/faq': (wFaq?.items?.length ?? 0) > 0,
   }
 }
