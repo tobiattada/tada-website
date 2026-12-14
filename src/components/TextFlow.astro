@@ -491,9 +491,8 @@ const data = {
   .qopt.sel { border: 2px solid var(--accent); padding: 15px 17px; }
   /* The two opening choices: full-width rows, each with a round arrow level with its headline. */
   .qopts.rows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .qopts.rows .qopt b { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; }
-  .qopts.rows .qopt span { padding-right: 50px; }
-  .qopt .qgo { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-style: normal; font-weight: 400; font-size: 1.05rem; line-height: 1; }
+  .qopts.rows .qopt b { display: flex; justify-content: flex-start; align-items: center; gap: 12px; font-family: var(--display); font-weight: 400; font-size: 1.6rem; letter-spacing: .06em; line-height: 1.1; color: var(--ink); }
+  .qopt .qgo { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-style: normal; font-family: var(--font); font-weight: 400; font-size: .95rem; letter-spacing: 0; line-height: 1; }
   .qopt:focus-visible, .qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .qopt b { display: block; font-size: 1.125rem; margin-bottom: 6px; }
   .qopt span { display: block; color: var(--muted); font-size: .92rem; }
