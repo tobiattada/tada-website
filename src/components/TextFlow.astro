@@ -133,12 +133,14 @@ const data = {
       }
       function pickedTags() { var all = groupTags(); return (S.a.tags || []).filter(function (g) { return all.indexOf(g) !== -1 }) }
 
+      // Someone sending their own text skips the details screen, unless it needs translating.
+      function ownInfo() { return S.a.translate ? ['info'] : [] }
       function steps() {
         if (S.a.start === 'later') return ['info', 'review']
-        if (C && S.a.start === 'own') return ['owntext', 'signers', 'review']
+        if (C && S.a.start === 'own') return ['owntext', 'signers'].concat(ownInfo(), ['review'])
         if (C && S.a.start === 'browse') return ['text', 'signers', 'info', 'review']
         if (S.a.start === 'browse') return ['start', 'text', 'signers', 'info', 'review']
-        if (S.a.start === 'own') return ['start', 'owntext', 'signers', 'review']
+        if (S.a.start === 'own') return ['start', 'owntext', 'signers'].concat(ownInfo(), ['review'])
         return ['start', 'type'].concat(ORDER ? [] : ['lang'], groupTags().length ? ['tell'] : [], ['text', 'signers', 'info', 'review'])
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
@@ -158,8 +160,8 @@ const data = {
       function emailOk() { return /^\S+@\S+\.\S+$/.test(S.a.email || '') }
       function infoOk() {
         var a = S.a
-        // Their own text already holds the details, so there is no details screen to fill in.
-        if (a.start === 'own') return true
+        // Their own text already holds the details, unless it is being translated.
+        if (a.start === 'own' && !a.translate) return true
         return !!(a.n1 && a.n2 && (!C || a.date) && (a.start !== 'later' || emailOk()))
       }
       function canNext() {
@@ -331,7 +333,7 @@ const data = {
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }
           var rows = answerRows().filter(function (r) { return r.question !== 'How they started' }).map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
           if (a.start === 'later') rows.push(['Names', a.n1 + ' and ' + a.n2, 0], ['Email', a.email, 0], ['Wedding date', a.date, 0], ['Your text', 'You will choose it after ordering', -1])
-          else if (a.start !== 'own') {
+          else if (a.start !== 'own' || a.translate) {
             rows.push(['Partner one', a.n1 + (a.n1he ? ' (' + a.n1he + ')' : ''), infoStep()])
             if (parentLine(1)) rows.push(['Partner one parents', parentLine(1), infoStep()])
             rows.push(['Partner two', a.n2 + (a.n2he ? ' (' + a.n2he + ')' : ''), infoStep()])
@@ -396,7 +398,7 @@ const data = {
           fr.readAsDataURL(f)
         }
         var so = root.querySelector('[data-f="signersOther"]'); if (so && !so.value) so.focus()
-        var tr = document.getElementById('translate'); if (tr) tr.onchange = function () { S.a.translate = tr.checked; persist() }
+        var tr = document.getElementById('translate'); if (tr) tr.onchange = function () { S.a.translate = tr.checked; persist(); updateBar() }
         var ob = document.getElementById('ownback'); if (ob) ob.onclick = function () { delete S.a.ownmode; S.msg = ''; persist(); draw() }
         var rm = document.getElementById('rmfile'); if (rm) rm.onclick = function () { S.file = null; delete S.a.ownfile; persist(); draw() }
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
@@ -459,7 +461,7 @@ const data = {
 
       function payload() {
         var a = S.a, later = a.start === 'later'
-        return { website: '', partner1: a.n1, partner2: a.n2, partner1He: a.n1he || '', partner2He: a.n2he || '', parents1: parentLine(1), parents2: parentLine(2), ceremonyTime: a.time || '', email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.start === 'own' ? 'Own text' : later ? '' : a.text, ownText: a.start === 'own' && a.ownmode === 'text' ? (a.owntext || '') : '', ownLink: a.start === 'own' && a.ownmode === 'link' ? (a.ownlink || '') : '', file: a.start === 'own' && a.ownmode === 'file' ? S.file : null, orderRef: F ? F.ref : '', answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }
+        return { website: '', partner1: a.n1, partner2: a.n2, partner1He: a.n1he || '', partner2He: a.n2he || '', parents1: parentLine(1), parents2: parentLine(2), ceremonyTime: a.time || '', email: a.email, weddingDate: a.date || '', venue: a.venue || '', notes: a.notes || '', text: a.start === 'own' ? 'Own text' : later ? '' : a.text, translate: a.start === 'own' && !!a.translate, ownText: a.start === 'own' && a.ownmode === 'text' ? (a.owntext || '') : '', ownLink: a.start === 'own' && a.ownmode === 'link' ? (a.ownlink || '') : '', file: a.start === 'own' && a.ownmode === 'file' ? S.file : null, orderRef: F ? F.ref : '', answers: answerRows().map(function (r) { return { question: r.question, answer: r.answer } }) }
       }
 
       async function send() {

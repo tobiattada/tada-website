@@ -28,8 +28,8 @@ export const POST: APIRoute = async ({ request }) => {
   if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: 'Enter a valid email address.' }, 400)
   const choice = text(body.choice, 10) as TextChoice
   if (!(choice in CHOICE_LABEL)) return json({ error: "Choose how you'd like to handle your text." }, 400)
-  // Someone sending their own text is not asked for names or a date: the text already has them.
-  if (choice !== 'own') {
+  // Someone sending their own text is not asked for names or a date (the text has them), unless it needs translating.
+  if (choice !== 'own' || body.translate === true) {
     if (!partner1 || !partner2) return json({ error: 'Enter both names.' }, 400)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(weddingDate)) return json({ error: 'Enter your wedding date.' }, 400)
   }

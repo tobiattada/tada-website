@@ -53,10 +53,10 @@ export const POST: APIRoute = async ({ request }) => {
     attachments.push({ filename, content })
   }
 
-  // Someone sending their own text only needs an email; everyone else gives both names.
+  // Someone sending their own text only needs an email (names too if it needs translating); everyone else gives both names.
   if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: 'Enter a valid email address.' }, 400)
   const sendingOwn = Boolean(ownText || ownLink || attachments.length)
-  if (!sendingOwn && (!partner1 || !partner2)) return json({ error: 'Enter both names.' }, 400)
+  if ((!sendingOwn || body.translate === true) && (!partner1 || !partner2)) return json({ error: 'Enter both names.' }, 400)
 
   // Sent from the private link after ordering: say which order it belongs to.
   const order = body.orderRef ? await loadIntake(text(body.orderRef, 40)).catch(() => null) : null
