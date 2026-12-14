@@ -281,6 +281,7 @@ const data = {
           rows.push({ step: 'start', question: 'How they started', answer: 'Sending their own text' })
           var words = (a.owntext || '').trim().split(/\s+/).filter(Boolean).length
           rows.push({ step: 'owntext', question: 'Their text', answer: a.ownmode === 'text' ? words + ' words pasted' : a.ownmode === 'link' ? 'Link: ' + (a.ownlink || '') : a.ownmode === 'file' && S.file ? 'File: ' + S.file.name : '' })
+          if (a.translate) rows.push({ step: 'owntext', question: 'Translation', answer: 'I need this translated into Hebrew' })
           rows.push({ step: 'signers', question: Q.signers.q, answer: a.signers === 'other' ? 'Other: ' + (a.signersOther || '') : label('signers', a.signers) })
           return rows
         } else rows.push({ step: 'start', question: 'How they started', answer: 'Browsed the texts directly' })
@@ -320,7 +321,8 @@ const data = {
             if (a.ownmode === 'link') h += '<div class="form wide"><label>Link to your text<input data-f="ownlink" inputmode="url" value="' + esc(a.ownlink) + '" placeholder="https://docs.google.com/document/..." autocomplete="off" /></label></div><p class="qsub" style="margin-top:12px">Make sure anyone with the link can view it.</p>'
             if (a.ownmode === 'file') h += '<div class="qfile"><input type="file" id="ownfile" accept=".pdf,.doc,.docx,.txt,.rtf,.odt" hidden /><label for="ownfile" class="qread">' + UPLOAD + ' ' + (S.file ? 'Choose a different file' : 'Attach a file') + '</label>' + (S.file ? '<span>' + esc(S.file.name) + ' <button type="button" class="qlink" id="rmfile">Remove</button></span>' : (a.ownfile ? '<span>Please attach ' + esc(a.ownfile) + ' again.</span>' : '<span>PDF or Word, up to 4 MB</span>')) + '</div>'
             h += '<p style="text-align:center;margin-top:18px"><button type="button" class="qread" id="ownback"><span aria-hidden="true">&larr;</span> Choose a different way</button></p>'
-          }
+            h += '<p class="qtrans"><label><input type="checkbox" id="translate"' + (a.translate ? ' checked' : '') + ' /> I need this translated into Hebrew</label></p>'
+        }
         }
         if (c === 'info' && a.start === 'later') h += '<h2>Contact information</h2><p class="qsub">You will get a link to choose or send your text after you order.</p><div class="form"><div class="row2"><label>Partner 1<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="off" placeholder="Full name" /></label><label>Partner 2<input data-f="n2" value="' + esc(a.n2) + '" autocomplete="off" placeholder="Full name" /></label></div><div class="row2"><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label></div></div>'
         else if (c === 'info') h += '<h2>Fill in your Details</h2><p class="qsub">These details go directly into your ketubah. If Hebrew is written in transliteration, I will confirm spelling in final draft.</p>' + infoFields()
@@ -394,6 +396,7 @@ const data = {
           fr.readAsDataURL(f)
         }
         var so = root.querySelector('[data-f="signersOther"]'); if (so && !so.value) so.focus()
+        var tr = document.getElementById('translate'); if (tr) tr.onchange = function () { S.a.translate = tr.checked; persist() }
         var ob = document.getElementById('ownback'); if (ob) ob.onclick = function () { delete S.a.ownmode; S.msg = ''; persist(); draw() }
         var rm = document.getElementById('rmfile'); if (rm) rm.onclick = function () { S.file = null; delete S.a.ownfile; persist(); draw() }
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
@@ -505,6 +508,9 @@ const data = {
   .qopts.rows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .qopts.rows .qopt b { display: flex; justify-content: flex-start; align-items: center; gap: 12px; font-family: var(--display); font-weight: 400; font-size: 1.6rem; letter-spacing: .06em; line-height: 1.1; color: var(--ink); }
   .qopt .qgo { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-style: normal; font-family: var(--font); font-weight: 400; font-size: .95rem; letter-spacing: 0; line-height: 1; }
+  .qtrans { text-align: center; margin: 22px 0 0; }
+  .qtrans label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+  .qtrans input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); cursor: pointer; }
   .qopts.qlearn { margin-top: 12px; }
   a.qopt { text-decoration: none; }
   .qopt:focus-visible, .qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
