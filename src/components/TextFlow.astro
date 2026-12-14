@@ -227,7 +227,7 @@ const data = {
         var a = S.a, k = 'p' + n, open = !!a[k + 'on']
         var rel = a[k + 'rel'] || 'child'
         var parents = open ? '<div class="qparents">' +
-          '<label>Listed as<select data-f="' + k + 'rel"><option value="son"' + (rel === 'son' ? ' selected' : '') + '>Son of</option><option value="daughter"' + (rel === 'daughter' ? ' selected' : '') + '>Daughter of</option><option value="child"' + (rel === 'child' ? ' selected' : '') + '>Child of</option></select></label>' +
+          '<label class="qlisted">Listed as<select data-f="' + k + 'rel"><option value="son"' + (rel === 'son' ? ' selected' : '') + '>Son of</option><option value="daughter"' + (rel === 'daughter' ? ' selected' : '') + '>Daughter of</option><option value="child"' + (rel === 'child' ? ' selected' : '') + '>Child of</option></select></label>' +
           '<label>Father or parent<input data-f="' + k + 'f" value="' + esc(a[k + 'f']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'fhe" value="' + esc(a[k + 'fhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label>' +
           '<label class="qm">Mother or parent<input data-f="' + k + 'm" value="' + esc(a[k + 'm']) + '" autocomplete="off" placeholder="Name" /></label><label>Hebrew name<input data-f="' + k + 'mhe" value="' + esc(a[k + 'mhe']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div>' : ''
         return '<fieldset class="qpartner"><legend>' + title + '</legend><div class="row2"><label>Name<input data-f="n' + n + '" value="' + esc(a['n' + n]) + '" autocomplete="off" placeholder="Full name" /></label><label>Hebrew name<input data-f="n' + n + 'he" value="' + esc(a['n' + n + 'he']) + '" lang="he" dir="rtl" autocomplete="off" placeholder="שם בעברית" /></label></div>' + parents +
@@ -572,14 +572,15 @@ const data = {
   .qpartner legend { font-family: var(--mono); font-size: .7rem; letter-spacing: 0; text-transform: uppercase; color: var(--muted); padding: 0 8px; }
   .q .form .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
   @media (max-width: 640px) { .q .form .row3 { grid-template-columns: minmax(0, 1fr); } }
-  .qparents { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; }
-  .qparents .qm { grid-column: 2; }
-  @media (max-width: 640px) { .qparents { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .qparents > label:first-child { grid-column: 1 / -1; } .qparents .qm { grid-column: auto; } }
+  /* "Listed as" sits on its own line with its menu beside it; the parents' names follow underneath. */
+  .qparents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; }
+  .q .form .qparents label.qlisted { grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; justify-self: start; gap: 10px; }
   .q .form { gap: 10px; }
   .q .form label { gap: 4px; padding-top: 2px; font-size: .7rem; letter-spacing: 0; line-height: 1.3; }
   .q .form textarea { padding: 9px 12px; }
   .q .form input, .q .form select { height: 42px; padding: 0 12px; box-sizing: border-box; line-height: 1.2; }
   .q .form input[type="date"], .q .form input[type="time"] { min-height: 42px; }
+  .q .form .qlisted select { width: auto; height: 30px; font-size: .9rem; border-radius: 999px; padding: 0 30px 0 12px; cursor: pointer; -webkit-appearance: none; appearance: none; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%235c616d' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center; }
   .qtoggle { justify-self: start; padding: 0; font-size: .9rem; }
   .q .form select { font: 16px var(--font); padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); width: 100%; box-sizing: border-box; }
   .qdone { padding: 30px 10px; }
