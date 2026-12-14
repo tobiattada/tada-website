@@ -199,13 +199,11 @@ const data = {
       // Only scroll when the quiz has been scrolled out of view, so short screens do not jump the page.
       function toTop() { if (barEl.getBoundingClientRect().top < 0) barEl.scrollIntoView({ block: 'start' }) }
       function updateBar() {
-        if (!barEl.firstChild) barEl.innerHTML = '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><div style="width:0"></div><span class="qcount" aria-hidden="true"></span><span class="qcount on" aria-hidden="true"></span></div>'
-        var n = steps().length, pct = Math.round(((S.i + 1) / n) * 100), el = barEl.firstChild
+        if (!barEl.firstChild) barEl.innerHTML = '<div class="qprog"><div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><div style="width:0"></div></div><span class="qcount" aria-hidden="true"></span></div>'
+        var n = steps().length, pct = Math.round(((S.i + 1) / n) * 100), el = barEl.firstChild.firstChild
         el.setAttribute('aria-valuenow', pct); el.firstChild.style.width = pct + '%'
         el.setAttribute('aria-valuetext', 'Step ' + (S.i + 1) + ' of ' + n)
-        // The number sits on the bar twice: dark on the empty track, light where the fill has reached it.
-        Array.prototype.forEach.call(el.querySelectorAll('.qcount'), function (c) { c.textContent = (S.i + 1) + '/' + n })
-        el.lastChild.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)'
+        barEl.firstChild.lastChild.textContent = (S.i + 1) + '/' + n
         // The review screen is the end of the line, so no progress bar there.
         barEl.hidden = S.sent || cur() === 'review'
       }
@@ -476,9 +474,10 @@ const data = {
   .qsub { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
   .q h2 + .qsub { margin-top: -6px; }
   .qq { font-weight: 600; margin: 28px 0 12px; }
-  .qbar { position: relative; height: 22px; max-width: 560px; margin: 0 auto 32px; border-radius: 999px; background: var(--line); overflow: hidden; }
-  .qcount { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: .7rem; line-height: 1; letter-spacing: .14em; color: var(--ink); }
-  .qcount.on { color: var(--on-ink); transition: clip-path .35s ease; }
+  /* The bar stops short so the step number fits at its right end. */
+  .qprog { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 0 auto 32px; }
+  .qbar { flex: 1; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .qcount { flex: none; font-family: var(--mono); font-size: .75rem; line-height: 1; letter-spacing: .1em; color: var(--muted); }
   .qbar > div { height: 100%; background: var(--ink); border-radius: 999px; transition: width .35s ease; }
   .qopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; text-align: left; }
   .qopt { font: inherit; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; }
