@@ -679,6 +679,15 @@ export default config({
           'Standard personalization options',
           'Used on every ketubah that does not have its own personalization options.',
         ),
+        // The three text choices a buyer picks from on every ketubah page. The choices are fixed; the wording is yours.
+        textHeading: fields.text({ label: 'Text choice: heading', defaultValue: 'Your ketubah text' }),
+        textSelectTitle: fields.text({ label: 'Choice 1 (pick from your texts): title', defaultValue: 'Choose from our texts', validation: { isRequired: true } }),
+        textSelectDescription: fields.text({ label: 'Choice 1: description', multiline: true }),
+        textOwnTitle: fields.text({ label: 'Choice 2 (their own text): title', defaultValue: 'Submit my own text', validation: { isRequired: true } }),
+        textOwnDescription: fields.text({ label: 'Choice 2: description', multiline: true }),
+        textLaterTitle: fields.text({ label: 'Choice 3 (decide after ordering): title', defaultValue: 'Choose after purchase', validation: { isRequired: true } }),
+        textLaterDescription: fields.text({ label: 'Choice 3: description', multiline: true }),
+        textNeeded: fields.text({ label: 'Message if they continue without choosing', defaultValue: "Choose how you'd like to handle your text.", validation: { isRequired: true } }),
         disclaimer: fields.markdoc({
           label: 'Disclaimer (shown on every ketubah)',
           description: 'Appears under the Buy now button on every ketubah page. Use the toolbar for bold, italics, links and lists. Leave empty to hide it.',
