@@ -1,6 +1,6 @@
 ---
 // The ketubah text questionnaire. Used on its own page, inside checkout, and to finish a text after ordering.
-import { reader } from '../lib/content'
+import { getPageStatus, reader } from '../lib/content'
 
 export interface Checkout {
   slug: string
@@ -36,7 +36,11 @@ const [q, cats, tagList, catOrder] = await Promise.all([
 const savedOrder = (catOrder?.order ?? []) as readonly string[]
 const rank = (slug: string) => (savedOrder.includes(slug) ? savedOrder.indexOf(slug) : savedOrder.length)
 
+// The "Learn more" button opens the art FAQ, so it goes away if that page is switched off.
+const hasFaq = (await getPageStatus())['/art/faq'] !== false
+
 const data = {
+  learn: hasFaq && q?.learnTitle ? { title: q.learnTitle, text: q.learnText, href: '/art/faq' } : null,
   checkout,
   finish,
   heading: q?.heading ?? '',
@@ -188,6 +192,12 @@ const data = {
         return { list: list, relaxed: relaxed }
       }
 
+      // A link dressed like the two choices above it. Only on the public page, not mid-order.
+      function learnRow() {
+        if (ORDER || !D.learn) return ''
+        return '<div class="qopts rows qlearn"><a class="qopt" href="' + esc(D.learn.href) + '"><b>' + esc(D.learn.title) + '<i class="qgo" aria-hidden="true">&rarr;</i></b>' + (D.learn.text ? '<span>' + esc(D.learn.text) + '</span>' : '') + '</a></div>'
+      }
+
       function optBtns(list, key) {
         return '<div class="qopts' + (key === 'start' ? ' rows' : key === 'signers' ? ' stack' : list.length === 4 ? ' four' : list.length === 6 ? ' six' : '') + '">' + list.map(function (o) {
           var btn = '<button type="button" class="qopt' + (S.a[key] === o[0] ? ' sel' : '') + '" data-k="' + key + '" data-v="' + esc(o[0]) + '"><b>' + esc(o[1]) + (key === 'start' ? '<i class="qgo" aria-hidden="true">&rarr;</i>' : '') + '</b>' + (o[2] ? '<span>' + esc(o[2]) + '</span>' : '') + '</button>'
@@ -282,7 +292,7 @@ const data = {
       function view() {
         var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p></div>'
-        if (c === 'start') h += optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
+        if (c === 'start') h += optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + learnRow() + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
         else if (QUESTION[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
@@ -341,7 +351,7 @@ const data = {
 
       function draw() {
         root.innerHTML = view(); updateBar()
-        root.querySelectorAll('.qopt, .qpick, .qhelp').forEach(function (b) {
+        root.querySelectorAll('button.qopt, .qpick, .qhelp').forEach(function (b) {
           b.onclick = function () {
             var k = b.dataset.k, v = b.dataset.v
             if (k === 'start' && S.a.start !== v) { S.a = { start: v }; S.f = 'all'; S.all = false; S.file = null; preset() }
@@ -495,6 +505,8 @@ const data = {
   .qopts.rows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .qopts.rows .qopt b { display: flex; justify-content: flex-start; align-items: center; gap: 12px; font-family: var(--display); font-weight: 400; font-size: 1.6rem; letter-spacing: .06em; line-height: 1.1; color: var(--ink); }
   .qopt .qgo { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-style: normal; font-family: var(--font); font-weight: 400; font-size: .95rem; letter-spacing: 0; line-height: 1; }
+  .qopts.qlearn { margin-top: 12px; }
+  a.qopt { text-decoration: none; }
   .qopt:focus-visible, .qlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .qopt b { display: block; font-size: 1.125rem; margin-bottom: 6px; }
   .qopt span { display: block; color: var(--muted); font-size: .92rem; }
