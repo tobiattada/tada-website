@@ -12,7 +12,7 @@ const hasTexts = (q?.texts ?? []).some((t) => t.name)
 <Base title="Your Ketubah Text" description="Answer a few questions to find the right ketubah text, then send your choices to us." noindex={!hasTexts}>
   <section class="page-hero qhero">
     {heading && <h1>{heading}</h1>}
-    {intro && <p class="qintro">{intro}</p>}
+    {intro && <p class="qintro" data-intro>{intro}</p>}
   </section>
   <TextFlow />
 </Base>
