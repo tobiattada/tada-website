@@ -271,7 +271,7 @@ const data = {
 
       function view() {
         var a = S.a, c = cur(), h = ''
-        if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
+        if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p></div>'
         if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
         else if (QUESTION[c]) {
           var d = opts(c)
@@ -324,7 +324,7 @@ const data = {
           h += '<h2>' + (C ? 'Review your order' : 'Review your text selection') + '</h2>' + order + list + '<div class="form wide" style="margin-top:22px">' + fields + '</div>' + (C ? '<p class="qfine">You will enter your shipping address and card on Stripe\'s secure payment page. Your card details never touch this site.</p>' : '')
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button>' + (C && C.choice === 'select' ? '' : '<button type="button" class="qlink" id="reset">Start over</button>') : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Continue to secure payment') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>' + '</span></div>'
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Continue to secure payment') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>' + '</span></div>'
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
@@ -376,10 +376,6 @@ const data = {
         var so = root.querySelector('[data-f="signersOther"]'); if (so && !so.value) so.focus()
         var ob = document.getElementById('ownback'); if (ob) ob.onclick = function () { delete S.a.ownmode; S.msg = ''; persist(); draw() }
         var rm = document.getElementById('rmfile'); if (rm) rm.onclick = function () { S.file = null; delete S.a.ownfile; persist(); draw() }
-        var reset = document.getElementById('reset')
-        if (reset) reset.onclick = function () {
-          go(function () { S = { i: 0, a: {}, f: 'all', all: false, msg: '', sent: false, busy: false, file: null }; preset(); try { localStorage.removeItem(KEY) } catch (e) {} }, 'prev')
-        }
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
         var next = document.getElementById('next')
         if (next) next.onclick = function () {
