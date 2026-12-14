@@ -202,7 +202,8 @@ const data = {
         if (!barEl.firstChild) barEl.innerHTML = '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><div style="width:0"></div></div>'
         var n = steps().length, pct = Math.round(((S.i + 1) / n) * 100), el = barEl.firstChild
         el.setAttribute('aria-valuenow', pct); el.firstChild.style.width = pct + '%'
-        barEl.hidden = S.sent
+        // The review screen is the end of the line, so no progress bar there.
+        barEl.hidden = S.sent || cur() === 'review'
       }
       // Moves to another screen: the old one slides left and fades out, the new one slides in. Going back reverses it.
       function go(change, dir) {
