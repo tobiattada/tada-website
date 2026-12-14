@@ -91,7 +91,7 @@ export interface OrderMailInput {
 export function buildOrderEmails(o: OrderMailInput) {
   const d = (o.details ?? {}) as Record<string, string>
   const shipTo = (o.shipTo ?? {}) as Record<string, string>
-  const couple = `${d.partner1 ?? ''} & ${d.partner2 ?? ''}`.trim()
+  const couple = [d.partner1, d.partner2].filter(Boolean).join(' & ')
   const site = (o.siteUrl ?? '').replace(/\/$/, '')
   const image = o.itemImage ? (/^https?:/.test(o.itemImage) ? o.itemImage : `${site}${o.itemImage}`) : ''
   const itemUrl = d.ketubah && site ? `${site}/ketubahs/${d.ketubah}` : site

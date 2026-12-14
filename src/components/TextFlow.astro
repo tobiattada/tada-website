@@ -131,10 +131,10 @@ const data = {
 
       function steps() {
         if (S.a.start === 'later') return ['info', 'review']
-        if (C && S.a.start === 'own') return ['owntext', 'signers', 'info', 'review']
+        if (C && S.a.start === 'own') return ['owntext', 'signers', 'review']
         if (C && S.a.start === 'browse') return ['text', 'signers', 'info', 'review']
         if (S.a.start === 'browse') return ['start', 'text', 'signers', 'info', 'review']
-        if (S.a.start === 'own') return ['start', 'owntext', 'signers', 'info', 'review']
+        if (S.a.start === 'own') return ['start', 'owntext', 'signers', 'review']
         return ['start', 'type'].concat(ORDER ? [] : ['lang'], groupTags().length ? ['tell'] : [], ['text', 'signers', 'info', 'review'])
       }
       function cur() { var s = steps(); return s[Math.min(S.i, s.length - 1)] }
@@ -152,11 +152,10 @@ const data = {
         return false
       }
       function emailOk() { return /^\S+@\S+\.\S+$/.test(S.a.email || '') }
-      // Someone who only sends their text from the public page gives just their own name.
-      function nameOnly() { return !ORDER && S.a.start === 'own' }
       function infoOk() {
         var a = S.a
-        if (nameOnly()) return !!a.n1
+        // Their own text already holds the details, so there is no details screen to fill in.
+        if (a.start === 'own') return true
         return !!(a.n1 && a.n2 && (!C || a.date) && (a.start !== 'later' || emailOk()))
       }
       function canNext() {
@@ -304,15 +303,13 @@ const data = {
           }
         }
         if (c === 'info' && a.start === 'later') h += '<h2>Your names and date</h2><p class="qsub">You will get a link to choose or send your text after you order.</p><div class="form"><div class="row2"><label>Partner 1<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="off" placeholder="Full name" /></label><label>Partner 2<input data-f="n2" value="' + esc(a.n2) + '" autocomplete="off" placeholder="Full name" /></label></div><div class="row2"><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label></div></div>'
-        else if (c === 'info' && nameOnly()) h += '<h2>Your details</h2><p class="qsub">So we know who to reply to.</p><div class="form wide"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" /><label>Your name<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="name" placeholder="Full name" /></label></div>'
         else if (c === 'info') h += '<h2>Fill in your Details</h2><p class="qsub">These details go directly into your ketubah. If Hebrew is written in transliteration, I will confirm spelling in final draft.</p>' + infoFields()
         if (c === 'review') {
           var s = steps()
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }
           var rows = answerRows().filter(function (r) { return r.question !== 'How they started' }).map(function (r) { return [r.question, r.answer, s.indexOf(r.step)] })
-          if (nameOnly()) rows.push(['Name', a.n1, infoStep()])
-          else if (a.start === 'later') rows.push(['Names', a.n1 + ' and ' + a.n2, 0], ['Email', a.email, 0], ['Wedding date', a.date, 0], ['Your text', 'You will choose it after ordering', -1])
-          else {
+          if (a.start === 'later') rows.push(['Names', a.n1 + ' and ' + a.n2, 0], ['Email', a.email, 0], ['Wedding date', a.date, 0], ['Your text', 'You will choose it after ordering', -1])
+          else if (a.start !== 'own') {
             rows.push(['Partner one', a.n1 + (a.n1he ? ' (' + a.n1he + ')' : ''), infoStep()])
             if (parentLine(1)) rows.push(['Partner one parents', parentLine(1), infoStep()])
             rows.push(['Partner two', a.n2 + (a.n2he ? ' (' + a.n2he + ')' : ''), infoStep()])
@@ -386,7 +383,7 @@ const data = {
         var save = document.getElementById('save'); if (save) save.onclick = function () { S.msg = 'Saved on this device. Come back to this page on the same browser to pick up where you left off.'; persist(); draw() }
         var next = document.getElementById('next')
         if (next) next.onclick = function () {
-          if (!canNext()) { S.msg = cur() === 'info' ? (nameOnly() ? 'Add your name to continue.' : S.a.start === 'later' ? 'Fill in both names, your email and the wedding date.' : C ? 'Add both names and the wedding date to continue.' : 'Add both names to continue.') : cur() === 'review' ? (C ? 'Add a valid email address to continue.' : 'Add a valid email address to send.') : 'Choose an option to continue.'; draw(); return }
+          if (!canNext()) { S.msg = cur() === 'info' ? (S.a.start === 'later' ? 'Fill in both names, your email and the wedding date.' : C ? 'Add both names and the wedding date to continue.' : 'Add both names to continue.') : cur() === 'review' ? (C ? 'Add a valid email address to continue.' : 'Add a valid email address to send.') : 'Choose an option to continue.'; draw(); return }
           S.msg = ''
           if (cur() === 'review') {
             if (S.a.start === 'own' && S.a.ownfile && !S.file) { S.msg = 'Please attach your file again, or paste the text.'; S.i = steps().indexOf('owntext'); draw(); return }

@@ -26,11 +26,13 @@ export const POST: APIRoute = async ({ request }) => {
   const partner2 = text(body.partner2, 120)
   const weddingDate = text(body.weddingDate, 10)
   if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: 'Enter a valid email address.' }, 400)
-  if (!partner1 || !partner2) return json({ error: 'Enter both names.' }, 400)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(weddingDate)) return json({ error: 'Enter your wedding date.' }, 400)
-
   const choice = text(body.choice, 10) as TextChoice
   if (!(choice in CHOICE_LABEL)) return json({ error: "Choose how you'd like to handle your text." }, 400)
+  // Someone sending their own text is not asked for names or a date: the text already has them.
+  if (choice !== 'own') {
+    if (!partner1 || !partner2) return json({ error: 'Enter both names.' }, 400)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(weddingDate)) return json({ error: 'Enter your wedding date.' }, 400)
+  }
   const textName = choice === 'select' ? text(body.text, 120) : ''
   const ownText = choice === 'own' ? text(body.ownText, 20000) : ''
   const ownLink = choice === 'own' ? text(body.ownLink, 400) : ''
@@ -105,7 +107,7 @@ export const POST: APIRoute = async ({ request }) => {
       ],
       phone_number_collection: { enabled: true },
       automatic_tax: env('STRIPE_AUTOMATIC_TAX') === 'true' ? { enabled: true } : undefined,
-      payment_intent_data: { description: `${q.ketubah.title} — ${partner1} & ${partner2}` },
+      payment_intent_data: { description: `${q.ketubah.title} — ${[partner1, partner2].filter(Boolean).join(' & ') || email}` },
       metadata: {
         ketubah: q.ketubah.slug,
         ketubah_title: q.ketubah.title,

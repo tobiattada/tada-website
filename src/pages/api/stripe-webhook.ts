@@ -56,6 +56,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   // The answers saved at checkout.
   const details: Record<string, string> = { ...(s.metadata ?? {}) }
+  // Buyers who sent their own text gave no names, so the order goes by the name on the shipping address.
+  if (!details.partner1 && !details.partner2) details.partner1 = ship?.name ?? s.customer_details?.name ?? ''
   let attachments: { filename: string; content: string }[] = []
   let intake = null
   try {
