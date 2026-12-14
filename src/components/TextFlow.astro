@@ -491,8 +491,9 @@ const data = {
   .qtag.c-secular { background: #eadcf2; color: #53307a; }
   .qtag.c-spiritual { background: #f4dbe7; color: #7a2a53; }
   .qtag.c-anniversary { background: #e6e3dc; color: #4a4439; }
-  .qnav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-  .qnav > span { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .qnav { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .qnav > span:empty { display: none; }
+  .qnav > span { display: inline-flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
   .qlink { font: inherit; background: none; border: none; color: var(--muted); text-decoration: none; cursor: pointer; padding: 6px; }
   .qlink:hover { color: var(--ink); }
   .qlink.qsave { text-decoration: underline; text-underline-offset: 3px; }
