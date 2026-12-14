@@ -17,7 +17,7 @@ const items = list.map((k) => ({
 }))
 ---
 
-<Base dark background={page?.background || undefined} title="Ketubahs" description="Custom ketubahs, designed for your day.">
+<Base dark={page?.ketubahsDark ?? true} background={page?.background || undefined} title="Ketubahs" description="Custom ketubahs, designed for your day.">
   <section class="page-hero">
     {page?.heading && <h1>{page?.heading}</h1>}
     {page?.subheading && <p>{page?.subheading}</p>}

@@ -7,7 +7,7 @@ import { MENUS, sectionFor, type Section } from '../lib/sections'
 interface Props {
   title?: string
   description?: string
-  /** Dark background with light text (the Weddings landing pages). */
+  /** Dark background with light text. Set per art page in the admin. */
   dark?: boolean
   /** Keep a preview page out of search results. */
   noindex?: boolean
@@ -42,7 +42,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design and Arts` : 'TADA!
     <title>{pageTitle}</title>
     <style is:inline set:html={themeCss}></style>
   </head>
-  <body class={dark ? 'dark' : undefined} style={background ? `--bg:${normalizeColor(background, '#181a23')}` : undefined}>
+  <body class={dark ? 'dark' : undefined} style={dark && background ? `--bg:${normalizeColor(background, '#181a23')}` : undefined}>
     <header class="site-header">
       <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false">
         <span>MENU</span>

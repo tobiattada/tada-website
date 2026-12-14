@@ -8,7 +8,7 @@ const bodyHtml = await richHtml(page?.body)
 const hasBody = Boolean(bodyHtml)
 ---
 
-<Base dark background={wp?.background || undefined} title="About the Art" noindex={!hasBody}>
+<Base dark={page?.dark ?? true} background={wp?.background || undefined} title="About the Art" noindex={!hasBody}>
   {
     !hasBody ? (
       <ComingSoon title="About the Art" line="Weddings and art" />

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import TextFlow from '../../components/TextFlow.astro'
+import { reader } from '../../lib/content'
 import { loadIntake } from '../../lib/intake'
 
 // The private link for couples who chose to pick their text after ordering.
@@ -8,10 +9,11 @@ export const prerender = false
 
 const ref = Astro.url.searchParams.get('order')
 const intake = await loadIntake(ref)
+const q = await reader.singletons.ketubahQuestionnaire.read()
 Astro.response.headers.set('Cache-Control', 'private, no-store')
 ---
 
-<Base title="Your Ketubah Text" noindex>
+<Base dark={q?.dark ?? false} title="Your Ketubah Text" noindex>
   <section class="page-hero qhero">
     <h1>Your ketubah text</h1>
     {intake?.paid && <p class="qintro">For your {intake.ketubahTitle} order. Choose a text or send your own.</p>}

@@ -577,6 +577,8 @@ export default config({
       previewUrl: '/art/ketubahs',
       format: { data: 'yaml' },
       schema: {
+        ketubahsDark: fields.checkbox({ label: 'Ketubahs page: dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
+        invitationsDark: fields.checkbox({ label: 'Invitations page: dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Ketubahs page: heading', defaultValue: 'Weddings' }),
         subheading: fields.text({ label: 'Ketubahs page: subheading', defaultValue: 'Custom designed for your wedding day' }),
         intro: fields.text({ label: 'Ketubahs page: intro paragraph (optional)', multiline: true }),
@@ -587,7 +589,7 @@ export default config({
         invitationsIntro: fields.text({ label: 'Invitations page: intro paragraph (optional)', multiline: true }),
         background: colorField({
           label: 'Page background colour',
-          description: 'Keep it dark, because the text on this page is light.',
+          description: 'Used when a page has dark mode on. Keep it dark, because the text is light then.',
           defaultValue: '#181a23',
         }),
         columns: layoutFields('Weddings tiles', '2').columns,
@@ -618,6 +620,7 @@ export default config({
       previewUrl: '/art/invitations',
       format: { data: 'yaml' },
       schema: {
+        productDark: fields.checkbox({ label: "Dark mode on each invitation's own page", description: 'Light text on a dark background. Untick for the light theme.', defaultValue: false }),
         order: ketubahOrderField({
           label: 'Order on the Weddings page',
           description: 'Use the arrows to move an invitation up or down. Hidden invitations are not listed.',
@@ -632,6 +635,7 @@ export default config({
       previewUrl: '/art/ketubahs',
       format: { contentField: 'disclaimer' },
       schema: {
+        productDark: fields.checkbox({ label: "Dark mode on each ketubah's page and checkout", description: 'Light text on a dark background. Untick for the light theme.', defaultValue: false }),
         standardSizes: fields.array(
           fields.object({
             label: fields.text({ label: 'Size', description: 'e.g. 20 x 20 in' }),
@@ -745,6 +749,7 @@ export default config({
       previewUrl: '/art/about',
       format: { contentField: 'body' },
       schema: {
+        dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'About the Art' }),
         subheading: fields.text({ label: 'Line under the headline', multiline: true }),
         image: cropImage({
@@ -762,6 +767,7 @@ export default config({
       previewUrl: '/art/process',
       format: { data: 'yaml' },
       schema: {
+        dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'Process' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         steps: fields.array(
@@ -780,6 +786,7 @@ export default config({
       previewUrl: '/art/ketubah-text-selection',
       format: { data: 'yaml' },
       schema: {
+        dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: false }),
         heading: fields.text({ label: 'Headline', defaultValue: 'Your Ketubah Text' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         learnTitle: fields.text({ label: 'Learn more button: title', description: 'The third button on the first screen. It opens the art FAQ. Leave empty to remove it.', defaultValue: 'Learn more' }),
@@ -823,6 +830,7 @@ export default config({
       previewUrl: '/art/faq',
       format: { data: 'yaml' },
       schema: {
+        dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         items: faqItems(),

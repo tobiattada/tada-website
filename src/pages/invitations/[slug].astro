@@ -1,4 +1,5 @@
 ---
+import { reader } from '../../lib/content'
 import Base from '../../layouts/Base.astro'
 import ButtonRow from '../../components/ButtonRow.astro'
 import QuoteForm from '../../components/QuoteForm.astro'
@@ -14,9 +15,10 @@ export async function getStaticPaths() {
 const { k, all } = Astro.props
 const bg = hexFor(k.tileColor)
 const photos = k.photos.filter((p): p is string => Boolean(p))
+const invitationSettings = await reader.singletons.invitationsPage.read()
 ---
 
-<Base title={k.title} description={paragraphs(k.description)[0]}>
+<Base dark={invitationSettings?.productDark ?? false} title={k.title} description={paragraphs(k.description)[0]}>
   <div class="prod">
     <a class="back mono" href="/art/invitations">← All invitations</a>
     <Gallery photos={photos} title={k.title} bg={bg} />
