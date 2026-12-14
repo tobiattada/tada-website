@@ -97,8 +97,8 @@ const data = {
         if (saved && saved.a) { S.a = saved.a; S.i = saved.i || 0 }
       } catch (e) {}
       function preset() {
-        if (C && C.choice !== 'select') S.a.start = C.choice
-        else if (C && S.a.start !== 'browse' && S.a.start !== 'help') delete S.a.start
+        // Buying with "pick from a selection" goes straight to the list of texts.
+        if (C) S.a.start = C.choice === 'select' ? 'browse' : C.choice
         if (F) ['n1', 'n2', 'date', 'email'].forEach(function (k) { if (!S.a[k]) S.a[k] = F[k] })
       }
       preset()
@@ -131,6 +131,7 @@ const data = {
       function steps() {
         if (S.a.start === 'later') return ['info', 'review']
         if (C && S.a.start === 'own') return ['owntext', 'signers', 'info', 'review']
+        if (C && S.a.start === 'browse') return ['text', 'signers', 'info', 'review']
         if (S.a.start === 'browse') return ['start', 'text', 'signers', 'info', 'review']
         if (S.a.start === 'own') return ['start', 'owntext', 'signers', 'info', 'review']
         return ['start', 'type'].concat(ORDER ? [] : ['lang'], groupTags().length ? ['tell'] : [], ['text', 'signers', 'info', 'review'])
@@ -271,7 +272,7 @@ const data = {
       function view() {
         var a = S.a, c = cur(), h = ''
         if (S.sent) return '<div class="qdone"><h2>Thank you</h2><p>' + esc(D.thankYou) + '</p><p><button type="button" class="qlink" id="reset">Start over</button></p></div>'
-        if (c === 'start') h += '<h2>' + (C ? 'Choose your text' : 'How would you like to start?') + '</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.']].concat(C ? [] : [['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']]), 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
+        if (c === 'start') h += '<h2>How would you like to start?</h2>' + optBtns([['browse', 'Explore all text options', 'Read through all options in full, from traditional Aramaic to spiritual humanist. Share and discuss with your rabbi or officiant, and pick the option that best reflects your ceremony. Every text works with every design.'], ['own', 'Submit your own text', 'Paste or upload the exact wording you want used, whether provided directly by your rabbi or officiant, or adapted on your own. Translation options available.']], 'start') + '<div class="qhelpwrap"><p class="qhelpnote">Unsure where to start? Answer a few more questions and get a recommended text.</p><button type="button" class="qhelp" data-k="start" data-v="help">Help me choose a text <span aria-hidden="true">&rarr;</span></button></div>'
         else if (AUTO[c]) {
           var d = opts(c)
           h += '<h2>' + esc(d.q) + '</h2>' + (d.sub ? '<p class="qsub">' + esc(d.sub) + '</p>' : '') + optBtns(d.o, c)
@@ -323,7 +324,7 @@ const data = {
           h += '<h2>' + (C ? 'Review your order' : 'Review your text selection') + '</h2>' + order + list + '<div class="form wide" style="margin-top:22px">' + fields + '</div>' + (C ? '<p class="qfine">You will enter your shipping address and card on Stripe\'s secure payment page. Your card details never touch this site.</p>' : '')
         }
         var last = c === 'review'
-        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button><button type="button" class="qlink" id="reset">Start over</button>' : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (AUTO[c] && S.a[c] == null ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Continue to secure payment') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
+        h += '<div class="qnav"><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="back">&larr; Back</button>' + (C && C.choice === 'select' ? '' : '<button type="button" class="qlink" id="reset">Start over</button>') : '') + '</span><span>' + (S.i > 0 ? '<button type="button" class="qlink" id="save">Save and finish later</button> ' : '') + (AUTO[c] && S.a[c] == null ? '' : '<button type="button" class="btn solid" id="next"' + (canNext() ? '' : ' style="opacity:.55"') + (S.busy ? ' disabled' : '') + '>' + (last ? (C ? (S.busy ? 'One moment…' : 'Continue to secure payment') : S.busy ? 'Sending…' : 'Send to Tobi') : 'Continue') + '</button>') + '</span></div>'
         if (S.msg) h += '<p class="qmsg" role="status">' + esc(S.msg) + '</p>'
         return h
       }
