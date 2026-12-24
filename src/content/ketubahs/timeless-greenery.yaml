@@ -1,21 +1,18 @@
 title: Timeless Greenery
 available: true
-price: 300
+price: .nan
 sizes:
   - label: 16 x 16 in
-    price: 300
+    price: 370
   - label: 18 x 18 in
-    price: 320
+    price: 405
   - label: 20 x 20 in
-    price: 350
+    price: 450
   - label: 22 x 22 in
-    price: 415
-languageOptions:
-  - label: Hebrew/Aramaic Only
-  - label: Hebrew and English
-    price: 35
+    price: 495
+languageOptions: []
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/timeless-greenery/cover.jpg
 photos:
   - /images/ketubahs/timeless-greenery/photos/0.jpg
@@ -30,3 +27,4 @@ description: >-
   details and a fresh palette create a timeless, yet contemporary design,
   perfect for marking new beginnings.
 leadTime: Ships in 3–4 weeks
+buttons: []
