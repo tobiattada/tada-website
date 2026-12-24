@@ -1,19 +1,18 @@
 title: Blue and Purple Wreath
 available: true
-price: 295
+price: .nan
 sizes:
+  - label: 16 x 16 in
+    price: 260
   - label: 18 x 18 in
-    price: 295
+    price: 285
   - label: 20 x 20 in
-    price: 315
+    price: 310
   - label: 22 x 22 in
     price: 345
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+languageOptions: []
 personalization: []
-tileColor: '#303445'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/blue-and-purple-wreath/cover.jpg
 photos:
   - /images/ketubahs/blue-and-purple-wreath/photos/0.jpg
@@ -30,3 +29,4 @@ description: >-
 
   This design can be done in any custom color palette at no extra cost.
 leadTime: Ships in 3–4 weeks
+buttons: []
