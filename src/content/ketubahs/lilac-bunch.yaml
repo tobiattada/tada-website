@@ -1,17 +1,16 @@
 title: Lilac Bunch
 available: true
-price: 375
+price: .nan
 sizes:
   - label: 16 x 16 in
-    price: 375
+    price: 260
   - label: 18 x 18 in
-    price: 395
+    price: 285
   - label: 20 x 20 in
-    price: 425
+    price: 310
   - label: 22 x 22 in
-    price: 515
-languageOptions:
-  - label: Hebrew and English
+    price: 345
+languageOptions: []
 personalization: []
 tileColor: '#303445'
 cover: /images/ketubahs/lilac-bunch/cover.jpg
@@ -30,3 +29,4 @@ description: >-
   This design typically works best with shorter text selections. The color
   palette can be altered at no additional cost.
 leadTime: Ships in 3–4 weeks
+buttons: []
