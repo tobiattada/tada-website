@@ -1,21 +1,18 @@
 title: Flower Power
 available: true
-price: 325
+price: .nan
 sizes:
   - label: 16 x 16 in
-    price: 325
+    price: 370
   - label: 18 x 18 in
-    price: 375
+    price: 405
   - label: 20 x 20 in
-    price: 435
+    price: 450
   - label: 22 x 22 in
-    price: 520
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+    price: 495
+languageOptions: []
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/flower-power/cover.jpg
 photos:
   - /images/ketubahs/flower-power/photos/0.jpg
