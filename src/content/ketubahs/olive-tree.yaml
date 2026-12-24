@@ -2,11 +2,11 @@ title: Olive Tree
 available: true
 price: .nan
 sizes:
-  - label: 16 x 20
+  - label: 16 x 20 in
     price: 285
-  - label: 18 x 24
+  - label: 18 x 24 in
     price: 325
-  - label: 20 x 24
+  - label: 20 x 24 in
     price: 345
 languageOptions: []
 personalization: []
