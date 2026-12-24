@@ -1,19 +1,18 @@
 title: Green Floral Wreath
 available: true
-price: 250
+price: .nan
 sizes:
+  - label: 16 x 16 in
+    price: 260
   - label: 18 x 18 in
-    price: 275
+    price: 285
   - label: 20 x 20 in
-    price: 300
+    price: 310
   - label: 22 x 22 in
-    price: 325
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+    price: 345
+languageOptions: []
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/green-floral-wreath/cover.jpg
 photos:
   - /images/ketubahs/green-floral-wreath/photos/0.jpg
@@ -28,3 +27,4 @@ description: >+
   in any custom color palette at no extra cost.
 
 leadTime: Ships in 3–4 weeks
+buttons: []
