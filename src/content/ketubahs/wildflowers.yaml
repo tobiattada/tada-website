@@ -1,21 +1,18 @@
 title: Wildflowers
 available: true
-price: 325
+price: .nan
 sizes:
   - label: 16 x 16 in
-    price: 325
+    price: 370
   - label: 18 x 18 in
-    price: 345
+    price: 405
   - label: 20 x 20 in
-    price: 355
+    price: 450
   - label: 22 x 22 in
-    price: 415
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+    price: 495
+languageOptions: []
 personalization: []
-tileColor: '#2f3e63'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/wildflowers/cover.jpg
 photos:
   - /images/ketubahs/wildflowers/photos/0.jpg
@@ -29,3 +26,4 @@ description: >-
   arrangement of wildflowers in soft greens and natural floral hues, capturing
   the a dreamy and effortlessly elegant feeling for a joyous occasion. 
 leadTime: Ships in 3–4 weeks
+buttons: []
