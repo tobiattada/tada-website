@@ -1,21 +1,18 @@
 title: Golden Green Ketubah
 available: true
-price: 235
+price: .nan
 sizes:
   - label: 16 x 16 in
-    price: 235
+    price: 370
   - label: 18 x 18 in
-    price: 285
+    price: 405
   - label: 20 x 20 in
-    price: 325
+    price: 450
   - label: 22 x 22 in
-    price: 415
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+    price: 495
+languageOptions: []
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/golden-green-ketubah/cover.jpg
 photos:
   - /images/ketubahs/golden-green-ketubah/photos/0.jpg
@@ -29,3 +26,4 @@ description: >-
   blends the classic florals and modern geometry with a pop of color and
   brightness of starting a life together. 
 leadTime: Ships in 3–4 weeks
+buttons: []
