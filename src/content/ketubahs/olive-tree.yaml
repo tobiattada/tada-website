@@ -1,15 +1,16 @@
 title: Olive Tree
 available: true
-price: 290
+price: .nan
 sizes:
-  - label: 16x20
-    price: 290
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+  - label: 16 x 20
+    price: 285
+  - label: 18 x 24
+    price: 325
+  - label: 20 x 24
+    price: 345
+languageOptions: []
 personalization: []
-tileColor: '#8a9a7b'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/olive-tree/cover.jpg
 photos:
   - /images/ketubahs/olive-tree/photos/0.jpg
