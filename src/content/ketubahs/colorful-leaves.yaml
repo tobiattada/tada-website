@@ -1,19 +1,18 @@
 title: Colorful Leaves
 available: true
-price: 320
+price: .nan
 sizes:
+  - label: 16 x 16 in
+    price: 260
   - label: 18 x 18 in
-    price: 320
+    price: 285
   - label: 20 x 20 in
-    price: 455
+    price: 310
   - label: 22 x 22 in
-    price: 410
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+    price: 345
+languageOptions: []
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/colorful-leaves/cover.jpg
 photos:
   - /images/ketubahs/colorful-leaves/photos/0.jpg
@@ -26,3 +25,4 @@ description: >-
   geometric leaves. The playful colors are inspired by the joy and excitement of
   beginning a new life together. 
 leadTime: Ships in 3–4 weeks
+buttons: []
