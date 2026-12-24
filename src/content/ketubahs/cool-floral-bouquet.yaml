@@ -1,19 +1,18 @@
 title: 'Cool Floral Bouquet '
 available: true
-price: 345
+price: .nan
 sizes:
   - label: 16 x 16 in
-    price: 345
+    price: 410
   - label: 18 x 18 in
-    price: 395
+    price: 450
   - label: 20 x 20 in
-    price: 425
+    price: 495
   - label: 22 x 22 in
-    price: 515
-languageOptions:
-  - label: Hebrew & English
+    price: 545
+languageOptions: []
 personalization: []
-tileColor: '#303445'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/cool-floral-bouquet/cover.jpg
 photos:
   - /images/ketubahs/cool-floral-bouquet/photos/0.jpg
@@ -30,3 +29,4 @@ description: >-
   This design typically works best with shorter text selections. The color
   palette can be altered at no additional cost. 
 leadTime: Ships in 3–4 weeks
+buttons: []
