@@ -1,21 +1,18 @@
 title: Jerusalem Mountains
 available: true
-price: 350
+price: .nan
 sizes:
   - label: 16 x 16 in
-    price: 350
+    price: 410
   - label: 18 x 18 in
-    price: 385
+    price: 450
   - label: 20 x 20 in
-    price: 445
+    price: 495
   - label: 22 x 22 in
-    price: 515
-languageOptions:
-  - label: Hebrew/Aramaic only
-  - label: Hebrew and English
-    price: 35
+    price: 545
+languageOptions: []
 personalization: []
-tileColor: '#f0c9c4'
+tileColor: '#f6f1ea'
 cover: /images/ketubahs/jerusalem-mountains/cover.jpg
 photos:
   - /images/ketubahs/jerusalem-mountains/photos/0.jpg
@@ -34,3 +31,4 @@ description: >-
   (See "Tale of Two Cities" ketubah for another example of how this layout can
   be customized.)
 leadTime: Ships in 3–4 weeks
+buttons: []
