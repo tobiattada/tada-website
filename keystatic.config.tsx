@@ -49,12 +49,7 @@ const layoutFields = (what: string, cols: '1' | '2' | '3' | '4') => ({
 })
 
 // The show / hide switch at the top of every page's settings.
-const showPage = (goesTo: string, label = 'Show this page', extra = '') =>
-  fields.checkbox({
-    label,
-    description: `Untick to take the page out of the menus and send anyone who visits it to ${goesTo}.${extra ? ` ${extra}` : ''}`,
-    defaultValue: true,
-  })
+const showPage = (label = 'Show this page') => fields.checkbox({ label, defaultValue: true })
 
 const buttonList = (label: string, description: string) =>
   fields.array(
@@ -429,7 +424,7 @@ export default config({
       previewUrl: '/all-projects',
       format: { data: 'yaml' },
       schema: {
-        show: showPage('Services (or the home page, if that is hidden too)', 'Show the Design Work page', 'Each project keeps its own address and its own switch.'),
+        show: showPage('Show the Design Work page'),
         featured: fields.array(fields.relationship({ label: 'Project', collection: 'projects' }), {
           label: 'First projects (drag to reorder)',
           description: 'These come first on the Design Work page. The first two also appear as the preview pictures when the Design box on the Home page is hovered (unless you pick pictures there).',
@@ -586,8 +581,8 @@ export default config({
       previewUrl: '/art/ketubahs',
       format: { data: 'yaml' },
       schema: {
-        ketubahsShow: showPage('Invitations (or the home page, if that is hidden too)', 'Ketubahs page: show this page', 'Each ketubah keeps its own page, so links in order emails still work. To take one off sale, untick "Available to buy" on that ketubah.'),
-        invitationsShow: showPage('the ketubahs', 'Invitations page: show this page', 'Each invitation keeps its own page and its own switch.'),
+        ketubahsShow: showPage('Ketubahs page: show this page'),
+        invitationsShow: showPage('Invitations page: show this page'),
         ketubahsDark: fields.checkbox({ label: 'Ketubahs page: dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         invitationsDark: fields.checkbox({ label: 'Invitations page: dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Ketubahs page: heading', defaultValue: 'Weddings' }),
@@ -731,7 +726,7 @@ export default config({
       previewUrl: '/design/services',
       format: { data: 'yaml' },
       schema: {
-        show: showPage('the Design Work page'),
+        show: showPage(),
         heading: fields.text({ label: 'Headline', description: 'The title at the top of the Services page.', defaultValue: 'Services' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         items: fields.array(
@@ -760,7 +755,7 @@ export default config({
       previewUrl: '/design/faq',
       format: { data: 'yaml' },
       schema: {
-        show: showPage('the Design Work page'),
+        show: showPage(),
         heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
         items: faqItems(),
@@ -773,7 +768,7 @@ export default config({
       previewUrl: '/art/about',
       format: { contentField: 'body' },
       schema: {
-        show: showPage('the ketubahs'),
+        show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'About the Art' }),
         subheading: fields.text({ label: 'Line under the headline', multiline: true }),
@@ -792,7 +787,7 @@ export default config({
       previewUrl: '/art/process',
       format: { data: 'yaml' },
       schema: {
-        show: showPage('the ketubahs'),
+        show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'Process' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
@@ -812,7 +807,7 @@ export default config({
       previewUrl: '/art/ketubah-text-selection',
       format: { data: 'yaml' },
       schema: {
-        show: showPage('the ketubahs', 'Show this page', 'Choosing a text at checkout keeps working either way.'),
+        show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: false }),
         heading: fields.text({ label: 'Headline', defaultValue: 'Your Ketubah Text' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
@@ -857,7 +852,7 @@ export default config({
       previewUrl: '/art/faq',
       format: { data: 'yaml' },
       schema: {
-        show: showPage('the ketubahs'),
+        show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),
         intro: fields.text({ label: 'Line under the headline', multiline: true }),
@@ -871,7 +866,7 @@ export default config({
       previewUrl: '/about',
       format: { contentField: 'body' },
       schema: {
-        show: showPage('the home page'),
+        show: showPage(),
         title: fields.text({ label: 'Headline', description: 'The big title at the top of the page.', defaultValue: 'About' }),
         heading: fields.text({ label: 'Line under the headline', multiline: true }),
         body: fields.markdoc({
