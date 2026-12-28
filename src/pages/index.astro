@@ -1,14 +1,16 @@
 ---
 import Base from '../layouts/Base.astro'
-import { getFeaturedProjects, getInvitations, getKetubahs, reader } from '../lib/content'
+import { getFeaturedProjects, getInvitations, getKetubahs, getPageInfo, reader } from '../lib/content'
 import { hexFor } from '../lib/colors'
 import { SHAPES } from '../lib/gridLayout'
+import { isHidden, liveLink } from '../lib/sections'
 
-const [p, { featured }, ketubahs, invitations] = await Promise.all([
+const [p, { featured }, ketubahs, invitations, { hidden }] = await Promise.all([
   reader.singletons.splitPage.read(),
   getFeaturedProjects(),
   getKetubahs(),
   getInvitations(),
+  getPageInfo(),
 ])
 type Preview = { image: string | null; color: string; title: string }
 const first = (list: { cover?: string | null; photos?: readonly (string | null)[]; tileColor: string; title: string }[], n: number): Preview[] =>
@@ -28,7 +30,7 @@ const alternate = <T,>(a: T[], b: T[]): T[] => {
 }
 const auto = {
   design: first(featured, 4),
-  art: alternate(first(ketubahs, 4), first(invitations, 4)).slice(0, 4),
+  art: alternate(isHidden('/art/ketubahs', hidden) ? [] : first(ketubahs, 4), isHidden('/art/invitations', hidden) ? [] : first(invitations, 4)).slice(0, 4),
 }
 const choose = (picked: (string | null | undefined)[], fallback: Preview[], count: number): Preview[] =>
   picked
@@ -51,17 +53,18 @@ const previewStyle = (n: number) => {
   const grow = Math.min(3, Math.max(1.55, need / Math.max(1, 1032 - need)))
   return `--pw:${previewWidth}px;--pr:${previewRatio};--pc:${cols};--grow:${grow.toFixed(2)}`
 }
+// A box whose page is hidden leads to the next page of its section; with none left, the box goes away.
 const left = {
   heading: p?.designHeading ?? '',
   text: p?.designText ?? '',
   button: p?.designButton ?? '',
-  link: p?.designLink || '/all-projects',
+  link: liveLink(p?.designLink || '/all-projects', hidden),
 }
 const right = {
   heading: p?.artHeading ?? '',
   text: p?.artText ?? '',
   button: p?.artButton ?? '',
-  link: p?.artLink || '/art/ketubahs',
+  link: liveLink(p?.artLink || '/art/ketubahs', hidden),
 }
 const ink = '#303445'
 // Light text on dark boxes, dark text on light ones.
@@ -81,7 +84,7 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
     <p>{p?.subheading ?? ''}</p>
   </section>
   <main class="boxes">
-    <a class="box left" href={left.link} style={`${leftStyle};${previewStyle(designPreviews.length)}`}>
+    {left.link && <a class="box left" href={left.link} style={`${leftStyle};${previewStyle(designPreviews.length)}`}>
       <div class="copy">
         {left.heading && <h2>{left.heading}</h2>}
         {left.text && <p>{left.text}</p>}
@@ -90,8 +93,8 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
       {designPreviews.length > 0 && <div class="previews" aria-hidden="true">
         {designPreviews.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}
       </div>}
-    </a>
-    <a class="box right" href={right.link} style={`${rightStyle};${previewStyle(artFill.length)}`}>
+    </a>}
+    {right.link && <a class="box right" href={right.link} style={`${rightStyle};${previewStyle(artFill.length)}`}>
       <div class="copy">
         {right.heading && <h2>{right.heading}</h2>}
         {right.text && <p>{right.text}</p>}
@@ -100,7 +103,7 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
       {artFill.length > 0 && <div class="previews" aria-hidden="true">
         {artFill.map((v) => <span style={`background:${v.color}`}><img src={v.image!} alt="" loading="lazy" /></span>)}
       </div>}
-    </a>
+    </a>}
   </main>
 </Base>
 

@@ -1,6 +1,7 @@
 import { createReader } from '@keystatic/core/reader'
 import Markdoc from '@markdoc/markdoc'
 import keystaticConfig from '../../keystatic.config'
+import { standIn } from './sections'
 
 // astro.config.mjs records the project folder; while building for Cloudflare the working folder is not it.
 export const reader = createReader(process.env.TADA_ROOT || process.cwd(), keystaticConfig)
@@ -226,18 +227,64 @@ export async function richHtml(body: (() => Promise<{ node: unknown }>) | { node
 
 export { usd } from './format'
 
-/** Which secondary pages have content yet; pages without any are left out of the menu. */
-export async function getPageStatus(): Promise<Record<string, boolean>> {
-  const [dFaq, wAbout, wProcess, wFaq] = await Promise.all([
-    reader.singletons.designFaq.read(),
-    reader.singletons.weddingsAbout.read(),
-    reader.singletons.weddingsProcess.read(),
-    reader.singletons.weddingsFaq.read(),
+export interface PageInfo {
+  /** Pages switched off in the admin with "Show this page". */
+  hidden: string[]
+  /** Pages with nothing on them yet: reachable, but left out of the menus. */
+  empty: string[]
+}
+
+/** Which pages are switched off or still empty. */
+export async function getPageInfo(): Promise<PageInfo> {
+  const s = reader.singletons
+  const [work, services, dFaq, art, wAbout, wProcess, wFaq, texts, about] = await Promise.all([
+    s.homepage.read(),
+    s.services.read(),
+    s.designFaq.read(),
+    s.weddingsPage.read(),
+    s.weddingsAbout.read(),
+    s.weddingsProcess.read(),
+    s.weddingsFaq.read(),
+    s.ketubahQuestionnaire.read(),
+    s.about.read(),
   ])
-  return {
+  // On Cloudflare the server-side pages (checkout) have no content files, so they use the copy built with the site.
+  if (!import.meta.env.DEV && !work && !art) {
+    const { loadSnapshot } = await import('./snapshot')
+    return (await loadSnapshot()).pages
+  }
+  const shown: Record<string, boolean | undefined> = {
+    '/all-projects': work?.show,
+    '/design/services': services?.show,
+    '/design/faq': dFaq?.show,
+    '/art/ketubahs': art?.ketubahsShow,
+    '/art/invitations': art?.invitationsShow,
+    '/art/about': wAbout?.show,
+    '/art/process': wProcess?.show,
+    '/art/faq': wFaq?.show,
+    '/art/ketubah-text-selection': texts?.show,
+    '/about': about?.show,
+  }
+  const filled: Record<string, boolean> = {
     '/design/faq': (dFaq?.items?.length ?? 0) > 0,
     '/art/about': Boolean(await richHtml(wAbout?.body)),
-    '/art/process': (wProcess?.show ?? true) && (wProcess?.steps?.length ?? 0) > 0,
+    '/art/process': (wProcess?.steps?.length ?? 0) > 0,
     '/art/faq': (wFaq?.items?.length ?? 0) > 0,
   }
+  return {
+    hidden: Object.keys(shown).filter((p) => shown[p] === false),
+    empty: Object.keys(filled).filter((p) => !filled[p]),
+  }
+}
+
+/** False for pages that should not be in the menus (switched off, or nothing on them yet). */
+export async function getPageStatus(): Promise<Record<string, boolean>> {
+  const { hidden, empty } = await getPageInfo()
+  return Object.fromEntries([...hidden, ...empty].map((p) => [p, false]))
+}
+
+/** Where to send visitors of a page that is switched off, or null when the page is on. */
+export async function hiddenPageRedirect(path: string): Promise<string | null> {
+  const { hidden } = await getPageInfo()
+  return hidden.includes(path) ? standIn(path, hidden) : null
 }

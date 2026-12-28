@@ -37,3 +37,45 @@ export const MENUS: Record<Section, NavLink[]> = {
     { href: '/about', label: 'About' },
   ],
 }
+
+/** Older addresses that lead to a page (see the redirects in astro.config.mjs). */
+const ALIASES: Record<string, string> = {
+  '/art': '/art/ketubahs',
+  '/ketubahs': '/art/ketubahs',
+  '/weddings': '/art/ketubahs',
+  '/invitations': '/art/invitations',
+  '/services': '/design/services',
+  '/art/ketubah-questionnaire': '/art/ketubah-text-selection',
+}
+
+/** The page a link leads to, without any #part, ?query or closing slash. */
+const pageOf = (link: string): string => {
+  const path = link.trim().replace(/^https?:\/\/(www\.)?tadagraphicdesign\.com/i, '').replace(/[?#].*$/, '').replace(/\/+$/, '') || '/'
+  return ALIASES[path] ?? path
+}
+
+export const isHidden = (link: string, hidden: readonly string[]): boolean => hidden.includes(pageOf(link))
+
+/** The page to use in place of a hidden one: the main pages of its section that are on, else the home page. */
+export function standIn(path: string, hidden: readonly string[]): string {
+  const section = sectionFor(path)
+  const mains = section === 'weddings' ? ['/art/ketubahs', '/art/invitations'] : section === 'design' ? ['/all-projects', '/design/services'] : []
+  return mains.find((p) => !hidden.includes(p)) ?? '/'
+}
+
+/** The link itself, or its stand-in when that page is hidden; null when only the home page is left. */
+export function liveLink(link: string, hidden: readonly string[]): string | null {
+  if (!isHidden(link, hidden)) return link
+  const other = standIn(pageOf(link), hidden)
+  return other === '/' ? null : other
+}
+
+/** The menu for a section, without the pages that are hidden or empty. */
+export function menuFor(section: Section, { hidden, empty }: { hidden: readonly string[]; empty: readonly string[] }): NavLink[] {
+  return MENUS[section].flatMap((l) => {
+    if (empty.includes(l.href)) return []
+    // In the general menu "Design" and "Art" stand for a whole section, so they move on to its next page.
+    const href = section === 'general' ? liveLink(l.href, hidden) : isHidden(l.href, hidden) ? null : l.href
+    return href ? [{ ...l, href }] : []
+  })
+}

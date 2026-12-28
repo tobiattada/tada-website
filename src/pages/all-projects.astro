@@ -1,8 +1,12 @@
 ---
 import Base from '../layouts/Base.astro'
 import ProjectGrid from '../components/ProjectGrid.astro'
-import { getProjects, reader } from '../lib/content'
+import { getProjects, hiddenPageRedirect, reader } from '../lib/content'
 import { gridLayout } from '../lib/gridLayout'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/all-projects')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const [projects, home] = await Promise.all([getProjects(), reader.singletons.homepage.read()])
 const layout = gridLayout(home?.workColumns, home?.workShape, 3)

@@ -1,13 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
-import { getPageStatus, paragraphs, reader } from '../../lib/content'
+import { getPageInfo, getPageStatus, hiddenPageRedirect, paragraphs, reader } from '../../lib/content'
+import { liveLink } from '../../lib/sections'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/art/process')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const [page, wp] = await Promise.all([reader.singletons.weddingsProcess.read(), reader.singletons.weddingsPage.read()])
-// Switched off in the admin: anyone following an old link lands on the ketubahs.
-if (page && !page.show) return Astro.redirect('/art/ketubahs')
 const steps = page?.steps ?? []
 const hasFaq = (await getPageStatus())['/art/faq'] !== false
+const shop = liveLink('/art/ketubahs', (await getPageInfo()).hidden)
 ---
 
 <Base dark={page?.dark ?? true} background={wp?.background || undefined} title="Process" noindex={steps.length === 0}>
@@ -32,7 +36,7 @@ const hasFaq = (await getPageStatus())['/art/faq'] !== false
           ))}
         </section>
         <div class="cta">
-          <a class="btn" href="/art/ketubahs">Browse ketubahs and invitations</a>
+          {shop && <a class="btn" href={shop}>Browse ketubahs and invitations</a>}
           {hasFaq && <a class="btn" href="/art/faq">FAQ</a>}
         </div>
       </>

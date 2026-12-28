@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { getProjects, headlineHtml, paragraphs } from '../../lib/content'
+import { getPageStatus, getProjects, headlineHtml, paragraphs } from '../../lib/content'
 import ImageSlot from '../../components/ImageSlot.astro'
 import { hexFor } from '../../lib/colors'
 
@@ -13,12 +13,13 @@ export async function getStaticPaths() {
 }
 
 const { project, next } = Astro.props
+const hasList = (await getPageStatus())['/all-projects'] !== false
 
 ---
 
 <Base title={project.title} description={paragraphs(project.description)[0]}>
   <section class="proj-head" style={`--proj-accent:${hexFor(project.accent)}`}>
-    <a class="back mono" href="/all-projects">← Design Work</a>
+    {hasList && <a class="back mono" href="/all-projects">← Design Work</a>}
     <div>
       <h1 set:html={headlineHtml(project.headline || project.title)} />
       {paragraphs(project.description).map((p) => <p>{p}</p>)}

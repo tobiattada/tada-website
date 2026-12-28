@@ -2,9 +2,13 @@
 import Base from '../../layouts/Base.astro'
 import ButtonRow from '../../components/ButtonRow.astro'
 import QuoteForm from '../../components/QuoteForm.astro'
-import { getKetubahs, reader, usd } from '../../lib/content'
+import { getKetubahs, hiddenPageRedirect, reader, usd } from '../../lib/content'
 import { hexFor } from '../../lib/colors'
 import { gridLayout } from '../../lib/gridLayout'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/art/ketubahs')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const [list, page] = await Promise.all([getKetubahs(), reader.singletons.weddingsPage.read()])
 const layout = gridLayout(page?.columns, page?.shape, 2)

@@ -1,5 +1,5 @@
-import { getInvitations, getKetubahs, getPersonalization, reader } from './content'
-import type { Ketubah, PersonalizationOption } from './content'
+import { getInvitations, getKetubahs, getPageInfo, getPersonalization, reader } from './content'
+import type { Ketubah, PageInfo, PersonalizationOption } from './content'
 import { DEFAULT_PALETTE, normalizeColor } from './colors'
 
 export interface Snapshot {
@@ -10,15 +10,18 @@ export interface Snapshot {
   palette: { name: string; hex: string }[]
   standardSizes: { label: string; price: number | null }[]
   standardLanguages: { label: string; price: number | null }[]
+  /** Pages that are hidden or empty, so the checkout menu matches the rest of the site. */
+  pages: PageInfo
 }
 
 /** Everything the server-side routes need from the content, gathered in one go. */
 export async function buildSnapshot(): Promise<Snapshot> {
-  const [list, page, palette, invites] = await Promise.all([
+  const [list, page, palette, invites, pages] = await Promise.all([
     getKetubahs(),
     reader.singletons.ketubahPage.read(),
     reader.singletons.palette.read(),
     getInvitations(),
+    getPageInfo(),
   ])
   const ketubahs = await Promise.all(
     list.map(async (k) => ({ ...k, options: [...(await getPersonalization(k)).options] })),
@@ -34,5 +37,6 @@ export async function buildSnapshot(): Promise<Snapshot> {
     palette: colors.length ? colors : DEFAULT_PALETTE,
     standardSizes: (page?.standardSizes ?? []).map((o) => ({ label: o.label, price: o.price ?? null })),
     standardLanguages: (page?.standardLanguages ?? []).map((o) => ({ label: o.label, price: o.price ?? null })),
+    pages,
   }
 }

@@ -1,10 +1,16 @@
 ---
 import Base from '../layouts/Base.astro'
-import { reader, richHtml } from '../lib/content'
+import { getPageInfo, hiddenPageRedirect, reader, richHtml } from '../lib/content'
+import { isHidden } from '../lib/sections'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/about')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const page = await reader.singletons.about.read()
 const t = page?.testimonial
-const buttons = (page?.buttons ?? []).filter((b) => b.label && b.link)
+const { hidden } = await getPageInfo()
+const buttons = (page?.buttons ?? []).filter((b) => b.label && b.link && !isHidden(b.link, hidden))
 const bodyHtml = await richHtml(page?.body)
 ---
 

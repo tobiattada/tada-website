@@ -1,9 +1,13 @@
 ---
-// A centred row of buttons set in the admin. Renders nothing when the list is empty.
+import { getPageInfo } from '../lib/content'
+import { isHidden } from '../lib/sections'
+
+// A centred row of buttons set in the admin. Renders nothing when the list is empty; buttons to hidden pages are left out.
 interface Props {
   buttons?: readonly { label: string; link: string }[] | null
 }
-const list = (Astro.props.buttons ?? []).filter((b) => b.label && b.link)
+const { hidden } = await getPageInfo()
+const list = (Astro.props.buttons ?? []).filter((b) => b.label && b.link && !isHidden(b.link, hidden))
 ---
 
 {

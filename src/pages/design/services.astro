@@ -1,6 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { paragraphs, reader } from '../../lib/content'
+import { hiddenPageRedirect, paragraphs, reader } from '../../lib/content'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/design/services')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const services = await reader.singletons.services.read()
 const items = services?.items ?? []

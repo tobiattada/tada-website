@@ -2,7 +2,11 @@
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
 import Faq from '../../components/Faq.astro'
-import { reader } from '../../lib/content'
+import { hiddenPageRedirect, reader } from '../../lib/content'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/art/faq')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const [page, wp] = await Promise.all([reader.singletons.weddingsFaq.read(), reader.singletons.weddingsPage.read()])
 const items = page?.items ?? []

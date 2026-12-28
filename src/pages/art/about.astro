@@ -1,11 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
-import { reader, richHtml } from '../../lib/content'
+import { getPageInfo, hiddenPageRedirect, reader, richHtml } from '../../lib/content'
+import { liveLink } from '../../lib/sections'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/art/about')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const [page, wp] = await Promise.all([reader.singletons.weddingsAbout.read(), reader.singletons.weddingsPage.read()])
 const bodyHtml = await richHtml(page?.body)
 const hasBody = Boolean(bodyHtml)
+const shop = liveLink('/art/ketubahs', (await getPageInfo()).hidden)
 ---
 
 <Base dark={page?.dark ?? true} background={wp?.background || undefined} title="About the Art" noindex={!hasBody}>
@@ -22,7 +28,7 @@ const hasBody = Boolean(bodyHtml)
         <div class="prose">
           <Fragment set:html={bodyHtml} />
         </div>
-        <div class="cta"><a class="btn" href="/art/ketubahs">See the ketubahs and invitations</a></div>
+        {shop && <div class="cta"><a class="btn" href={shop}>See the ketubahs and invitations</a></div>}
       </>
     )
   }

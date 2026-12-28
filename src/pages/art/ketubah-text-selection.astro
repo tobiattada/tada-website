@@ -1,7 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro'
 import TextFlow from '../../components/TextFlow.astro'
-import { reader } from '../../lib/content'
+import { hiddenPageRedirect, reader } from '../../lib/content'
+
+// Switched off in the admin (Show this page): visitors go to another page.
+const elsewhere = await hiddenPageRedirect('/art/ketubah-text-selection')
+if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const q = await reader.singletons.ketubahQuestionnaire.read()
 const heading = q?.heading ?? ''
