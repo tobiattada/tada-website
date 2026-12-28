@@ -1,18 +1,23 @@
+ketubahsShow: true
+invitationsShow: true
 ketubahsDark: true
 invitationsDark: true
 heading: Ketubahs
-intro: >-
-  Made to last a lifetime, every Ketubah is entirely handcrafted from start to
-  finish.
+subheading: >
+  {% textStyle font="default" size="default" spacing="default" letters="default"
+  color="none" %}Made to last a lifetime, every Ketubah is entirely handcrafted
+  from start to finish.{% /textStyle %}
 
 
   Browse selections or find inspiration for a custom piece we can create
   together.
+intro: ''
 invitationsHeading: Wedding Invitations
-invitationsSubheading: Custom invitation suites for your wedding day
-invitationsIntro: >-
+invitationsSubheading: |
+  Custom invitation suites for your wedding day
+invitationsIntro: >
   Pick from these selections, or use them as inspiration for custom invitations
-  that capture your wedding day. 
+  that capture your wedding day.
 background: '#242634'
 columns: '2'
 shape: 1/1
@@ -21,7 +26,6 @@ ketubahButtons:
     link: /art/ketubah-text-selection
 invitationsButtons: []
 quoteHeading: Get a Custom Quote
-quoteText: >-
+quoteText: >
   Every piece can be fully customized — colors, artwork, text and size. You can
-  use this as inspiration, or share information about what you hope to
-  capture. 
+  use this as inspiration, or share information about what you hope to capture.
