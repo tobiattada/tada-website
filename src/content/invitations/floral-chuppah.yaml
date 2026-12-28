@@ -1,8 +1,10 @@
 title: Floral Chuppah
 available: true
+price: 300
 tileColor: '#2f3e63'
 cover: /images/invitations/floral-chuppah/cover.jpg
 photos:
   - /images/invitations/floral-chuppah/photos/0.jpg
   - /images/invitations/floral-chuppah/photos/1.jpg
   - /images/invitations/floral-chuppah/photos/2.jpg
+buttons: []
