@@ -19,3 +19,5 @@ colors:
     hex: '#8a9a7b'
   - name: Charcoal
     hex: '#303445'
+  - name: Dark Tan
+    hex: '#f6f1ea'
