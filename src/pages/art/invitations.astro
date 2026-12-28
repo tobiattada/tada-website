@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import ButtonRow from '../../components/ButtonRow.astro'
 import QuoteForm from '../../components/QuoteForm.astro'
-import { getInvitations, hiddenPageRedirect, reader, usd } from '../../lib/content'
+import { getInvitations, hiddenPageRedirect, reader, richHtml, usd } from '../../lib/content'
 import { hexFor } from '../../lib/colors'
 import { gridLayout } from '../../lib/gridLayout'
 
@@ -12,6 +12,7 @@ if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const [list, page] = await Promise.all([getInvitations(), reader.singletons.weddingsPage.read()])
 const layout = gridLayout(page?.columns, page?.shape, 2)
+const [subheading, intro, quoteText] = await Promise.all([richHtml(page?.invitationsSubheading), richHtml(page?.invitationsIntro), richHtml(page?.quoteText)])
 const items = list.map((k) => ({
   href: `/invitations/${k.slug}`,
   title: k.title,
@@ -24,9 +25,9 @@ const items = list.map((k) => ({
 <Base dark={page?.invitationsDark ?? true} background={page?.background || undefined} title="Invitations" description="Custom wedding invitations, designed for your day.">
   <section class="page-hero">
     {page?.invitationsHeading && <h1>{page?.invitationsHeading}</h1>}
-    {page?.invitationsSubheading && <p>{page?.invitationsSubheading}</p>}
+    {subheading && <Fragment set:html={subheading} />}
   </section>
-  {page?.invitationsIntro && <div class="prose" style="text-align:center;padding-bottom:30px"><p>{page?.invitationsIntro}</p></div>}
+  {intro && <div class="prose" style="text-align:center;padding-bottom:30px" set:html={intro} />}
 
   <div class="wrap">
     <div class:list={['grid', `cols-${layout.cols}`]} style={`--ratio:${layout.ratio}`}>
@@ -50,7 +51,7 @@ const items = list.map((k) => ({
 
   <section class="band tint" id="quote" style="margin-top:80px">
     {page?.quoteHeading && <h2>{page.quoteHeading}</h2>}
-    <p style="max-width:560px;margin:16px auto 32px;color:var(--muted)">{page?.quoteText}</p>
+    <div class="rich" style="max-width:560px;margin:16px auto 32px;color:var(--muted)" set:html={quoteText} />
     <QuoteForm ketubahs={list} kind="invitation" />
   </section>
 </Base>

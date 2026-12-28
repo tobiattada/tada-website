@@ -1,7 +1,8 @@
 import { createReader } from '@keystatic/core/reader'
-import Markdoc from '@markdoc/markdoc'
+import Markdoc, { type Config as MarkdocConfig } from '@markdoc/markdoc'
 import keystaticConfig from '../../keystatic.config'
 import { standIn } from './sections'
+import { textStyleAttr } from './textStyle'
 
 // astro.config.mjs records the project folder; while building for Cloudflare the working folder is not it.
 export const reader = createReader(process.env.TADA_ROOT || process.cwd(), keystaticConfig)
@@ -196,7 +197,7 @@ export async function getContact() {
   const [c, site] = await Promise.all([reader.singletons.contactSection.read(), getSite()])
   return {
     heading: c?.heading ?? '',
-    line: c?.line ?? '',
+    line: await richHtml(c?.line),
     email: c?.email || site.email,
   }
 }
@@ -216,13 +217,26 @@ export function headlineHtml(text: string): string {
 export const paragraphs = (text: string | undefined | null) =>
   (text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
 
+// Words given a font, size or colour in the admin become a styled <span>.
+const MARKDOC: MarkdocConfig = {
+  tags: {
+    textStyle: {
+      transform(node, config) {
+        const style = textStyleAttr(node.attributes)
+        return new Markdoc.Tag('span', style ? { style } : {}, node.transformChildren(config))
+      },
+    },
+  },
+}
+
 /** Turns a rich text (Markdoc) field from the admin into HTML; '' when it is empty. */
 export async function richHtml(body: (() => Promise<{ node: unknown }>) | { node: unknown } | undefined | null): Promise<string> {
   if (!body) return ''
   // Text inside a list arrives ready; a page's main text is loaded when asked for.
   const { node } = typeof body === 'function' ? await body() : body
-  const tree = Markdoc.transform(node as Parameters<typeof Markdoc.transform>[0])
-  return Markdoc.renderers.html(tree).trim()
+  const tree = Markdoc.transform(node as Parameters<typeof Markdoc.transform>[0], MARKDOC)
+  // Markdoc wraps everything in an <article>, even when there is no text; only the text itself is wanted.
+  return Markdoc.renderers.html(tree).trim().replace(/^<article>|<\/article>$/g, '').trim()
 }
 
 export { usd } from './format'

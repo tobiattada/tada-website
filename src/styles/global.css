@@ -146,6 +146,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); m
 .next a { font-family: var(--display); font-size: 2rem; letter-spacing: .12em; text-decoration: none; color: var(--ink); }
 .next a:hover { color: var(--accent); }
 
+/* subheadings and intros written in the admin's text editor */
+.rich > :first-child { margin-top: 0; }
+.rich > :last-child { margin-bottom: 0; }
+.rich ul, .rich ol, .page-hero ul, .page-hero ol { display: inline-block; text-align: left; padding-left: 1.4em; }
+.page-hero ul, .page-hero ol { color: var(--muted); }
+.page-hero .rich p { font: inherit; letter-spacing: inherit; margin: 0 0 1em; }
+.page-hero .rich p:last-child { margin-bottom: 0; }
+.hero p + p, .page-hero > p + p { margin-top: .5em; }
+
 /* text pages */
 .prose { max-width: 680px; margin: 0 auto; padding: 0 20px 40px; }
 .prose p { color: var(--muted); font-size: 1.05rem; }

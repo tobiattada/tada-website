@@ -5,6 +5,7 @@ import { layoutRows } from './src/lib/layoutField'
 import { ketubahOrderField } from './src/lib/ketubahOrderField'
 import { orderListField } from './src/lib/orderListField'
 import { radioField } from './src/lib/radioField'
+import { richLine, textTools } from './src/lib/richText'
 import { optionListField } from './src/lib/optionListField'
 
 // The tags from Art: Text tags, as a tick list. Read when the site builds, so a brand-new tag appears here after the next update.
@@ -447,9 +448,9 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Heading above the boxes', defaultValue: 'Warning!' }),
-        subheading: fields.text({ label: 'Line under the heading', defaultValue: '[ the following content may be graphic ]' }),
+        subheading: richLine('Line under the heading'),
         designHeading: fields.text({ label: 'Left box: heading', defaultValue: 'Design' }),
-        designText: fields.text({ label: 'Left box: line under the heading', defaultValue: 'Web, Print, and More' }),
+        designText: richLine('Left box: line under the heading', { links: false }),
         designButton: fields.text({ label: 'Left box: button text', defaultValue: 'View work' }),
         designLink: fields.text({
           label: 'Left box: link',
@@ -498,7 +499,7 @@ export default config({
           defaultShape: 'tile',
         }),
         artHeading: fields.text({ label: 'Right box: heading', defaultValue: 'Art' }),
-        artText: fields.text({ label: 'Right box: line under the heading', defaultValue: 'Ketubahs & wedding design' }),
+        artText: richLine('Right box: line under the heading', { links: false }),
         artButton: fields.text({ label: 'Right box: button text', defaultValue: 'Explore' }),
         artLink: fields.text({
           label: 'Right box: link',
@@ -567,7 +568,7 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Heading', defaultValue: "Let's Make Some Magic!" }),
-        line: fields.text({ label: 'Line above the email', defaultValue: 'Contact us at' }),
+        line: richLine('Line above the email'),
         email: fields.text({
           label: 'Email shown',
           description: 'Leave empty to use the contact email in Site settings.',
@@ -586,13 +587,13 @@ export default config({
         ketubahsDark: fields.checkbox({ label: 'Ketubahs page: dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         invitationsDark: fields.checkbox({ label: 'Invitations page: dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Ketubahs page: heading', defaultValue: 'Weddings' }),
-        subheading: fields.text({ label: 'Ketubahs page: subheading', defaultValue: 'Custom designed for your wedding day' }),
-        intro: fields.text({ label: 'Ketubahs page: intro paragraph (optional)', multiline: true }),
+        subheading: richLine('Ketubahs page: subheading'),
+        intro: richLine('Ketubahs page: intro paragraph (optional)'),
         invitationsHeading: fields.text({
           label: 'Invitations page: heading',
         }),
-        invitationsSubheading: fields.text({ label: 'Invitations page: subheading' }),
-        invitationsIntro: fields.text({ label: 'Invitations page: intro paragraph (optional)', multiline: true }),
+        invitationsSubheading: richLine('Invitations page: subheading'),
+        invitationsIntro: richLine('Invitations page: intro paragraph (optional)'),
         background: colorField({
           label: 'Page background colour',
           description: 'Used when a page has dark mode on. Keep it dark, because the text is light then.',
@@ -603,7 +604,7 @@ export default config({
         ketubahButtons: buttonList('Buttons under the Ketubahs list', 'Shown below the ketubahs on this page.'),
         invitationsButtons: buttonList('Buttons under the Invitations list', 'Shown below the invitations on this page.'),
         quoteHeading: fields.text({ label: 'Custom quote heading', defaultValue: 'Get a Custom Quote' }),
-        quoteText: fields.text({ label: 'Custom quote text', multiline: true }),
+        quoteText: richLine('Custom quote text'),
       },
     }),
 
@@ -701,7 +702,7 @@ export default config({
         accordions: fields.array(
           fields.object({
             title: fields.text({ label: 'Title', description: 'The line people click, e.g. Shipping and returns.' }),
-            body: fields.markdoc.inline({ label: 'Text shown when opened' }),
+            body: fields.markdoc.inline({ label: 'Text shown when opened', components: textTools }),
           }),
           {
             label: 'Drop-down sections (shown on every ketubah)',
@@ -710,6 +711,7 @@ export default config({
           },
         ),
         disclaimer: fields.markdoc({
+          components: textTools,
           label: 'Disclaimer (shown on every ketubah)',
           description: 'Appears under the Buy now button on every ketubah page. Use the toolbar for bold, italics, links and lists. Leave empty to hide it.',
         }),
@@ -728,7 +730,7 @@ export default config({
       schema: {
         show: showPage(),
         heading: fields.text({ label: 'Headline', description: 'The title at the top of the Services page.', defaultValue: 'Services' }),
-        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        intro: richLine('Line under the headline'),
         items: fields.array(
           fields.object({
             title: fields.text({ label: 'Service' }),
@@ -737,7 +739,7 @@ export default config({
           { label: 'Services (drag to reorder)', itemLabel: (p) => p.fields.title.value || 'Service' },
         ),
         processHeading: fields.text({ label: 'Process heading', defaultValue: 'How we do it' }),
-        processIntro: fields.text({ label: 'Process intro', multiline: true }),
+        processIntro: richLine('Process intro'),
         process: fields.array(
           fields.object({
             title: fields.text({ label: 'Title' }),
@@ -757,7 +759,7 @@ export default config({
       schema: {
         show: showPage(),
         heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),
-        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        intro: richLine('Line under the headline'),
         items: faqItems(),
       },
     }),
@@ -771,13 +773,13 @@ export default config({
         show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'About the Art' }),
-        subheading: fields.text({ label: 'Line under the headline', multiline: true }),
+        subheading: richLine('Line under the headline'),
         image: cropImage({
           label: 'Picture (optional)',
           directory: 'public/images/weddings',
           publicPath: '/images/weddings/',
         }),
-        body: fields.markdoc({ label: 'Text', description: 'Use the toolbar for bold, italics, links, headings and lists.' }),
+        body: fields.markdoc({ components: textTools, label: 'Text', description: 'Use the toolbar for bold, italics, links, headings and lists.' }),
       },
     }),
 
@@ -790,7 +792,7 @@ export default config({
         show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'Process' }),
-        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        intro: richLine('Line under the headline'),
         steps: fields.array(
           fields.object({
             title: fields.text({ label: 'Step' }),
@@ -810,7 +812,7 @@ export default config({
         show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: false }),
         heading: fields.text({ label: 'Headline', defaultValue: 'Your Ketubah Text' }),
-        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        intro: richLine('Line under the headline'),
         learnTitle: fields.text({ label: 'Learn more button: title', description: 'The third button on the first screen. It opens the art FAQ. Leave empty to remove it.', defaultValue: 'Learn more' }),
         learnText: fields.text({ label: 'Learn more button: text under the title', multiline: true }),
         thankYou: fields.text({ label: 'Message after they send it', multiline: true }),
@@ -855,7 +857,7 @@ export default config({
         show: showPage(),
         dark: fields.checkbox({ label: 'Dark mode', description: 'Light text on a dark background. Untick for the light theme.', defaultValue: true }),
         heading: fields.text({ label: 'Headline', defaultValue: 'FAQ' }),
-        intro: fields.text({ label: 'Line under the headline', multiline: true }),
+        intro: richLine('Line under the headline'),
         items: faqItems(),
       },
     }),
@@ -868,8 +870,9 @@ export default config({
       schema: {
         show: showPage(),
         title: fields.text({ label: 'Headline', description: 'The big title at the top of the page.', defaultValue: 'About' }),
-        heading: fields.text({ label: 'Line under the headline', multiline: true }),
+        heading: richLine('Line under the headline'),
         body: fields.markdoc({
+          components: textTools,
           label: 'Intro text',
           description: 'Use the toolbar for bold, italics, links, headings and lists.',
         }),

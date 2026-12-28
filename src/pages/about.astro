@@ -12,12 +12,13 @@ const t = page?.testimonial
 const { hidden } = await getPageInfo()
 const buttons = (page?.buttons ?? []).filter((b) => b.label && b.link && !isHidden(b.link, hidden))
 const bodyHtml = await richHtml(page?.body)
+const subheading = await richHtml(page?.heading)
 ---
 
 <Base title="About">
   <section class="page-hero">
     <h1>{page?.title ?? ''}</h1>
-    {page?.heading && <p>{page.heading}</p>}
+    {subheading && <Fragment set:html={subheading} />}
   </section>
 
   <div class="prose">

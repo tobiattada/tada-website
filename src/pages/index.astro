@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import { getFeaturedProjects, getInvitations, getKetubahs, getPageInfo, reader } from '../lib/content'
+import { getFeaturedProjects, getInvitations, getKetubahs, getPageInfo, reader, richHtml } from '../lib/content'
 import { hexFor } from '../lib/colors'
 import { SHAPES } from '../lib/gridLayout'
 import { isHidden, liveLink } from '../lib/sections'
@@ -13,6 +13,7 @@ const [p, { featured }, ketubahs, invitations, { hidden }] = await Promise.all([
   getPageInfo(),
 ])
 type Preview = { image: string | null; color: string; title: string }
+const [subheading, designText, artText] = await Promise.all([richHtml(p?.subheading), richHtml(p?.designText), richHtml(p?.artText)])
 const first = (list: { cover?: string | null; photos?: readonly (string | null)[]; tileColor: string; title: string }[], n: number): Preview[] =>
   list
     .map((x) => ({ image: x.cover || x.photos?.find(Boolean) || null, color: hexFor(x.tileColor), title: x.title }))
@@ -56,13 +57,13 @@ const previewStyle = (n: number) => {
 // A box whose page is hidden leads to the next page of its section; with none left, the box goes away.
 const left = {
   heading: p?.designHeading ?? '',
-  text: p?.designText ?? '',
+  text: designText,
   button: p?.designButton ?? '',
   link: liveLink(p?.designLink || '/all-projects', hidden),
 }
 const right = {
   heading: p?.artHeading ?? '',
-  text: p?.artText ?? '',
+  text: artText,
   button: p?.artButton ?? '',
   link: liveLink(p?.artLink || '/art/ketubahs', hidden),
 }
@@ -81,13 +82,13 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
 <Base>
   <section class="hero split-hero">
     <h1>{p?.heading ?? ''}</h1>
-    <p>{p?.subheading ?? ''}</p>
+    <Fragment set:html={subheading} />
   </section>
   <main class="boxes">
     {left.link && <a class="box left" href={left.link} style={`${leftStyle};${previewStyle(designPreviews.length)}`}>
       <div class="copy">
         {left.heading && <h2>{left.heading}</h2>}
-        {left.text && <p>{left.text}</p>}
+        {left.text && <Fragment set:html={left.text} />}
         {left.button && <span class="pill">{left.button}</span>}
       </div>
       {designPreviews.length > 0 && <div class="previews" aria-hidden="true">
@@ -97,7 +98,7 @@ const rightStyle = boxStyle(p?.artColor ?? 'charcoal')
     {right.link && <a class="box right" href={right.link} style={`${rightStyle};${previewStyle(artFill.length)}`}>
       <div class="copy">
         {right.heading && <h2>{right.heading}</h2>}
-        {right.text && <p>{right.text}</p>}
+        {right.text && <Fragment set:html={right.text} />}
         {right.button && <span class="pill">{right.button}</span>}
       </div>
       {artFill.length > 0 && <div class="previews" aria-hidden="true">

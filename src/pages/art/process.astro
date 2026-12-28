@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
-import { getPageInfo, getPageStatus, hiddenPageRedirect, paragraphs, reader } from '../../lib/content'
+import { getPageInfo, getPageStatus, hiddenPageRedirect, paragraphs, reader, richHtml } from '../../lib/content'
 import { liveLink } from '../../lib/sections'
 
 // Switched off in the admin (Show this page): visitors go to another page.
@@ -10,6 +10,7 @@ if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const [page, wp] = await Promise.all([reader.singletons.weddingsProcess.read(), reader.singletons.weddingsPage.read()])
 const steps = page?.steps ?? []
+const intro = await richHtml(page?.intro)
 const hasFaq = (await getPageStatus())['/art/faq'] !== false
 const shop = liveLink('/art/ketubahs', (await getPageInfo()).hidden)
 ---
@@ -23,7 +24,7 @@ const shop = liveLink('/art/ketubahs', (await getPageInfo()).hidden)
         <section class="page-hero">
           <h1>{page?.heading ?? ''}</h1>
         </section>
-        {page?.intro && <div class="prose" style="text-align:center"><p>{page.intro}</p></div>}
+        {intro && <div class="prose" style="text-align:center" set:html={intro} />}
         <section class="steps">
           {steps.map((s, i) => (
             <div class="step">

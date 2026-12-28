@@ -11,6 +11,7 @@ if (elsewhere) return Astro.redirect(elsewhere, 301)
 const [page, wp] = await Promise.all([reader.singletons.weddingsAbout.read(), reader.singletons.weddingsPage.read()])
 const bodyHtml = await richHtml(page?.body)
 const hasBody = Boolean(bodyHtml)
+const subheading = await richHtml(page?.subheading)
 const shop = liveLink('/art/ketubahs', (await getPageInfo()).hidden)
 ---
 
@@ -22,7 +23,7 @@ const shop = liveLink('/art/ketubahs', (await getPageInfo()).hidden)
       <>
         <section class="page-hero">
           <h1>{page?.heading ?? ''}</h1>
-          {page?.subheading && <p>{page.subheading}</p>}
+          {subheading && <Fragment set:html={subheading} />}
         </section>
         {page?.image && <div class="pic"><img src={page.image} alt="" /></div>}
         <div class="prose">

@@ -69,7 +69,7 @@ const pageTitle = title ? `${title} | TADA! Tobi Afran Design and Arts` : 'TADA!
       showContact && (
         <section class="band" id="contact">
           {contact.heading && <h2>{contact.heading}</h2>}
-          {contact.line && <span class="mono">{contact.line}</span>}
+          {contact.line && <div class="mono rich" set:html={contact.line} />}
           <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>
         </section>
       )

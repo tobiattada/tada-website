@@ -44,7 +44,6 @@ const data = {
   checkout,
   finish,
   heading: q?.heading ?? '',
-  intro: q?.intro || '',
   thankYou: q?.thankYou ?? '',
   categories: cats
     .map(({ slug, entry }) => ({ slug, name: entry.name as unknown as string, group: entry.group }))

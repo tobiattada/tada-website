@@ -19,11 +19,14 @@ export function colorField({
   description,
   defaultValue,
   allowNone = false,
+  noneLabel = 'No background',
 }: {
   label: string
   description?: string
   defaultValue: string
   allowNone?: boolean
+  /** What the "none" swatch is called. */
+  noneLabel?: string
 }): BasicFormField<string> {
   const start = defaultValue === 'none' && allowNone ? 'none' : normalizeColor(defaultValue)
   const known = (v: unknown): string => (v === 'none' && allowNone ? 'none' : normalizeColor(v, start))
@@ -37,7 +40,7 @@ export function colorField({
     validate: (value) => value,
     reader: { parse: (value) => known(value) },
     Input: ({ value, onChange }) => (
-      <ColorInput label={label} description={description} allowNone={allowNone} value={value} onChange={onChange} />
+      <ColorInput label={label} description={description} allowNone={allowNone} noneLabel={noneLabel} value={value} onChange={onChange} />
     ),
   }
 }
@@ -74,12 +77,14 @@ function ColorInput({
   label,
   description,
   allowNone,
+  noneLabel,
   value,
   onChange,
 }: {
   label: string
   description?: string
   allowNone: boolean
+  noneLabel: string
   value: string
   onChange: (value: string) => void
 }) {
@@ -93,7 +98,7 @@ function ColorInput({
 
   const hex = value === 'none' ? '' : normalizeColor(value)
   const inPalette = palette.some((s) => s.hex.toLowerCase() === hex)
-  const nameOf = value === 'none' ? 'No background' : palette.find((s) => s.hex.toLowerCase() === hex)?.name ?? `Custom ${hex}`
+  const nameOf = value === 'none' ? noneLabel : palette.find((s) => s.hex.toLowerCase() === hex)?.name ?? `Custom ${hex}`
 
   const ring = (selected: boolean) => ({
     outline: selected ? '3px solid #2f6bff' : 'none',
@@ -128,8 +133,8 @@ function ColorInput({
             type="button"
             role="radio"
             aria-checked={value === 'none'}
-            aria-label="No background"
-            title="No background"
+            aria-label={noneLabel}
+            title={noneLabel}
             onClick={() => onChange('none')}
             style={{ ...circle, ...ring(value === 'none'), background: 'repeating-linear-gradient(45deg, #fff 0 6px, #e6e6e6 6px 8px)' }}
           />

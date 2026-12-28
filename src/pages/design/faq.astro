@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import ComingSoon from '../../components/ComingSoon.astro'
 import Faq from '../../components/Faq.astro'
-import { hiddenPageRedirect, reader } from '../../lib/content'
+import { hiddenPageRedirect, reader, richHtml } from '../../lib/content'
 
 // Switched off in the admin (Show this page): visitors go to another page.
 const elsewhere = await hiddenPageRedirect('/design/faq')
@@ -10,6 +10,7 @@ if (elsewhere) return Astro.redirect(elsewhere, 301)
 
 const page = await reader.singletons.designFaq.read()
 const items = page?.items ?? []
+const intro = await richHtml(page?.intro)
 ---
 
 <Base title="FAQ" noindex={items.length === 0}>
@@ -21,7 +22,7 @@ const items = page?.items ?? []
         <section class="page-hero">
           <h1>{page?.heading ?? ''}</h1>
         </section>
-        {page?.intro && <div class="prose" style="text-align:center"><p>{page.intro}</p></div>}
+        {intro && <div class="prose" style="text-align:center" set:html={intro} />}
         <Faq items={items} />
       </>
     )
