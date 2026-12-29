@@ -24,7 +24,7 @@ interface StripeSession {
   customer_details?: { email?: string; phone?: string; name?: string }
   shipping_details?: { name?: string; address?: StripeAddress }
   collected_information?: { shipping_details?: { name?: string; address?: StripeAddress } }
-  total_details?: { amount_shipping?: number; amount_tax?: number }
+  total_details?: { amount_discount?: number; amount_shipping?: number; amount_tax?: number }
   metadata?: Record<string, string>
 }
 
@@ -93,6 +93,7 @@ export const POST: APIRoute = async ({ request }) => {
       phone: s.customer_details?.phone ?? '',
       shipTo: { name: ship?.name ?? s.customer_details?.name ?? '', ...(ship?.address ?? {}) },
       total: (s.amount_total ?? 0) / 100,
+      discount: (s.total_details?.amount_discount ?? 0) / 100,
       shippingFee: (s.total_details?.amount_shipping ?? 0) / 100,
       tax: (s.total_details?.amount_tax ?? 0) / 100,
       details,

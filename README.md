@@ -28,6 +28,9 @@ Buying: product page -> `/checkout` (order form) -> `POST /api/checkout` -> Stri
 The price is rebuilt on the server from the site content (size + language + personalization, plus the
 shipping fee from Admin > Ketubah shop page), so the browser cannot change what is charged.
 
+Discount codes are made in Stripe (Product catalog > Coupons, then add a promotion code to the coupon). Buyers enter
+them on Stripe's payment page. They come off the ketubah, not the shipping fee.
+
 After payment Stripe calls `POST /api/stripe-webhook` (signature checked). That forwards the order to the
 `new-order` Supabase function (supabase/functions/new-order in the freelance-tracker folder), which adds a
 paid Ketubah project to the Freelance Tracker (once per order) and emails you and the buyer.

@@ -16,7 +16,7 @@ const BRAND = 'TADA! Tobi Afran Design and Arts'
 
 const esc = (s: unknown) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const usd = (n: number) => `$${(Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
+const usd = (n: number) => `$${(Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 })}`
 /** 2027-06-14 becomes June 14, 2027 (anything else is shown as typed). */
 const prettyDate = (s?: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s ?? '')
@@ -79,6 +79,8 @@ export interface OrderMailInput {
   email?: string
   phone?: string
   total?: number
+  /** Taken off by a discount code, in dollars. */
+  discount?: number
   shipTo?: Record<string, string>
   details?: Record<string, string>
   /** The site's web address, for the picture and the button. */
@@ -103,6 +105,7 @@ export function buildOrderEmails(o: OrderMailInput) {
     ['Personalization', d.personalization],
     ['Your text', d.text_name || d.text_choice],
     ['Wedding date', prettyDate(d.wedding_date)],
+    ['Discount', o.discount ? `-${usd(o.discount)}` : ''],
     ['Total paid', o.total !== undefined ? usd(o.total) : '', true],
   ])
   const picture = image
