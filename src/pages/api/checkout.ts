@@ -84,6 +84,8 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const session = await stripePost('/v1/checkout/sessions', {
       mode: 'payment',
+      // Shows the "Add promotion code" box. The codes themselves are made in Stripe (Product catalog > Coupons).
+      allow_promotion_codes: true,
       customer_email: email,
       line_items: [
         {
