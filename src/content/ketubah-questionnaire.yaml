@@ -74,8 +74,8 @@ texts:
       universal custom." And the bride,________ , agreed to these and to become
       his wife, to participate together with him in establishing their home in
       love, harmony, peace and companionship according to the practice of Jewish
-      women. The groom, , accepted responsibility for the full dowry that she
-      brought from her house, whether in silver, gold, jewelry, clothes or
+      women. The groom, ______, accepted responsibility for the full dowry that
+      she brought from her house, whether in silver, gold, jewelry, clothes or
       furnishings, according to the sum of zuzim, and agreed to increase the
       amount from his own assets with the sum of zuzim, for a total of zuzim.
       The groom, ________ , said, "I take upon myself and my heirs after me the
@@ -153,7 +153,7 @@ texts:
       ____________ said to the bride: “I consecrate you to me as my wife
       according to the laws of Moses and the traditions of our people. I shall
       treasure you, nourish you, and respect you as the sons of Israel have
-      devoted themselves to the wives with love and integrity throughout the
+      devoted themselves to their wives with love and integrity throughout the
       generations.” The bride, __________, daughter of _________, said to the
       groom: “I consecrate you to me as my husband according to the laws of
       Moses and the traditions of our people. I shall treasure you, nourish you,
@@ -205,7 +205,9 @@ texts:
 
       נאום________________________ עד
     category: conservative
-    tags: []
+    tags:
+      - egalitarian
+      - traditional
     languages:
       - aramaic-en
   - name: RA Conservative Egalitarian
@@ -230,7 +232,7 @@ texts:
       Jewish people. I will work on your behalf and honor, sustain, and support
       you according to the practice of Jewish women, who faithfully work on
       behalf of their husbands and honor, sustain and support them. I obligate
-      myself to give you the sum of 200 zuzim as the money for your ketubbah, to
+      myself to give you the sum of 200 zuzim as the money for your ketubah, to
       which you are entitled according to rabbinic law. I will provide your
       food, clothing and necessities, and I will live with you in marital
       relations according to universal custom.” For a total of 400 zuzim. They
@@ -240,10 +242,10 @@ texts:
       our property, real and personal, that we now possess or may hereafter
       acquire. From this day forward, all our property, wherever it may be, even
       the mantle on our backs, shall be mortgaged and liened for the payment of
-      this ketubbah, whether during our lifetime or thereafter.”
+      this ketubah, whether during our lifetime or thereafter.”
       __________________, the groom, and ____________, the bride, took upon
-      themselves all the obligations and strictures of this ketubbah, as is
-      customary with other ketubbot made for Jewish men and women in accordance
+      themselves all the obligations and strictures of this ketubah, as is
+      customary with other ketubot made for Jewish men and women in accordance
       with the enactment of our sages, may their memory be for a blessing.
       __________________ the son of __________________, the groom, and
       __________________ the daughter of __________________, the bride, agreed
@@ -255,7 +257,7 @@ texts:
       may summon the other to the Bet Din of The Rabbinical Assembly, or its
       representative, and that each will abide by its instructions so that
       throughout life each will be able to live according to the laws of the
-      Torah. This ketubbah is not to be regarded as mere rhetoric or as a
+      Torah. This ketubah is not to be regarded as mere rhetoric or as a
       perfunctory legal form. We have performed the act which in Jewish law
       makes the obligations of this document legally binding on the part of
       __________________, the groom, to __________________, the bride, and on
@@ -327,7 +329,8 @@ texts:
 
       הרב(ה) מסדר(ת) הקידושין: _______________
     category: conservative
-    tags: []
+    tags:
+      - egalitarian
     languages:
       - he
       - aramaic
