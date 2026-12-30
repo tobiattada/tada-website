@@ -1,17 +1,19 @@
+show: true
+dark: false
 heading: Your Ketubah Text
-intro: >-
+intro: >
   Long after the cake has been cut and the last song has played, your ketubah
   will be the most permanent reminder from your wedding, the first tangible
-  thing you officially acquire jointly as a married couple. Choosing your ketubah
-  text is an opportunity to define yourselves as you create a document that
-  reflects what you hope your married life will be. 
+  thing you officially acquire jointly as a married couple. Choosing your
+  ketubah text is an opportunity to define yourselves as you create a document
+  that reflects what you hope your married life will be.
 
 
   Pick from a variety of options below, or upload your own. As you go through
   this process, your rabbi or officiant should help you to ensure it reflects
-  any religious requirements they expect. 
-learnTitle: "Learn more"
-learnText: "No rabbi or officiant? Learn more about the ketubah before choosing a text."
+  any religious requirements they expect.
+learnTitle: Learn more
+learnText: No rabbi or officiant? Learn more about the ketubah before choosing a text.
 thankYou: >-
   Thank you. Your answers are with Tobi, and a copy is on its way to your inbox.
   Expect a reply within a couple of days.
@@ -55,47 +57,47 @@ texts:
       translation.
     fullText: >-
       We testify that on the day of the week, the day of the month of in the
-      year 57 ___, corresponding to the _ day of ____ , 20 ______ , here in ,
-      the groom, ________ , said to the bride, , "Be my wife according to the
-      laws and traditions of Moses and the Jewish People. I will work on your
-      behalf and honor, sustain and support you according to the practice of
-      Jewish men, who faithfully work on behalf of their wives and honor,
-      sustain and support them. And I obligate myself to give you the sum of
-      zuzim as the money for your Ketubah, to which you are entitled (according
-      to law), and I will provide your food, clothing and necessities, and I
-      will live with you in marital relations according to universal custom."
-      And the bride,________ , agreed to these and to become his wife, to
-      participate together with him in establishing their home in love, harmony,
-      peace and companionship according to the practice of Jewish women. The
-      groom, , accepted responsibility for the full dowry that she brought from
-      her house, whether in silver, gold, jewelry, clothes or furnishings,
-      according to the sum of zuzim, and agreed to increase the amount from his
-      own assets with the sum of zuzim, for a total of zuzim. The groom,
-      ________ , said, "I take upon myself and my heirs after me the obligation
-      of this ketubah, the dowry and the additional sum, to be paid from the
-      best part of all my property, real and personal, that I now possess or may
-      hereafter acquire. From this day forward, all my property, wherever it may
-      be, even the mantle on my back, shall be mortgaged and liened for the
-      payment of this ketubah, dowry, and additional sum, whether during my
-      lifetime or thereafter." ________ ,the groom, took upon himself the
-      obligations and strictures of this ketubah, this dowry and this additional
-      sum as is customary with other ketubot made for Jewish women in accordance
-      with the enactment of our Sages, may their memory be for a blessing.
-      ________ , the groom, and , the bride, further agreed that should either
-      contemplate dissolution of their marriage, or following dissolution of
-      their marriage in the civil courts, each may summon the other to the Beit
-      Din of the Rabbinical Assembly and the Jewish Theological Seminary of
-      America, or its representative, and that each will abide by its
-      instructions so that throughout life each will be able to live according
-      to the laws of the Torah. This ketubah is not to be regarded as mere
-      rhetoric or as a perfunctory legal form. We have performed the act which
-      in Jewish Law makes the obligations of this document legally binding on
-      the part of ________ , the groom, to __________, the bride, and on the
-      part of , the bride, to , the groom, with an instrument fit for that
-      purpose in order to confirm all that is stated and specified above, which
-      shall be valid and immediately effective. 
+      year 57 ___, corresponding to the ______ day of ____ , 20 ______ , here in
+      ______, the groom, ________ , said to the bride, ______ , "Be my wife
+      according to the laws and traditions of Moses and the Jewish People. I
+      will work on your behalf and honor, sustain and support you according to
+      the practice of Jewish men, who faithfully work on behalf of their wives
+      and honor, sustain and support them. And I obligate myself to give you the
+      sum of zuzim as the money for your Ketubah, to which you are entitled
+      (according to law), and I will provide your food, clothing and
+      necessities, and I will live with you in marital relations according to
+      universal custom." And the bride,________ , agreed to these and to become
+      his wife, to participate together with him in establishing their home in
+      love, harmony, peace and companionship according to the practice of Jewish
+      women. The groom, , accepted responsibility for the full dowry that she
+      brought from her house, whether in silver, gold, jewelry, clothes or
+      furnishings, according to the sum of zuzim, and agreed to increase the
+      amount from his own assets with the sum of zuzim, for a total of zuzim.
+      The groom, ________ , said, "I take upon myself and my heirs after me the
+      obligation of this ketubah, the dowry and the additional sum, to be paid
+      from the best part of all my property, real and personal, that I now
+      possess or may hereafter acquire. From this day forward, all my property,
+      wherever it may be, even the mantle on my back, shall be mortgaged and
+      liened for the payment of this ketubah, dowry, and additional sum, whether
+      during my lifetime or thereafter." ________ ,the groom, took upon himself
+      the obligations and strictures of this ketubah, this dowry and this
+      additional sum as is customary with other ketubot made for Jewish women in
+      accordance with the enactment of our Sages, may their memory be for a
+      blessing. ________ , the groom, and , the bride, further agreed that
+      should either contemplate dissolution of their marriage, or following
+      dissolution of their marriage in the civil courts, each may summon the
+      other to the Beit Din of the Rabbinical Assembly and the Jewish
+      Theological Seminary of America, or its representative, and that each will
+      abide by its instructions so that throughout life each will be able to
+      live according to the laws of the Torah. This ketubah is not to be
+      regarded as mere rhetoric or as a perfunctory legal form. We have
+      performed the act which in Jewish Law makes the obligations of this
+      document legally binding on the part of ________ , the groom, to
+      __________, the bride, and on the part of , the bride, to , the groom,
+      with an instrument fit for that purpose in order to confirm all that is
+      stated and specified above, which shall be valid and immediately
+      effective. 
     hebrewText: >
-
       ב _____ בשבת _____ לחדש _____ שנת חמשת אלפים ושבע מאות ושמונים ושבע לבריאת
       עולם למנין שאנו מונין כאן ב_____,_____ במדינת אמריקה הצפונית איך החתן
       _____ בר _____ המכונה אמר לה להדא _____ בת _____ המכונה הואי לי לאנתו כדת
@@ -125,6 +127,7 @@ texts:
       _____ חתן דנן על כל מה דכתוב ומפורש לעיל במנא דכשר ולמקנא ביה והכל שריר
       וקים.
 
+
       נאום________________________ עד
 
       נאום________________________ עד
@@ -142,7 +145,7 @@ texts:
       ________, corresponding to the _________ day of _____________, in the year
       _____, the holy covenant of marriage was entered in _________, between the
       groom, __________, and the bride, ________. The groom, __________, son of
-      ____________ said to the bride: “I consecrate you to me as my wide
+      ____________ said to the bride: “I consecrate you to me as my wife
       according to the laws of Moses and the traditions of our people. I shall
       treasure you, nourish you, and respect you as the sons of Israel have
       devoted themselves to the wives with love and integrity throughout the
@@ -191,6 +194,7 @@ texts:
       _____  חתן דנן למרת _____ בת _____  ומן מרת _____ בת _____  למר _____ בר
       _____ חתן דנן על כל מה דכתוב ומפורש לעיל במנא דכשר ולמקנא ביה והכל שריר
       וקים.
+
 
       נאום________________________ עד
 
