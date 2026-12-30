@@ -587,8 +587,13 @@ texts:
       מי ייתן ולבבותינו יהיו מאוחדים באהבה, חיינו קשורים לעד וביתנו יהיה בכל
       מקום בו אנו יחד
     category: secular
-    tags: []
-    languages: []
+    tags:
+      - short-and-sweet
+      - secular-humanist-values
+    languages:
+      - he-en
+      - en
+      - he
   - name: Life's Promises
     fullText: >-
       On this day of celebration, the _____ day of the month of _____ in the
@@ -611,11 +616,11 @@ texts:
       other.
 
       This sacred covenant is valid and binding.
-    hebrewText: >
-      באושר רב של יום חג, בשנים עשר יום לחודש תמוז בשנת חמשת אלפים ושבע מאות
-      ושמונים ושש בסיסטרס, אורגון, בנוכחות משפחה וחברים, נכנסו באהבה  בנימין בן
-      ג'ודי ואליאנה בת אליעזר ודינה תחת ברית הנישואין, ובוחרים זה את זה כבני זוג
-      לחיים.
+    hebrewText: >-
+      באושר רב של יום חג, ב ___________ יום לחודש ___________ בשנת חמשת אלפים
+      ושבע מאות ושמונים ____ ב ___________, ___________, בנוכחות משפחה וחברים,
+      נכנסו באהבה  ___________ בן ___________ ו ___________ בת ___________ תחת
+      ברית הנישואין, ובוחרים זה את זה כבני זוג לחיים.
 
       מושרשים בחברות, אנו מבטיחים לצעוד יחד בחיים בטוב לב ובכבוד, לשמוח בשמחות
       החיים ולעמוד זה לצד זה גם באתגרים שלהם. מי ייתן ונקשיב בסבלנות, נדבר בכנות
@@ -630,6 +635,8 @@ texts:
     category: reform
     tags:
       - secular-humanist-values
+      - poetic-and-lyrical
+      - spiritual-and-reflective
     languages:
       - he-en
       - he
