@@ -502,12 +502,13 @@ texts:
       - he
       - en
   - name: Mutual Promises
-    fullText: >
-      On the [ number ] day of the week, the [ number ] day of the month of [
-      Month ] in the year five thousand seven hundred [ number ], corresponding
-      to the secular date of [ Month/Day ], [ year ] here in [ City, State ] in
-      the country of [ Country ] we, [ Full Name ] the daughter/son of [ Full
-      Names ], and [ Full Name ] the daughter/son of [ Full Names ], before the
+    fullText: >-
+      On the ___________ day of the week, the  ___________ day of the month of
+      ___________ in the year five thousand seven hundred __________,
+      corresponding to the secular date of ___________ in the month of
+      ___________ in the year ___________ here in ___________, ___________ in
+      the country of ___________ we, ___________ the daughter/son of
+      ___________, and ___________ the daughter/son of ___________, before the
       people and the congregation make this holy declaration: “Let it be known
       that our souls are bound one to the other with bonds of love and mutual
       devotion, and that it is our intention, with God’s help, to be exclusively
@@ -527,37 +528,32 @@ texts:
 
       We, the witnesses, attest that everything that is written and specified
       above has been done in our presence and is valid and effective.
-       
-      Groom/Bride Groom/Bride
+    hebrewText: >-
+      ב ___________ בשבה, ___________ יום לחדש ___________, שנת חמשת אלפים ושבע
+      מאות          ו ___________ למנין שאנו כאך ב ___________ במדינת אמרו
+      ___________  בת ___________  ו         בת בפני עם ועדה בהצהרה קדושה: יהא
+      ידוע בזה שנקשרו נפשותינו זו בזו בקשרי אהבה ___________ ומסירות הדדית
+      ובכונתנו בעזרת יי להיות נאמנות זו לזו באופן בלעדי כל-ימי חיינו עלי אדמות,
+      כמו ששנו רבותינו, תקנה אשה חברה לעצמה שתאכל עמה ותשתה עמה ותלרא עמה ותשנה
+      עמה ותישן עמה ותגלה לה כל סתריה , סתרי נהיה וסתרי דרך ארץ. אנחנן נשתתף
+      מן-היום הזה והלאה בשתוף גמור כראוי באושר ובלב שלם ונקים משק בית משתף נהיה
+      זו לזו רעות אהובות ונוקיר ונכבר ונפרנס ונסעד זו ביושר ובאמונה. בעזרת הי
+      במעוננו ישרו אהבה ואחוה שלום ורעות ונזכה לטפח יחד את מורשת היהדות, אהבת
+      ישראל וכבוד הבריות. כל מה שכתוב ומפורש לעיל נאמר ונעשה לפנינו, והכל שריר
+      וקיים
 
-      Witness Witness
-
-      Witness Witness
-
-      Officiant
-    hebrewText: >
-      ב          בשבה,          יום לחדש          , שנת חמשת אלפים ושבע
-      מאות          ו          למנין שאנו כאך ב          במדינת אמרו         
-      בת          ו         בת בפני עם ועדה בהצהרה קדושה: יהא ידוע בזה שנקשרו
-      נפשותינו זו בזו בקשרי אהבה          ומסירות הדדית ובכונתנו בעזרת יי להיות
-      נאמנות זו לזו באופן בלעדי כל-ימי חיינו עלי אדמות, כמו ששנו רבותינו, תקנה
-      אשה חברה לעצמה שתאכל עמה ותשתה עמה ותלרא עמה ותשנה עמה ותישן עמה ותגלה לה
-      כל סתריה , סתרי נהיה וסתרי דרך ארץ. אנחנן נשתתף מן-היום הזה והלאה בשתוף
-      גמור כראוי באושר ובלב שלם ונקים משק בית משתף נהיה זו לזו רעות אהובות
-      ונוקיר ונכבר ונפרנס ונסעד זו ביושר ובאמונה. בעזרת הי במעוננו ישרו אהבה
-      ואחוה שלום ורעות ונזכה לטפח יחד את מורשת היהדות, אהבת ישראל וכבוד הבריות.
-      כל מה שכתוב ומפורש לעיל נאמר ונעשה לפנינו, והכל שריר וקיים
 
       ______________________________ עד/ה         
 
       ______________________________ עד/ה        
-    category: interfaith
+    category: reform
     tags:
       - plain-and-direct
       - equal-mutual-promises
     languages:
       - he-en
       - he
+      - en
   - name: Sharing Daily Life
     fullText: >-
       On the __________ day of the week, the __________ day of the month of
