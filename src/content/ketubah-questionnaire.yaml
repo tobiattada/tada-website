@@ -437,7 +437,10 @@ texts:
       - en
       - he
   - name: Best Friends
-    description: Plain words, sincere promises.
+    description: >-
+      Warm, sincere vows between partners who choose each other freely. Promises
+      of patience, faithfulness, and growing together. Speaks of holiness and
+      covenant, without mentioning God or Judaism by name.
     fullText: >-
       On this day of celebration and joy, the ___________ day of the month of
       ___________ in the year 2026, in ___________ , ___________ in the presence
@@ -506,6 +509,10 @@ texts:
       - he
       - en
   - name: Souls Bound
+    description: >-
+      The most traditionally Jewish of our Reform texts. It asks for God's help,
+      quotes the Sages on companionship, and commits to a full partnership,
+      including shared finances. Includes a witness statement.
     fullText: >-
       On the ___________ day of the week, the  ___________ day of the month of
       ___________ in the year five thousand seven hundred __________,
@@ -542,6 +549,10 @@ texts:
       - he
       - en
   - name: Sharing Daily Life
+    description: >-
+      Gentle promises for everyday life: to celebrate, comfort, and help each
+      other grow. Honors ancestors and inherited traditions, with no mention of
+      God or Judaism.
     fullText: >-
       On the __________ day of the week, the __________ day of the month of
       __________ in the year __________ corresponding to the __________ day of
@@ -584,6 +595,10 @@ texts:
       - en
       - he
   - name: Life's Promises
+    description: >-
+      A joyful text about friendship, laughter, and adventure, with home
+      wherever you are together. The English names both partners' parents.
+      Speaks of a sacred covenant, without mentioning God or Judaism by name.
     fullText: >-
       On this day of celebration, the _____ day of the month of _____ in the
       year 578__, corresponding to the _____ day of _____ in the year 202__, in
