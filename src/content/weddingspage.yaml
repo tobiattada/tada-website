@@ -5,12 +5,11 @@ invitationsDark: true
 heading: Ketubahs
 subheading: >
   {% textStyle font="default" size="default" spacing="default" letters="default"
-  color="none" %}Made to last a lifetime, every Ketubah is entirely handcrafted
-  from start to finish.{% /textStyle %}
+  color="none" %}Made to last a lifetime, every ketubah is hand painted and
+  lettered from start to finish.{% /textStyle %}
 
 
-  Browse selections or find inspiration for a custom piece we can create
-  together.
+  Browse selections or find inspiration for a custom ketubah.
 intro: ''
 invitationsHeading: Wedding Invitations
 invitationsSubheading: |
