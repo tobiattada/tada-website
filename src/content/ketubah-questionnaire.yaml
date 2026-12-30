@@ -57,10 +57,9 @@ texts:
       - aramaic
   - name: Conservative with Lieberman Clause
     description: >-
-      Traditional Aramaic text as recognized by the RA, with the Lieberman
-      Clause and exact english translation. The Lieberman Clause addresses the
-      issue of a get (Jewish divorce), within the framework of Conservative
-      Jewish law.
+      Traditional Aramaic text approved by the RA, with the Lieberman Clause.
+      The Lieberman Clause addresses the issue of a get (Jewish divorce), within
+      the framework of Conservative Jewish law.
     fullText: >-
       We testify that on the day of the week, the day of the month of in the
       year 57 ___, corresponding to the ______ day of ____ , 20 ______ , here in
@@ -265,7 +264,6 @@ texts:
       stated and specified above, which shall be valid and immediately
       effective.
     hebrewText: >
-
       ב_____בשבת ב_____ לחודש _____  שנת חמשת אלפים שבע מאות _______ לבריאת עולם
       למניין שאנו מונים כאן ב_________ במדינת __________ איך החתן __________בר
       __________ לבית__________ אמר לה להדא כלתא__________ בת__________לבית 
@@ -501,7 +499,7 @@ texts:
       - he-en
       - he
       - en
-  - name: Mutual Promises
+  - name: Souls Bound as One
     fullText: >-
       On the ___________ day of the week, the  ___________ day of the month of
       ___________ in the year five thousand seven hundred __________,
