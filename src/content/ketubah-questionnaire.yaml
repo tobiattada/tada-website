@@ -206,8 +206,7 @@ texts:
 
       נאום________________________ עד
     category: conservative
-    tags:
-      - equal-mutual-promises
+    tags: []
     languages:
       - aramaic-en
   - name: RA Conservative Egalitarian
@@ -330,8 +329,7 @@ texts:
 
       הרב(ה) מסדר(ת) הקידושין: _______________
     category: egalitarian
-    tags:
-      - equal-mutual-promises
+    tags: []
     languages:
       - he
       - aramaic
@@ -390,9 +388,7 @@ texts:
 
       נאום ___________________________________________________ עד
     category: egalitarian
-    tags:
-      - equal-mutual-promises
-      - plain-and-direct
+    tags: []
     languages:
       - he-en
       - he
@@ -434,7 +430,7 @@ texts:
     category: reform
     tags:
       - short-and-sweet
-      - poetic-and-lyrical
+      - poetic
     languages:
       - he-en
       - en
@@ -500,9 +496,7 @@ texts:
 
       בריתנו הקדושה שרירה וקיימת
     category: reform
-    tags:
-      - plain-and-direct
-      - equal-mutual-promises
+    tags: []
     languages:
       - he-en
       - he
@@ -553,9 +547,7 @@ texts:
 
       ______________________________ עד/ה        
     category: reform
-    tags:
-      - plain-and-direct
-      - equal-mutual-promises
+    tags: []
     languages:
       - he-en
       - he
@@ -592,10 +584,10 @@ texts:
       המסורת אותה ירשנו. להקים בית מלא באהבה ושלום, איזון וחירות, נדיבות ורחמים.
       מי ייתן ולבבותינו יהיו מאוחדים באהבה, חיינו קשורים לעד וביתנו יהיה בכל
       מקום בו אנו יחד
-    category: secular
+    category: secular-spiritual
     tags:
       - short-and-sweet
-      - secular-humanist-values
+      - humanist
     languages:
       - he-en
       - en
@@ -640,9 +632,9 @@ texts:
       ברית זו הקדושה שרירה וקיימת
     category: reform
     tags:
-      - secular-humanist-values
-      - poetic-and-lyrical
-      - spiritual-and-reflective
+      - humanist
+      - poetic
+      - reflective
     languages:
       - he-en
       - he
