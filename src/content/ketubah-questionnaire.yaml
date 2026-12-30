@@ -391,13 +391,13 @@ texts:
       - he-en
       - he
   - name: Life's Journey
-    description: Poetic and personal.
+    description: Poetic and personal
     fullText: >-
       On the ___________ day of the week, the ___________ day of the month of
       ___________ in the year ___________ corresponding to the ___________ day
       of ___________, in the year ___________, here in ___________, we witness
       that the groom, ___________, son of___________, and the bride,
-      ___________, daughter of ___________t, entered into the covenant of
+      ___________, daughter of ___________, entered into the covenant of
       marriage. Life is a journey which we shall now together embark upon, with
       inspiration, courage, and love that we vow to give to one another. Our
       hearts beat together, with a core of friendship and compassion. This
@@ -426,7 +426,9 @@ texts:
       מאבקים. אנו נהיה נחושים להצליח ולתמוך ביעדים של כל אחד מאיתנו כיוון שכאחד,
       אנו רואים את העולם אחרת, אנו רואים אותו לטובה. כל זה תקף ומחייב. 
     category: reform
-    tags: []
+    tags:
+      - short-and-sweet
+      - poetic-and-lyrical
     languages:
       - he-en
       - en
@@ -435,12 +437,12 @@ texts:
     description: Plain words, sincere promises.
     fullText: >-
       On this day of celebration and joy, the ___________ day of the month of
-      ___________ in the year 2026, in the presence of family and friends, we,
-      ___________, son of ___________, and___________, daughter of___________,
-      enter freely and lovingly into a covenant of marriage. In this covenant,
-      we accept upon ourselves the responsibilities of marriage freely and
-      wholeheartedly, affirming our devotion not as an obligation imposed, but
-      as a promise joyfully chosen.
+      ___________ in the year 2026, in ___________ , ___________ in the presence
+      of family and friends, we, ___________, son of ___________, and
+      ___________, daughter of___________, enter freely and lovingly into a
+      covenant of marriage. In this covenant, we accept upon ourselves the
+      responsibilities of marriage freely and wholeheartedly, affirming our
+      devotion not as an obligation imposed, but as a promise joyfully chosen.
 
       We choose one another as partners and best friends. We promise to be open
       and accepting, to honor one another’s individuality, and to meet each
@@ -462,13 +464,13 @@ texts:
     hebrewText: >-
       בְיוֹם חגיגה וְשִׂמְחָה זוֹ, ב___________ לחודש ___________ בשנת חמשת
       אלפים שבע מאות שמונים ושש, המקביל ליום השנים עשר של חודש ___________ בשנת
-      אלפיים עשרים ושש, בנוכחות בְנֵי הַמִּשְׁפָּחָה וַחֲבֵרִים, אָנוּ חיים
-      ___________ בן ___________, וּ___________ בת ___________, נִכְנָסִים
-      בְּרַצוֹן וּבְאַהֲבָה בבְרִית  הנִישּׂוּאִין. בִּבְרִית זוֹ, אָנוּ
-      מְקַבְּלִים עַל עַצְמֵנוּ בְּחֹפֶשׁ גָּמוּר וּבְלִבָּנוּ הַשָּׁלֵם אֶת
-      הַאַחְרָיוּת שֶׁל הַנִּישּׂוּאִין, וּמְעִידִים אֶת הִשְׁתַּדְּלוּתֵנוּ לֹא
-      כַחוֹבָה שֶׁנִּכְפַּת עָלֵינוּ, כִּי אִם כִּנְדָר שֶׁבָּחַרְנוּ
-      בְּשִׂמְחָה.
+      אלפיים עשרים ושש, כאן ב ___________ , ___________ בנוכחות בְנֵי
+      הַמִּשְׁפָּחָה וַחֲבֵרִים, אָנוּ חיים ___________ בן ___________,
+      וּ___________ בת ___________, נִכְנָסִים בְּרַצוֹן וּבְאַהֲבָה בבְרִית 
+      הנִישּׂוּאִין. בִּבְרִית זוֹ, אָנוּ מְקַבְּלִים עַל עַצְמֵנוּ בְּחֹפֶשׁ
+      גָּמוּר וּבְלִבָּנוּ הַשָּׁלֵם אֶת הַאַחְרָיוּת שֶׁל הַנִּישּׂוּאִין,
+      וּמְעִידִים אֶת הִשְׁתַּדְּלוּתֵנוּ לֹא כַחוֹבָה שֶׁנִּכְפַּת עָלֵינוּ,
+      כִּי אִם כִּנְדָר שֶׁבָּחַרְנוּ בְּשִׂמְחָה.
 
       אָנוּ בּוֹחְרִים אֶת זֶה בַּזֶּה כַּשֻּׁתָּפִים וַחֲבֵרִים הַטּוֹבִים
       בְּיוֹתֵר. אָנוּ מבטיחים לִהְיוֹת פְּתוּחִים וּמְקַבְּלִים, לִכְבּוֹד אֶת
