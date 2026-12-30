@@ -428,7 +428,7 @@ texts:
     category: reform
     tags:
       - short-and-sweet
-      - poetic
+      - poetic-language
     languages:
       - he-en
       - en
@@ -585,7 +585,7 @@ texts:
     category: secular-spiritual
     tags:
       - short-and-sweet
-      - humanist
+      - humanist-values
     languages:
       - he-en
       - en
@@ -630,8 +630,8 @@ texts:
       ברית זו הקדושה שרירה וקיימת
     category: reform
     tags:
-      - humanist
-      - poetic
+      - humanist-values
+      - poetic-language
       - reflective
     languages:
       - he-en

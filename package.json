@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --port 4321",
-    "build": "node scripts/optimize-gifs.mjs && astro build",
+    "build": "node scripts/optimize-gifs.mjs && node scripts/check-text-tags.mjs && astro build",
     "preview": "astro preview",
     "optimize": "node scripts/optimize-gifs.mjs"
   },
