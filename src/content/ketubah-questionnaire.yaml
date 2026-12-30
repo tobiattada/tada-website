@@ -19,7 +19,11 @@ thankYou: >-
   Expect a reply within a couple of days.
 texts:
   - name: Orthodox (RCA)
-    description: The standard Aramaic text from the Rabbinical Council of America
+    description: >-
+      The standard Aramaic text from the Rabbinical Council of America. The
+      wording, preserved through generations of rabbinic tradition, outlines the
+      groom’s obligations within the marriage according to traditional Jewish
+      law. 
     hebrewText: >-
       ב______בשבת ______ לחודש ______ שנת חמשת אלפים ושבע מאות ושמונים ושבע
       לבריאת עולם למנין שאנו מונין כאן ב______, ______ במדינת אמריקה הצפונית איך
