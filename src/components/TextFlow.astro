@@ -315,7 +315,7 @@ const data = {
           h += '<div class="qopts">' + list.map(card).join('') + '</div>'
         }
         if (c === 'owntext') {
-          h += '<h2>Submit your completed text</h2><p class="qsub">Paste a Google doc link or the wording directly below. You can also attach a PDF or word file.</p>'
+          h += '<h2>Submit your completed text</h2><p class="qsub">Paste a Google Doc link or the wording directly below. You can also attach a PDF or Word file.</p>'
           if (!a.ownmode) h += '<div class="qopts">' + OWN.map(function (o) { return '<button type="button" class="qopt qown" data-k="ownmode" data-v="' + o[0] + '">' + o[3] + '<b>' + o[1] + '</b><span>' + o[2] + '</span></button>' }).join('') + '</div>'
           else {
             if (a.ownmode === 'text') h += '<div class="form wide"><label>Your text<textarea rows="9" data-f="owntext" placeholder="Paste the wording you would like on your ketubah">' + esc(a.owntext) + '</textarea></label></div>'
@@ -326,7 +326,7 @@ const data = {
         }
         }
         if (c === 'info' && a.start === 'later') h += '<h2>Contact information</h2><p class="qsub">You will get a link to choose or send your text after you order.</p><div class="form"><div class="row2"><label>Partner 1<input data-f="n1" value="' + esc(a.n1) + '" autocomplete="off" placeholder="Full name" /></label><label>Partner 2<input data-f="n2" value="' + esc(a.n2) + '" autocomplete="off" placeholder="Full name" /></label></div><div class="row2"><label>Your email<input type="email" data-f="email" value="' + esc(a.email) + '" autocomplete="email" placeholder="name@example.com" /></label><label>Wedding date<input type="date" data-f="date" value="' + esc(a.date) + '" /></label></div></div>'
-        else if (c === 'info') h += '<h2>Fill in your Details</h2><p class="qsub">These details go directly into your ketubah. If Hebrew is written in transliteration, I will confirm spelling in final draft.</p>' + infoFields()
+        else if (c === 'info') h += '<h2>Fill in your details</h2><p class="qsub">These details go directly into your ketubah. If Hebrew is written in transliteration, I will confirm the spelling in the final draft.</p>' + infoFields()
         if (c === 'review') {
           var s = steps()
           function infoStep() { return s.indexOf('info') !== -1 ? s.indexOf('info') : s.indexOf('owntext') }

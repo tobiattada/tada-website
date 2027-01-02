@@ -8,8 +8,8 @@
   "tileColor": "#8a0129",
   "accent": "#8a0129",
   "cover": "/images/projects/campus2city/cover.jpg",
-  "headline": "Intuitive functionality was central to the development of *Campus2city*, a **website experience** for graduates moving to NYC.",
-  "description": "C2C's crown jewel is the 'Design Your Search', a dynamic form that guides the user through a customized apartment search, assisted by clean visuals and direct prompts. The site was built with widgets (accordions and tabs) to keep content organized, digestible, and prepared to grow as resources are added without overwhelming the user.",
+  "headline": "Intuitive functionality was central to the development of *Campus2City*, a **website experience** for graduates moving to NYC.",
+  "description": "C2C's crown jewel is 'Design Your Search', a dynamic form that guides the user through a customized apartment search, assisted by clean visuals and direct prompts. The site was built with widgets (accordions and tabs) to keep content organized, digestible, and prepared to grow as resources are added without overwhelming the user.",
   "industries": "Real Estate",
   "services": [
     "Wireframes",

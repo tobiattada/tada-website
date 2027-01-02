@@ -57,7 +57,7 @@ texts:
   - name: Conservative with Lieberman Clause
     description: >-
       Traditional Aramaic text approved by the RA, with the Lieberman Clause.
-      The Lieberman Clause addresses the issue of a get (Jewish divorce), within
+      The Lieberman Clause addresses the issue of a get (Jewish divorce) within
       the framework of Conservative Jewish law.
     fullText: >-
       We testify that on the day of the week, the day of the month of in the
@@ -141,9 +141,7 @@ texts:
       - aramaic
   - name: Conservative with Adapted English
     description: >-
-      Traditional Conservative text with Lieberman clause, and English
-      supplement that reflects a commitment to marriage rooted in Jewish
-      tradition and mutual commitment.
+      Traditional Conservative text with the Lieberman Clause, and an English supplement that reflects a marriage rooted in Jewish tradition and mutual commitment.
     fullText: >-
       On the ______ day of the week, the _______ day of ___________, in the year
       ________, corresponding to the _________ day of _____________, in the year
