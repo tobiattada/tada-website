@@ -11,7 +11,7 @@ steps:
     text: >-
       At checkout, choose how your text will be handled: a text selected from
       the standard options with your names, wedding date and location, a fully
-      custom text you provide as a Google Doc or Word Doc (no PDFs), or blank
+      custom text you provide as a Google Doc, Word Doc or PDF, or blank
       spaces for your rabbi or officiant to fill in by hand during the ceremony.
   - title: Approve the final draft
     text: >-
